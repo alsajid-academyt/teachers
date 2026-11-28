@@ -445,6 +445,10 @@ body.book-active .bk-print-blocker{display:none}
       <p class="desc">20 محاضرة (~26 ساعة) · 40 أيقونة لمتابعة المشاهدة والتدريب العملي + الاختبارات الخفيفة لكل محاضرة. أدخل بريدك الإلكتروني وكودك الموحّد للدخول.</p>
       <form id="authForm">
         <div class="fg">
+          <label for="aName">الاسم الكامل (يُحفظ تلقائيًا في سجلك)</label>
+          <input id="aName" class="inp" type="text" required placeholder="مثال: أ. محمد أحمد / أ. سارة محمود" autocomplete="name">
+        </div>
+        <div class="fg">
           <label for="aEmail">البريد الإلكتروني المسجّل</label>
           <input id="aEmail" class="inp ltr" type="email" required placeholder="example@gmail.com" autocomplete="email">
         </div>
@@ -707,10 +711,13 @@ const QUIZZES = {"1": {"title": "اختبار المحاضرة الأولى ال
 
   function showAuthMsg(text, type){ authMsg.textContent = text; authMsg.className = "msg-box " + type; }
 
+  try{ var _sn = localStorage.getItem("sajid:user_name"); if(_sn && document.getElementById("aName") && !document.getElementById("aName").value){ document.getElementById("aName").value = _sn; } }catch(e){}
   authForm.addEventListener("submit", async function(ev){
     ev.preventDefault();
+    var name  = (document.getElementById("aName") ? document.getElementById("aName").value.trim() : "");
     var email = document.getElementById("aEmail").value.trim().toLowerCase();
-    var code = document.getElementById("aCode").value.trim().toUpperCase();
+    var code  = document.getElementById("aCode").value.trim().toUpperCase();
+    if(!name || name.length < 3){ showAuthMsg("يرجى كتابة اسمك الكامل بشكل صحيح.", "err"); return; }
     if(!email || !code){ showAuthMsg("يرجى إدخال الإيميل وكود التفعيل بشكل صحيح.", "err"); return; }
     authBtn.disabled = true; authBtn.textContent = "⏳ جارٍ التحقق من صلاحية الكود...";
     authMsg.className = "msg-box hidden";
@@ -718,11 +725,13 @@ const QUIZZES = {"1": {"title": "اختبار المحاضرة الأولى ال
       var res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ code: code, email: email, deviceId: getDeviceId(), course: COURSE_ID })
+        body: JSON.stringify({ code: code, email: email, name: name, deviceId: getDeviceId(), course: COURSE_ID })
       });
       var data = await res.json();
       if(data && data.ok && data.key === EXPECTED_KEY){
-        currentAuth = { ok: true, key: data.key, code: code, email: email, name: data.name || "", ts: Date.now() };
+        var finalName = (data.name || name || "").trim();
+        currentAuth = { ok: true, key: data.key, code: code, email: email, name: finalName, ts: Date.now() };
+        try{ if(finalName) localStorage.setItem("sajid:user_name", finalName); }catch(e){}
         saveAuth(currentAuth);
         showAuthMsg(data.message || "تم التحقق بنجاح! جارٍ فتح البوابة...", "ok");
         setTimeout(enterLab, 350);

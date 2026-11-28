@@ -1,17 +1,17 @@
 /**
  * ============================================================================
- * أكاديمية الساجد | AL SAJID ACADEMY — ملف الإعدادات المركزي
+ * أكاديمية الساجد | AL SAJID ACADEMY — ملف الإعدادات المركزي الموحّد
  * ============================================================================
- * تم تثبيت رقم الواتساب ورابط الخادم الخلفي (Google Apps Script) تلقائيًا.
- * ارفع هذا الملف كما هو على GitHub لاستبدال النسخة السابقة.
+ * تم ربط مجتمع التدريب مباشرة بنفس الخادم الخلفي الموحّد للأكواد والدورات
+ * (عمود K مجتمع الرجال، عمود L مجتمع السيدات، عمود M تاريخ الانتهاء الشهري).
  * ============================================================================
  */
 window.SAJID_CONFIG = {
   // رقم الواتساب الخاص بالأكاديمية
   whatsappNumber: "201091102946",
 
-  // رابط تطبيق الويب من Google Apps Script (مربوط ومفعّل)
-  appsScriptUrl: "https://script.google.com/macros/s/AKfycbweAvQScCPq22_0zBnwF0SHJmoGgJBMkmRiKDTcFFRB_Fh0xwIxjKa-SJZSsNKhLZWsRw/exec",
+  // رابط الخادم الخلفي الموحّد من Google Apps Script
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbxmY71pCNJldWr8zj_W5zCCkS3OFp0GwZA3izKeyUx7bJ-X5I9Et2DrAuVSJ_JO3NGwBw/exec",
 
   // بيانات العرض العامة
   academyNameAr: "أكاديمية الساجد",
