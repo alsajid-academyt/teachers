@@ -5,22 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>المكتبة العلمية للمعلّم | أكاديمية الساجد</title>
   <meta name="description" content="المكتبة العلمية المتخصصة في أكاديمية الساجد: المصحف التفاعلي، الأربعون النووية بالعربية والإنجليزية، أذكار الصباح والمساء بعداد تفاعلي، المقدمة الآجرومية، وخريطة العلوم الإسلامية.">
-  <link rel="canonical" href="https://alsajid-academyt.github.io/teachers/library.html">
+  <link rel="canonical" href="https://alsajidacademy.com/library.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="المكتبة العلمية للمعلّم | أكاديمية الساجد">
   <meta property="og:description" content="الأربعون النووية كاملة (42 حديثًا)، أذكار الصباح والمساء، تحفة الأطفال، المقدمة الجزرية، والمقدمة الآجرومية.">
-  <meta property="og:image" content="https://alsajid-academyt.github.io/teachers/logo.jpg">
+  <meta property="og:image" content="https://alsajidacademy.com/logo.jpg">
   <meta name="theme-color" content="#0F4C29">
   <link rel="manifest" href="manifest.json">
   <link id="fav" rel="icon" type="image/webp" href="data:,">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <script src="academy-config.js"></script>
   <script>
     try{if(localStorage.getItem("sajidpt:th")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}
+    try{
+      var __qp = new URLSearchParams(location.search).get("lang");
+      var __lg = (__qp === "en" || __qp === "ar") ? __qp : (localStorage.getItem("sajidpt:lang") || "ar");
+      if(__qp === "en" || __qp === "ar") localStorage.setItem("sajidpt:lang", __qp);
+      document.documentElement.lang = __lg;
+      document.documentElement.dir = __lg === "en" ? "ltr" : "rtl";
+    }catch(e){}
   </script>
 
   <style>
@@ -650,6 +657,66 @@
       .ltab { padding: 8px 11px; font-size: 0.8rem; }
       .roadmap-grid { grid-template-columns: 1fr; }
     }
+
+    /* ===== BILINGUAL AR / EN SWITCHER & LTR POLISH ===== */
+    .lang-btn {
+      height: 38px; padding: 0 13px; border-radius: 999px;
+      border: 1.5px solid rgba(232, 197, 104, 0.78);
+      background: rgba(232, 197, 104, 0.16); color: #FFF8E1;
+      font: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+      transition: 0.18s;
+    }
+    .lang-btn:hover { background: rgba(232, 197, 104, 0.32); color: #FFFFFF; }
+    .mob-lang-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 12px; border-radius: 10px; font: inherit; font-weight: 800; font-size: 0.88rem;
+      background: rgba(232, 197, 104, 0.18); border: 1.5px solid var(--gold-300); color: #FFF8E1; cursor: pointer;
+      margin-top: 4px;
+    }
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    /* Keep classical Arabic scripture, poetry, and matn strictly RTL even in English UI */
+    .classical-ar, .aj-manuscript-sheet, .aj-verse-row, .aj-matn-text, .aj-scroll-banner {
+      direction: rtl;
+    }
+    .classical-ar { text-align: right; }
+    html[lang="en"] .aj-sheet-header,
+    html[lang="en"] .aj-ch-en-sub,
+    html[lang="en"] .en-box,
+    html[lang="en"] .tip-box,
+    html[lang="en"] .en-note-ltr {
+      direction: ltr;
+      text-align: left;
+    }
+    html[lang="en"] .aj-sheet-header { text-align: center; }
+    .aj-ch-en-sub {
+      display: inline-block;
+      background: var(--gold-soft);
+      border: 1px solid rgba(198, 149, 43, 0.45);
+      color: var(--emerald-800);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin: 4px auto 8px;
+    }
+    :root[data-theme="dark"] .aj-ch-en-sub { color: var(--gold-300); }
+    html[lang="en"] .aj-ch-check-btn { direction: ltr; }
+    html[lang="en"] .hadith-ar-sub {
+      display: inline-block;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-inline-start: 8px;
+      direction: rtl;
+    }
+    @media (max-width: 640px) {
+      .lang-btn { height: 36px; padding: 0 10px; font-size: 0.78rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -676,6 +743,7 @@
       </nav>
 
       <div class="tb-actions">
+        <button type="button" class="lang-btn" id="lang-btn" onclick="toggleLibLang()" title="Switch language / تغيير اللغة">🌐 EN</button>
         <button type="button" class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="تبديل المظهر">🌙</button>
         <button type="button" class="icon-btn menu-toggle" onclick="toggleMobileMenu()" aria-label="القائمة">
           <i data-lucide="menu" style="width:19px;height:19px;"></i>
@@ -691,6 +759,7 @@
       <a class="nav-link" href="practical-training.html">مجتمع التدريب</a>
       <a class="nav-link" href="dashboard.html">لوحة المتدرب</a>
       <a class="nav-link active" href="library.html">المكتبة</a>
+      <button type="button" class="mob-lang-btn" id="mob-lang-btn" onclick="toggleLibLang();toggleMobileMenu();"><span>🌐 English Version</span><span>EN</span></button>
     </div>
   </header>
 
@@ -983,6 +1052,16 @@
     const LOGO = "data:image/webp;base64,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";
     const THEME_KEY = "sajidpt:th";
     const LIB_STATE_KEY = "sajid_library_state_v1";
+    const LANG_KEY = "sajidpt:lang";
+    let currentLang = (document.documentElement.lang === "en") ? "en" : "ar";
+    const LIB_EN = {"title": "Scholarly Teacher Library | Al-Sajid Academy", "tbStrong": "Al-Sajid Academy | Scholarly Library", "tbSmall": "Quran • Tuhfat Al-Atfal • Al-Jazariyyah • Al-Ajurrumiyyah • 40 Nawawi • Adhkar", "nav": ["Home", "📋 Catalog", "500 Sentences", "Interactive Mushaf", "Training Community", "Trainee Dashboard", "Library"], "heroH1": "The Foundational Scholarly Library for Al-Sajid Academy Teachers", "heroP": "A carefully curated, clutter-free teaching reference bringing together the Interactive Mushaf, Imam An-Nawawi's 40 Hadiths in Arabic & English, Morning & Evening Adhkar with an interactive counter, Tuhfat Al-Atfal, Al-Jazariyyah, and Al-Muqaddimah Al-Ajurrumiyyah.", "heroStats": ["Surahs in Mushaf", "Verses in Tuhfat Al-Atfal", "Verses in Al-Jazariyyah", "Verses + Matn in Ajurrumiyyah", "Hadiths in 40 Nawawi", "Saved Favorites ⭐"], "tabs": ["40 Nawawi Hadiths", "Morning & Evening Adhkar", "Tuhfat Al-Atfal", "Al-Jazariyyah", "Al-Ajurrumiyyah", "Holy Quran", "Classical Texts Map"], "hadithNote": "Complete Edition: All 42 Hadiths of Imam An-Nawawi's Al-Arba'in with full Arabic diacritics (Tashkeel), English translation, concise explanation, and practical classroom teaching tips.", "hadithSearchPh": "Search all 42 Hadiths in English or Arabic (e.g., Intentions, Jibril, Anger, Taqwa)...", "hadithJumpDefault": "Quick jump to Hadith (1 – 42)...", "adhkarNote": "Copyright Notice: We do not embed unlicensed commercial audio files; you may recite directly or use native text reading, and officially licensed audio will be added once approved.", "ajSearchPh": "Search Al-Ajurrumiyyah poem or prose matn (Arabic or English topic)...", "ajJumpDefault": "Quick jump to chapter...", "tfSearchPh": "Search Tuhfat Al-Atfal (e.g., Idhhar, Idgham, Meem, Madd)...", "tfJumpDefault": "Quick jump to chapter...", "jzSearchPh": "Search Al-Jazariyyah (e.g., Makharij, Sifat, Raa, Waqf)...", "jzJumpDefault": "Quick jump to chapter...", "quran": {"badge": "100% Complete • 114 Surahs • 6,236 Ayahs", "h2": "Al-Sajid Academy Interactive Mushaf", "p": "Madinah Mushaf (KFGQPC), Tajweed color-coding, verse-by-verse educational stories and simplified Tafsir, word-building games, completion certificates, and recitations by Sheikh Al-Husary and Sheikh Al-Minshawi (with a 20-second pause for child repetition).", "btn": "Open Interactive Mushaf Now", "cards": [["Class Structure", "The 30-Minute Quran Class Formula", "3 minutes warm-up & quick review, 12 minutes new recitation & memorization via phonetic modeling, 10 minutes recent & distant revision, and 5 minutes interactive wrap-up & parent note.", null], ["Foundation Method", "From Baghdadi Qaida to the Mushaf", "Focus on phonetic mastery of articulation points, vowels, and elongation rather than heavy theoretical jargon, using 3–5 minute micro-activities and energy breaks with children.", null], ["Supporting Tool", "Interactive Guide (+540 Classroom English Phrases)", "Use ready-made classroom English sentences to correct recitation gently and encourage students smoothly throughout every Quran session.", "Open 500 Sentences Course"]]}, "sciOpts": ["All Islamic & Arabic Sciences", "Hadith", "Fiqh (Jurisprudence)", "Prophetic Seerah", "Tajweed", "Qira'at", "Arabic Language", "Manners & Etiquette"], "lvlOpts": ["All Levels", "Foundational (Phase 1 Priority)", "Intermediate", "Advanced"], "adhkarEn": {"kursi": ["Ayat Al-Kursi (Verse of the Throne)", "Whoever recites it in the morning is protected from jinn until evening, and whoever recites it in the evening is protected until morning (Al-Baqarah: 255)."], "muawwidhat": ["Surah Al-Ikhlas, Al-Falaq & An-Nas", "Whoever recites them three times in the morning and evening, they will suffice them against everything."], "asbahna": ["Morning / Evening Remembrance of Tawhid", "Narrated by Muslim — a comprehensive remembrance affirming Tawhid, seeking goodness, and seeking refuge from laziness."], "sayyid": ["Sayyid Al-Istighfar (Master Supplication for Forgiveness)", "Narrated by Al-Bukhari — whoever recites it with firm conviction in the morning or evening and passes away before the next period enters Paradise."], "bismillah": ["In the Name of Allah, With Whose Name Nothing Harms", "Whoever recites it three times in the morning and three times in the evening will not be harmed by anything."], "raditu": ["I Am Pleased with Allah as My Lord", "Whoever says it three times in the morning and evening, it is a promise upon Allah to please them on the Day of Resurrection."], "afiyah": ["Asking for Pardon and Well-Being (Al-Afiyah)", "The Prophet ﷺ never left these supplications in the morning or evening (Narrated by Abu Dawud & Ibn Majah)."], "hayyu": ["O Ever-Living, O Sustainer — In Your Mercy I Seek Relief", "A profound supplication of complete reliance on Allah and seeking success in all life and teaching affairs."], "hasbi": ["Allah Is Sufficient for Me", "Whoever recites it seven times in the morning and evening, Allah will suffice them against whatever concerns them."], "ilman": ["Supplication for Beneficial Knowledge & Pure Provision (Morning Only)", "The Prophet ﷺ recited this after Fajr prayer (Narrated by Ibn Majah) — a blessed dua for every teacher to start their day."], "tasbih": ["SubhanAllah wa Bihamdihi (Glory & Praise to Allah)", "Narrated by Muslim — whoever says it 100 times in the morning and evening, no one will come on the Day of Judgment with anything better except one who said the same or more."]}, "tfChaptersEn": {"tf_intro": "Introduction to Tuhfat Al-Atfal", "tf_noon": "Rules of Noon Sakinah & Tanween", "tf_mushaddad": "Rules of Noon & Meem Mushaddadah (Ghunnah)", "tf_meem": "Rules of Meem Sakinah", "tf_lam": "Rules of Lam in 'Al' (Lunar & Solar) and Verb Lam", "tf_mithlayn": "Identical (Mithlayn), Close (Mutaqaribayn) & Homogenous (Mutajanisayn) Letters", "tf_madd_types": "Categories of Madd (Natural & Secondary Elongation)", "tf_madd_rules": "Rulings of Secondary Madd (Obligatory, Permissible & Compulsory)", "tf_lazim": "Types of Compulsory Elongation (Madd Lazim)", "tf_khatimah": "Conclusion of the Poem"}, "jzChaptersEn": {"jz_intro": "Introduction to Al-Muqaddimah Al-Jazariyyah", "jz_makharij": "Articulation Points of Letters (Makharij Al-Huruf)", "jz_sifat": "Characteristics of Letters (Sifat Al-Huruf)", "jz_tajweed": "Understanding the Science & Obligation of Tajweed", "jz_tanbihat": "Heavy & Light Pronunciation (Tafkheem & Tarqeeq) and Key Alerts", "jz_raat": "Rules of the Letter Raa (Heavy & Light)", "jz_lamat": "Rules of Lam & Miscellaneous Alerts", "jz_dad_dha": "Distinguishing Between Dad (ض) and Dha (ظ)", "jz_meem_ghunnah": "Noon & Meem Mushaddadah and Meem Sakinah", "jz_noon": "Rules of Noon Sakinah & Tanween", "jz_madd": "Rules of Elongation & Shortening (Al-Madd wal-Qasr)", "jz_waqf": "Stopping and Starting in Recitation (Al-Waqf wal-Ibtida)", "jz_maqtu": "Separated and Joined Words in the Uthmani Script", "jz_taat": "Open & Tied Feminine Taa in Quranic Script", "jz_hamz_wasl": "Hamzat Al-Wasl & Stopping at Word Endings", "jz_khatimah": "Conclusion of Al-Jazariyyah"}, "ajChaptersEn": {"intro": ["", "Introduction to the Versified Ajurrumiyyah"], "kalam": ["", "Chapter 1: Definition of Speech (Al-Kalam) & Word Types"], "irab": ["", "Chapter 2: Grammatical Inflection (Al-I'rab)"], "alamat_raf": ["", "Chapter 3: Signs of the Nominative Case (Raf')"], "alamat_nasb": ["", "Chapter 4: Signs of the Accusative Case (Nasb)"], "alamat_khafd": ["", "Chapter 5: Signs of the Genitive Case (Khafd / Jarr)"], "alamat_jazm": ["", "Chapter 6: Signs of the Jussive Case (Jazm) & Inflected Words"], "afal": ["", "Chapter 7: Verbs (Past, Present & Imperative)"], "nawasib": ["", "Chapter 8: Accusative Particles for Present Verbs (Nawasib)"], "jawazim": ["", "Chapter 9: Jussive Particles for Present Verbs (Jawazim)"], "fail": ["Nominative Nouns (Marfu'at)", "Chapter 10: The Subject / Doer (Al-Fa'il)"], "naib_fail": ["", "Chapter 11: The Deputy Subject (Na'ib Al-Fa'il)"], "mubtada": ["", "Chapter 12: Subject & Predicate of Nominal Sentences (Al-Mubtada wal-Khabar)"], "kana": ["Sentence Modifiers (Nawasikh)", "Chapter 13: Kana and Its Sisters"], "inna": ["", "Chapter 14: Inna and Its Sisters"], "dhanna": ["", "Chapter 15: Dhanna and Its Sisters"], "naat": ["Followers / Modifiers (Tawabi')", "Chapter 16: The Adjective (An-Na't)"], "marifah": ["", "Chapter 17: Definite and Indefinite Nouns"], "atf": ["", "Chapter 18: Conjunctions (Al-'Atf)"], "tawkid": ["", "Chapter 19: Emphasis / Corroboration (At-Tawkid)"], "badal": ["", "Chapter 20: Apposition / Substitution (Al-Badal)"], "maful_bihi": ["Accusative Nouns (Mansubat)", "Chapter 21: The Direct Object (Al-Maf'ul Bihi)"], "masdar": ["", "Chapter 22: The Verbal Noun / Cognate Accusative (Al-Masdar)"], "dharf": ["", "Chapter 23: Adverbs of Time and Place (Adh-Dharf)"], "hal": ["", "Chapter 24: The Circumstantial Accusative (Al-Hal)"], "tamyiz": ["", "Chapter 25: The Accusative of Specification (At-Tamyiz)"], "istithna": ["", "Chapter 26: Exception (Al-Istithna)"], "la": ["", "Chapter 27: Categorical Negation Particle (La)"], "munada": ["", "Chapter 28: The Vocative (Al-Munada)"], "maful_ajlihi": ["", "Chapter 29: Adverbial Object of Purpose (Al-Maf'ul li-Ajlihi)"], "maful_maahu": ["", "Chapter 30: Accompaniment Object (Al-Maf'ul Ma'ahu)"], "makhfudat": ["Genitive Nouns (Makhfudat)", "Chapter 31: Genitive Nouns (Prepositions & Idafah)"], "khatimah": ["", "Conclusion of the Poem"]}, "roadmapEn": [{"science": "Hadith", "level": "Foundational", "lang": "Arabic / English", "priority": "Release 1", "title": "Complete 40 Nawawi Hadiths — 42 Hadiths (Live in This Library)", "desc": "All 42 Hadiths of Imam An-Nawawi with full Arabic vocalization, English translation, simplified commentary, classroom teaching tips, and progress tracking.", "status": "Active Now ✅"}, {"science": "Tajweed", "level": "Foundational", "lang": "Arabic / English", "priority": "Release 1", "title": "Tuhfat Al-Atfal wal-Ghilman (Live in This Library)", "desc": "Complete 61-verse foundational Tajweed poem by Sheikh Sulayman Al-Jamzuri covering Noon, Meem, Lam, and Madd rules with Quranic examples, English teaching tips, and memory-test mode.", "status": "Active Now ✅"}, {"science": "Fiqh", "level": "Foundational", "lang": "Arabic / English", "priority": "Release 1", "title": "Simplified Fiqh of Worship (Purification, Prayer & Fasting)", "desc": "Everyday practical questions asked by international students and their families regarding Wudu, Salah, Qiblah, and fasting explained clearly.", "status": "Next Priority"}, {"science": "Prophetic Seerah", "level": "Foundational", "lang": "Arabic / English", "priority": "Release 1", "title": "Educational Highlights of the Prophetic Seerah", "desc": "Core character-building milestones from the life of the Prophet ﷺ (honesty, mercy to children, patience, Hijrah) connected to Surah stories.", "status": "Next Priority"}, {"science": "Arabic Language", "level": "Foundational", "lang": "Arabic / English", "priority": "Release 1", "title": "Al-Muqaddimah Al-Ajurrumiyyah (Live in This Library)", "desc": "The classical Arabic grammar primer in both full prose matn and 154-verse poem with interactive memorization testing.", "status": "Active Now ✅"}, {"science": "Manners & Etiquette", "level": "Foundational", "lang": "Arabic / English", "priority": "Release 1", "title": "At-Tibyan on the Etiquette of Quran Bearers (Teacher Summary)", "desc": "Essential manners of the Quran teacher and student, sincerity (Ikhlas), gentleness with learners, and reverence for the Book of Allah.", "status": "Next Priority"}, {"science": "Tajweed", "level": "Intermediate", "lang": "Arabic / English Tips", "priority": "Phase 2", "title": "Al-Muqaddimah Al-Jazariyyah (Live in This Library)", "desc": "Complete 109-verse Tajweed poem by Imam Ibn Al-Jazari covering Makharij, Sifat, Raa, Dad & Dha, Waqf, script rules, and Hamzat Al-Wasl with English teaching tips and memory testing.", "status": "Active Now ✅"}, {"science": "Qira'at", "level": "Advanced", "lang": "Arabic", "priority": "Phase 2", "title": "Introduction to the Foundations of the Ten Qira'at", "desc": "A specialized reference for Ijazah-holding teachers after cementing core pedagogical and classroom foundations.", "status": "Planned Phase 2"}]};
+    let LIB_AR_SNAP = null;
+
+    function isEn() { return currentLang === "en"; }
+    function toggleLibLang() {
+      applyLibLanguage(isEn() ? "ar" : "en");
+    }
+
 
     const HADITHS = [{"num": 1, "title": "إنما الأعمال بالنيات", "titleEn": "Actions Are Judged by Intentions", "narrator": "عمر بن الخطاب رضي الله عنه — متفق عليه", "ar": "عَنْ أَمِيرِ الْمُؤْمِنِينَ أَبِي حَفْصٍ عُمَرَ بْنِ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُ قَالَ: سَمِعْتُ رَسُولَ اللَّهِ ﷺ يَقُولُ: «إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى، فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللَّهِ وَرَسُولِهِ فَهِجْرَتُهُ إِلَى اللَّهِ وَرَسُولِهِ، وَمَنْ كَانَتْ هِجْرَتُهُ لِدُنْيَا يُصِيبُهَا أَوِ امْرَأَةٍ يَنْكِحُهَا فَهِجْرَتُهُ إِلَى مَا هَاجَرَ إِلَيْهِ».", "en": "Actions are only by intentions, and every person shall have only that which they intended. Whoever's migration was for Allah and His Messenger, then their migration is for Allah and His Messenger; and whoever's migration was for some worldly gain or to marry a woman, then their migration is for that to which they migrated.", "sharh": "النية محلها القلب وهي أساس قبول العمل الصالح؛ فالعمل الواحد قد يكون عبادة يُؤجر عليها المسلم إذا أخلص النية لله، أو مجرد عادة لا أجر فيها.", "tip": "Teaching Tip: Remind young learners before Quran class to renew their Niyyah ('We read Quran to please Allah!')."}, {"num": 2, "title": "مراتب الدين الثلاث: الإسلام والإيمان والإحسان (حديث جبريل)", "titleEn": "Islam, Faith (Iman), and Excellence (Ihsan)", "narrator": "عمر بن الخطاب رضي الله عنه — رواه مسلم", "ar": "عَنْ عُمَرَ رَضِيَ اللَّهُ عَنْهُ أَيْضًا قَالَ: بَيْنَمَا نَحْنُ جُلُوسٌ عِنْدَ رَسُولِ اللَّهِ ﷺ ذَاتَ يَوْمٍ إِذْ طَلَعَ عَلَيْنَا رَجُلٌ شَدِيدُ بَيَاضِ الثِّيَابِ، شَدِيدُ سَوَادِ الشَّعَرِ، لَا يُرَىٰ عَلَيْهِ أَثَرُ السَّفَرِ، وَلَا يَعْرِفُهُ مِنَّا أَحَدٌ، حَتَّىٰ جَلَسَ إِلَى النَّبِيِّ ﷺ، فَأَسْنَدَ رُكْبَتَيْهِ إِلَىٰ رُكْبَتَيْهِ، وَوَضَعَ كَفَّيْهِ عَلَىٰ فَخِذَيْهِ، وَقَالَ: يَا مُحَمَّدُ أَخْبِرْنِي عَنِ الْإِسْلَامِ. فَقَالَ رَسُولُ اللَّهِ ﷺ: «الْإِسْلَامُ أَنْ تَشْهَدَ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَتُقِيمَ الصَّلَاةَ، وَتُؤْتِيَ الزَّكَاةَ، وَتَصُومَ رَمَضَانَ، وَتَحُجَّ الْبَيْتَ إِنِ اسْتَطَعْتَ إِلَيْهِ سَبِيلًا». قَالَ: صَدَقْتَ. فَعَجِبْنَا لَهُ يَسْأَلُهُ وَيُصَدِّقُهُ! قَالَ: فَأَخْبِرْنِي عَنِ الْإِيمَانِ. قَالَ: «أَنْ تُؤْمِنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الْآخِرِ، وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ». قَالَ: صَدَقْتَ. قَالَ: فَأَخْبِرْنِي عَنِ الْإِحْسَانِ. قَالَ: «أَنْ تَعْبُدَ اللَّهَ كَأَنَّكَ تَرَاهُ، فَإِنْ لَمْ تَكُنْ تَرَاهُ فَإِنَّهُ يَرَاكَ». قَالَ: فَأَخْبِرْنِي عَنِ السَّاعَةِ. قَالَ: «مَا الْمَسْئُولُ عَنْهَا بِأَعْلَمَ مِنَ السَّائِلِ». قَالَ: فَأَخْبِرْنِي عَنْ أَمَارَاتِهَا. قَالَ: «أَنْ تَلِدَ الْأَمَةُ رَبَّتَهَا، وَأَنْ تَرَى الْحُفَاةَ الْعُرَاةَ الْعَالَةَ رِعَاءَ الشَّاءِ يَتَطَاوَلُونَ فِي الْبُنْيَانِ». ثُمَّ انْطَلَقَ، فَلَبِثْتُ مَلِيًّا، ثُمَّ قَالَ: «يَا عُمَرُ، أَتَدْرِي مَنِ السَّائِلُ؟» قُلْتُ: اللَّهُ وَرَسُولُهُ أَعْلَمُ. قَالَ: «فَإِنَّهُ جِبْرِيلُ أَتَاكُمْ يُعَلِّمُكُمْ دِينَكُمْ».", "en": "Umar (may Allah be pleased with him) told how an unknown visitor in spotless white clothing sat close to the Prophet ﷺ and asked him to define Islam, Iman, Ihsan, and the Hour. The Prophet ﷺ explained Islam as the five outward pillars (Shahadah, Prayer, Zakah, Fasting Ramadan, and Hajj when able); Iman as belief in Allah, His angels, His revealed books, His messengers, the Final Day, and Divine Decree (both good and difficult); and Ihsan as worshipping Allah as though you see Him, knowing He always sees you. Regarding the Hour, he clarified that its timing is unknown and mentioned two signs: a slave woman giving birth to her mistress, and humble barefoot shepherds competing in constructing tall buildings. After the visitor departed, the Prophet ﷺ informed Umar that he was Angel Jibril coming to teach the community their faith.", "sharh": "يُسَمَّى «أُمَّ السُّنَّةِ» لِأَنَّهُ جَمَعَ مَرَاتِبَ الدِّينِ الثَّلَاثَ: الْإِسْلَامَ (الْأَعْمَالَ الظَّاهِرَةَ)، وَالْإِيمَانَ (اعْتِقَادَ الْقَلْبِ)، وَالْإِحْسَانَ (مُرَاقَبَةَ اللَّهِ وَإِتْقَانَ الْعِبَادَةِ)، مَعَ بَيَانِ أَدَبِ طَالِبِ الْعِلْمِ فِي الْمَجْلِسِ وَالْإِقْرَارِ بِعَدَمِ الْعِلْمِ فِيمَا يَخْتَصُّ بِاللَّهِ.", "tip": "Teaching Tip: Draw 3 nested circles on your screen: Outer = Islam (5 actions), Middle = Iman (6 beliefs), Core = Ihsan (Allah sees me!)."}, {"num": 3, "title": "أركان الإسلام الخمسة", "titleEn": "The Five Pillars of Islam", "narrator": "عبد الله بن عمر رضي الله عنهما — متفق عليه", "ar": "عَنْ أَبِي عَبْدِ الرَّحْمَٰنِ عَبْدِ اللَّهِ بْنِ عُمَرَ بْنِ الْخَطَّابِ رَضِيَ اللَّهُ عَنْهُمَا قَالَ: سَمِعْتُ رَسُولَ اللَّهِ ﷺ يَقُولُ: «بُنِيَ الْإِسْلَامُ عَلَى خَمْسٍ: شَهَادَةِ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَإِقَامِ الصَّلَاةِ، وَإِيتَاءِ الزَّكَاةِ، وَحَجِّ الْبَيْتِ، وَصَوْمِ رَمَضَانَ».", "en": "Islam is built upon five pillars: testifying that there is no god worthy of worship except Allah and that Muhammad is the Messenger of Allah, establishing the prayer, paying the Zakah, making the pilgrimage to the Sacred House (Hajj), and fasting Ramadan.", "sharh": "شَبَّه النبي ﷺ الإسلام بالبناء العظيم الذي يقوم على خمسة أعمدة راسخة؛ أعظمها الشهادتان ثم العبادات العملية الكبرى.", "tip": "Teaching Tip: Use your five fingers with kids to memorize the Five Pillars easily in 2 minutes."}, {"num": 4, "title": "مراحل خلق الإنسان والخواتيم", "titleEn": "Stages of Human Creation and Final Deeds", "narrator": "عبد الله بن مسعود رضي الله عنه — متفق عليه", "ar": "عَنْ أَبِي عَبْدِ الرَّحْمَٰنِ عَبْدِ اللَّهِ بْنِ مَسْعُودٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: حَدَّثَنَا رَسُولُ اللَّهِ ﷺ وَهُوَ الصَّادِقُ الْمَصْدُوقُ: «إِنَّ أَحَدَكُمْ يُجْمَعُ خَلْقُهُ فِي بَطْنِ أُمِّهِ أَرْبَعِينَ يَوْمًا نُطْفَةً، ثُمَّ يَكُونُ عَلَقَةً مِثْلَ ذَٰلِكَ، ثُمَّ يَكُونُ مُضْغَةً مِثْلَ ذَٰلِكَ، ثُمَّ يُرْسَلُ إِلَيْهِ الْمَلَكُ فَيَنْفُخُ فِيهِ الرُّوحَ، وَيُؤْمَرُ بِأَرْبَعِ كَلِمَاتٍ: بِكَتْبِ رِزْقِهِ، وَأَجَلِهِ، وَعَمَلِهِ، وَشَقِيٌّ أَوْ سَعِيدٌ. فَوَاللَّهِ الَّذِي لَا إِلَٰهَ غَيْرُهُ إِنَّ أَحَدَكُمْ لَيَعْمَلُ بِعَمَلِ أَهْلِ الْجَنَّةِ حَتَّىٰ مَا يَكُونُ بَيْنَهُ وَبَيْنَهَا إِلَّا ذِرَاعٌ فَيَسْبِقُ عَلَيْهِ الْكِتَابُ فَيَعْمَلُ بِعَمَلِ أَهْلِ النَّارِ فَيَدْخُلُهَا، وَإِنَّ أَحَدَكُمْ لَيَعْمَلُ بِعَمَلِ أَهْلِ النَّارِ حَتَّىٰ مَا يَكُونُ بَيْنَهُ وَبَيْنَهَا إِلَّا ذِرَاعٌ فَيَسْبِقُ عَلَيْهِ الْكِتَابُ فَيَعْمَلُ بِعَمَلِ أَهْلِ الْجَنَّةِ فَيَدْخُلُهَا».", "en": "Ibn Mas'ud narrated that the Prophet ﷺ explained how each person is formed in the mother's womb across three 40-day stages (a drop, a clinging clot, and a small lump), after which an angel breathes in the soul and records four matters: provision, lifespan, actions, and ultimate destiny. He then cautioned that deeds are judged by their endings—a person might appear to live righteously yet turn away at the end, while another might repent sincerely near the close of life and enter Paradise.", "sharh": "يُقَرِّرُ الْحَدِيثُ عَظَمَةَ خَلْقِ اللَّهِ لِلْإِنْسَانِ وَشُمُولَ عِلْمِهِ وَقَدَرِهِ، وَيَحُثُّ الْمُسْلِمَ عَلَى عَدَمِ الْغُرُورِ بِعَمَلِهِ وَسُؤَالِ اللَّهِ الثَّبَاتَ وَحُسْنَ الْخَاتِمَةِ، وَعَدَمِ الْيَأْسِ مِنْ رَحْمَةِ اللَّهِ وَالتَّوْبَةِ.", "tip": "Teaching Tip: Remind teens that Allah's mercy stays open—teach them the prophetic Dua: 'Ya Muqallib al-Qulub, thabbit qalbi ala dinik' (Keep my heart firm!)."}, {"num": 5, "title": "اتباع السنة وترك البدعة", "titleEn": "Following Authentic Guidance", "narrator": "عائشة رضي الله عنها — متفق عليه", "ar": "عَنْ أُمِّ الْمُؤْمِنِينَ أُمِّ عَبْدِ اللَّهِ عَائِشَةَ رَضِيَ اللَّهُ عَنْهَا قَالَتْ: قَالَ رَسُولُ اللَّهِ ﷺ: «مَنْ أَحْدَثَ فِي أَمْرِنَا هَٰذَا مَا لَيْسَ مِنْهُ فَهُوَ رَدٌّ». وَفِي رِوَايَةٍ لِمُسْلِمٍ: «مَنْ عَمِلَ عَمَلًا لَيْسَ عَلَيْهِ أَمْرُنَا فَهُوَ رَدٌّ».", "en": "Whoever introduces into this matter of ours (Islam) something that is not part of it will have it rejected. (In Muslim: Whoever performs a deed that is not in accordance with our affair will have it rejected.)", "sharh": "قبول العبادة يقوم على شرطين: الإخلاص لله (الحديث الأول)، والمتابعة لسنة النبي ﷺ (هذا الحديث).", "tip": "Teaching Tip: Explain simply: 'Good deeds need two keys: Sincere Heart (Ikhlas) + Prophet's Way (Sunnah).'"}, {"num": 6, "title": "الحلال بيّن والحرام بيّن وصلاح القلب", "titleEn": "Clear Boundaries and Purity of the Heart", "narrator": "النعمان بن بشير رضي الله عنهما — متفق عليه", "ar": "عَنْ أَبِي عَبْدِ اللَّهِ النُّعْمَانِ بْنِ بَشِيرٍ رَضِيَ اللَّهُ عَنْهُمَا قَالَ: سَمِعْتُ رَسُولَ اللَّهِ ﷺ يَقُولُ: «إِنَّ الْحَلَالَ بَيِّنٌ، وَإِنَّ الْحَرَامَ بَيِّنٌ، وَبَيْنَهُمَا أُمُورٌ مُشْتَبِهَاتٌ لَا يَعْلَمُهُنَّ كَثِيرٌ مِنَ النَّاسِ، فَمَنِ اتَّقَى الشُّبُهَاتِ فَقَدِ اسْتَبْرَأَ لِدِينِهِ وَعِرْضِهِ، وَمَنْ وَقَعَ فِي الشُّبُهَاتِ وَقَعَ فِي الْحَرَامِ، كَالرَّاعِي يَرْعَىٰ حَوْلَ الْحِمَىٰ يُوشِكُ أَنْ يَرْتَعَ فِيهِ، أَلَا وَإِنَّ لِكُلِّ مَلِكٍ حِمًى، أَلَا وَإِنَّ حِمَى اللَّهِ مَحَارِمُهُ، أَلَا وَإِنَّ فِي الْجَسَدِ مُضْغَةً إِذَا صَلَحَتْ صَلَحَ الْجَسَدُ كُلُّهُ، وَإِذَا فَسَدَتْ فَسَدَ الْجَسَدُ كُلُّهُ، أَلَا وَهِيَ الْقَلْبُ».", "en": "An-Nu'man ibn Bashir heard the Prophet ﷺ teach that what is permissible is clear and what is forbidden is clear, with gray areas in between that many people do not recognize. Avoiding doubtful matters protects both faith and honor, whereas drifting into them risks slipping into the forbidden—like a shepherd grazing right along a royal boundary. The Prophet ﷺ concluded by highlighting a tiny piece of flesh inside the body: when it is sound, the entire body is sound; when it is corrupt, the whole body becomes corrupt—and that is the heart.", "sharh": "قَاعِدَةٌ عَظِيمَةٌ فِي الْوَرَعِ وَصِيَانَةِ الدِّينِ وَالْعِرْضِ بِالِابْتِعَادِ عَنِ الْمُشْتَبِهَاتِ، وَفِيهِ بَيَانُ أَنَّ الْقَلْبَ هُوَ مَلِكُ الْجَوَارِحِ فَإِذَا صَلَحَ صَلَحَتِ الْأَقْوَالُ وَالْأَفْعَالُ.", "tip": "Teaching Tip: Use a traffic-light visual with kids: Green = Halal, Red = Haram, Yellow = Doubtful (slow down and stay safe!)."}, {"num": 7, "title": "الدين النصيحة", "titleEn": "Religion Is Sincere Advice", "narrator": "تميم الداري رضي الله عنه — رواه مسلم", "ar": "عَنْ أَبِي رُقَيَّةَ تَمِيمِ بْنِ أَوْسٍ الدَّارِيِّ رَضِيَ اللَّهُ عَنْهُ أَنَّ النَّبِيَّ ﷺ قَالَ: «الدِّينُ النَّصِيحَةُ». قُلْنَا: لِمَنْ؟ قَالَ: «لِلَّهِ، وَلِكِتَابِهِ، وَلِرَسُولِهِ، وَلِأَئِمَّةِ الْمُسْلِمِينَ وَعَامَّتِهِمْ».", "en": "The religion is sincere advice (Nasihah). We asked: 'To whom?' He said: 'To Allah, His Book, His Messenger, and to the leaders of the Muslims and their common folk.'", "sharh": "النصيحة تعني الإخلاص وإرادة الخير؛ والنصيحة لكتاب الله تكون بتلاوته حق تلاوته وتعلمه وتعليمه والعمل به.", "tip": "Teaching Tip: Connect 'Nasihah to Allah's Book' directly to respecting the Mushaf and reciting carefully."}, {"num": 8, "title": "حرمة دم المسلم وماله", "titleEn": "Inviolability of Life and Property", "narrator": "عبد الله بن عمر رضي الله عنهما — متفق عليه", "ar": "عَنِ ابْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا أَنَّ رَسُولَ اللَّهِ ﷺ قَالَ: «أُمِرْتُ أَنْ أُقَاتِلَ النَّاسَ حَتَّىٰ يَشْهَدُوا أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللَّهِ، وَيُقِيمُوا الصَّلَاةَ، وَيُؤْتُوا الزَّكَاةَ، فَإِذَا فَعَلُوا ذَٰلِكَ عَصَمُوا مِنِّي دِمَاءَهُمْ وَأَمْوَالَهُمْ إِلَّا بِحَقِّ الْإِسْلَامِ، وَحِسَابُهُمْ عَلَى اللَّهِ تَعَالَىٰ».", "en": "Ibn Umar reported that the Prophet ﷺ stated that his mission of struggle against hostile combatants ends once people declare faith in Allah and His Messenger, establish prayer, and give Zakah—at which point their lives and possessions are completely protected under Islamic law, while their inner sincerity is left solely to Allah's judgment.", "sharh": "يُبَيِّنُ الْحَدِيثُ عِصْمَةَ دَمِ الْمُسْلِمِ وَمَالِهِ بِإِظْهَارِ شَعَائِرِ الْإِسْلَامِ، وَأَنَّ الْأَحْكَامَ فِي الدُّنْيَا تُبْنَى عَلَى الظَّاهِرِ وَيُوكَلُ مَا فِي الْقُلُوبِ وَالسَّرَائِرِ إِلَى اللَّهِ عَزَّ وَجَلَّ.", "tip": "Teaching Tip: Emphasize the ending ('their reckoning is with Allah')—we judge people kindly by outward good and never pry into anyone's heart."}, {"num": 9, "title": "التكليف بقدر الاستطاعة", "titleEn": "Doing What You Are Able", "narrator": "أبو هريرة رضي الله عنه — متفق عليه", "ar": "عَنْ أَبِي هُرَيْرَةَ عَبْدِ الرَّحْمَٰنِ بْنِ صَخْرٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: سَمِعْتُ رَسُولَ اللَّهِ ﷺ يَقُولُ: «مَا نَهَيْتُكُمْ عَنْهُ فَاجْتَنِبُوهُ، وَمَا أَمَرْتُكُمْ بِهِ فَأْتُوا مِنْهُ مَا اسْتَطَعْتُمْ؛ فَإِنَّمَا أَهْلَكَ الَّذِينَ مِنْ قَبْلِكُمْ كَثْرَةُ مَسَائِلِهِمْ وَاخْتِلَافُهُمْ عَلَى أَنْبِيَائِهِمْ».", "en": "What I have forbidden for you, avoid; and what I have ordered you to do, do as much of it as you can. For verily, it was only excessive questioning and disagreeing with their prophets that destroyed those before you.", "sharh": "يُبيّن الحديث يسر الشريعة الإسلامية؛ فالممنوع يُترك كله، والمأمور يُؤتى منه بقدر الطاقة مع صدق البذل.", "tip": "Teaching Tip: Encourages students who struggle with Arabic pronunciation—Allah rewards every sincere effort!"}, {"num": 10, "title": "إن الله طيب لا يقبل إلا طيبًا", "titleEn": "Allah Is Pure and Accepts Only Pure Deeds", "narrator": "أبو هريرة رضي الله عنه — رواه مسلم", "ar": "عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «إِنَّ اللَّهَ تَعَالَىٰ طَيِّبٌ لَا يَقْبَلُ إِلَّا طَيِّبًا، وَإِنَّ اللَّهَ أَمَرَ الْمُؤْمِنِينَ بِمَا أَمَرَ بِهِ الْمُرْسَلِينَ، فَقَالَ تَعَالَىٰ: ﴿يَا أَيُّهَا الرُّسُلُ كُلُوا مِنَ الطَّيِّبَاتِ وَاعْمَلُوا صَالِحًا﴾، وَقَالَ تَعَالَىٰ: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا كُلُوا مِنْ طَيِّبَاتِ مَا رَزَقْنَاكُمْ﴾، ثُمَّ ذَكَرَ الرَّجُلَ يُطِيلُ السَّفَرَ أَشْعَثَ أَغْبَرَ يَمُدُّ يَدَيْهِ إِلَى السَّمَاءِ: يَا رَبِّ، يَا رَبِّ، وَمَطْعَمُهُ حَرَامٌ، وَمَشْرَبُهُ حَرَامٌ، وَمَلْبَسُهُ حَرَامٌ، وَغُذِّيَ بِالْحَرَامِ، فَأَنَّىٰ يُسْتَجَابُ لِذَٰلِكَ؟».", "en": "Abu Hurairah narrated that the Prophet ﷺ reminded us that Allah is Pure and accepts only what is pure, and that He commanded both messengers and believers to eat from wholesome, lawful provision and perform righteous deeds. He then gave the example of a dusty, weary traveler raising his hands in earnest prayer saying 'O Lord, O Lord!'—yet his food, drink, clothing, and nourishment are all unlawful, so how could his prayer be answered?", "sharh": "يُؤَكِّدُ الْحَدِيثُ أَنَّ طِيبَ الْمَكْسَبِ وَأَكْلَ الْحَلَالِ مِنْ أَعْظَمِ أَسْبَابِ قَبُولِ الْأَعْمَالِ وَإِجَابَةِ الدُّعَاءِ، وَأَنَّ أَكْلَ الْحَرَامِ يَمْنَعُ اسْتِجَابَةَ الدُّعَاءِ وَلَوْ تَوَفَّرَتْ أَسْبَابُهَا كَالسَّفَرِ وَالْإِلْحَاحِ.", "tip": "Teaching Tip: Connect lawful earning and halal food directly to answered Dua—kids easily understand 'clean fuel makes our Dua strong!'"}, {"num": 11, "title": "الورع وترك الشبهات", "titleEn": "Leaving What Causes Doubt", "narrator": "الحسن بن علي رضي الله عنهما — رواه الترمذي والنسائي", "ar": "عَنْ أَبِي مُحَمَّدٍ الْحَسَنِ بْنِ عَلِيِّ بْنِ أَبِي طَالِبٍ سِبْطِ رَسُولِ اللَّهِ ﷺ وَرَيْحَانَتِهِ رَضِيَ اللَّهُ عَنْهُمَا قَالَ: حَفِظْتُ مِنْ رَسُولِ اللَّهِ ﷺ: «دَعْ مَا يَرِيبُكَ إِلَى مَا لَا يَرِيبُكَ».", "en": "Leave that which makes you doubt for that which does not make you doubt.", "sharh": "قاعدة عظيمة في الورع وراحة القلب؛ فإذا شك المسلم في أمرٍ أهو حلال أم حرام تركه إلى الواضح المطمئن.", "tip": "Teaching Tip: Great practical rule for Muslim kids living in the West when checking halal food ingredients."}, {"num": 12, "title": "الاشتغال بما ينفع", "titleEn": "Leaving What Does Not Concern You", "narrator": "أبو هريرة رضي الله عنه — رواه الترمذي وغيره", "ar": "عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيهِ».", "en": "Part of the perfection of one's Islam is leaving that which does not concern them.", "sharh": "من علامات نضج المسلم وحسن دينه حفظ وقته ولسانه عن الفضول، والانشغال بما ينفعه في دينه ودنياه.", "tip": "Teaching Tip: Helps teach respectful online manners and focus during group classes."}, {"num": 13, "title": "محبة الخير للآخرين", "titleEn": "Loving Good for Your Brother", "narrator": "أنس بن مالك رضي الله عنه — متفق عليه", "ar": "عَنْ أَبِي حَمْزَةَ أَنَسِ بْنِ مَالِكٍ رَضِيَ اللَّهُ عَنْهُ خَادِمِ رَسُولِ اللَّهِ ﷺ عَنِ النَّبِيِّ ﷺ قَالَ: «لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ».", "en": "None of you truly believes until they love for their brother what they love for themselves.", "sharh": "المقصود كمال الإيمان؛ فالمؤمن سليم الصدر، يفرح لنجاح غيره ولا يحسد أحدًا على خيرٍ آتاه الله.", "tip": "Teaching Tip: Ask kids: 'How do we practice this with our siblings or classmates today?'"}, {"num": 14, "title": "عظم حرمة دم المسلم", "titleEn": "Sanctity of Human Life in Islam", "narrator": "عبد الله بن مسعود رضي الله عنه — متفق عليه", "ar": "عَنِ ابْنِ مَسْعُودٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «لَا يَحِلُّ دَمُ امْرِئٍ مُسْلِمٍ إِلَّا بِإِحْدَىٰ ثَلَاثٍ: الثَّيِّبُ الزَّانِي، وَالنَّفْسُ بِالنَّفْسِ، وَالتَّارِكُ لِدِينِهِ الْمُفَارِقُ لِلْجَمَاعَةِ».", "en": "Ibn Mas'ud narrated that the Prophet ﷺ affirmed the absolute sanctity of a believer's life, making clear that shedding blood is strictly prohibited except under three narrow judicial rulings executed solely by lawful Islamic authority and courts.", "sharh": "يُقَرِّرُ الْحَدِيثُ عِظَمَ حُرْمَةِ الدِّمَاءِ وَتَحْرِيمَ الْعُدْوَانِ عَلَى النَّفْسِ الْبَشَرِيَّةِ، وَأَنَّ إِقَامَةَ الْحُدُودِ وَالْقِصَاصِ مِنِ اخْتِصَاصِ الْقَضَاءِ وَوَلِيِّ الْأَمْرِ حِفْظًا لِلْأَمْنِ وَالْمُجْتَمَعِ وَلَيْسَتْ لِآحَادِ النَّاسِ.", "tip": "Teaching Tip: When teaching older students, highlight that Islamic legal penalties belong strictly to formal courts—never to individuals—showing Islam's protection of life and order."}, {"num": 15, "title": "آداب الكلام وإكرام الجار والضيف", "titleEn": "Good Speech, Neighbor & Guest", "narrator": "أبو هريرة رضي الله عنه — متفق عليه", "ar": "عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ أَنَّ رَسُولَ اللَّهِ ﷺ قَالَ: «مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ جَارَهُ، وَمَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيُكْرِمْ ضَيْفَهُ».", "en": "Whoever believes in Allah and the Last Day should speak good or remain silent; whoever believes in Allah and the Last Day should honor their neighbor; and whoever believes in Allah and the Last Day should honor their guest.", "sharh": "جمع الحديث ثلاث ركائز للأخلاق الاجتماعية: حفظ اللسان، وحسن الجوار، وإكرام الضيف، وربطها جميعًا بالإيمان.", "tip": "Teaching Tip: The golden filter for speech: 'Is it true? Is it kind? Is it helpful?'"}, {"num": 16, "title": "النهي عن الغضب وضبط النفس", "titleEn": "Do Not Become Angry", "narrator": "أبو هريرة رضي الله عنه — رواه البخاري", "ar": "عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ أَنَّ رَجُلًا قَالَ لِلنَّبِيِّ ﷺ: أَوْصِنِي. قَالَ: «لَا تَغْضَبْ»، فَرَدَّدَ مِرَارًا، قَالَ: «لَا تَغْضَبْ».", "en": "A man said to the Prophet ﷺ: 'Advise me.' He said: 'Do not become angry.' The man repeated his request several times, and each time he said: 'Do not become angry.'", "sharh": "المقصود ضبط النفس عند ثوران الغضب وتجنب أسبابه ومقتضياته؛ وهو من أعظم صفات المعلم الناجح مع الأطفال.", "tip": "Teaching Tip: Essential reminder for both teachers and students—stay calm, smile, and seek refuge from Shaytan."}, {"num": 17, "title": "الإحسان في كل شيء", "titleEn": "Excellence (Ihsan) in Everything", "narrator": "شداد بن أوس رضي الله عنه — رواه مسلم", "ar": "عَنْ أَبِي يَعْلَى شَدَّادِ بْنِ أَوْسٍ رَضِيَ اللَّهُ عَنْهُ عَنْ رَسُولِ اللَّهِ ﷺ قَالَ: «إِنَّ اللَّهَ كَتَبَ الْإِحْسَانَ عَلَى كُلِّ شَيْءٍ، فَإِذَا قَتَلْتُمْ فَأَحْسِنُوا الْقِتْلَةَ، وَإِذَا ذَبَحْتُمْ فَأَحْسِنُوا الذِّبْحَةَ، وَلْيُحِدَّ أَحَدُكُمْ شَفْرَتَهُ وَلْيُرِحْ ذَبِيحَتَهُ».", "en": "Verily, Allah has prescribed excellence (Ihsan) in all things. So if you kill, do so well; and if you slaughter, do so well. Let each one of you sharpen their blade and let them spare suffering to the animal they slaughter.", "sharh": "الإحسان يعني الإتقان والرفق في جميع الأعمال، ومن ذلك إتقان المعلم لتحضير درسه ولطفه في التعامل مع طلابه.", "tip": "Teaching Tip: Define 'Ihsan' as doing your very best in worship, study, and kindness to all creatures."}, {"num": 18, "title": "التقوى ومحو السيئة وحسن الخلق", "titleEn": "Taqwa, Good Deeds & Good Character", "narrator": "أبو ذر ومعاذ بن جبل رضي الله عنهما — رواه الترمذي", "ar": "عَنْ أَبِي ذَرٍّ جُنْدُبِ بْنِ جُنَادَةَ، وَأَبِي عَبْدِ الرَّحْمَٰنِ مُعَاذِ بْنِ جَبَلٍ رَضِيَ اللَّهُ عَنْهُمَا عَنْ رَسُولِ اللَّهِ ﷺ قَالَ: «اتَّقِ اللَّهَ حَيْثُمَا كُنْتَ، وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ».", "en": "Be mindful of Allah (have Taqwa) wherever you are, follow a bad deed with a good deed and it will erase it, and treat people with good character.", "sharh": "ثلاث وصايا جامعة: حق الله في السر والعلن، وتدارك الزلات بالتوبة والحسنات، ومعاملة الناس بأحسن الأخلاق.", "tip": "Teaching Tip: Break it into 3 life habits: (1) Allah sees me, (2) Fix mistakes with good, (3) Be kind to everyone."}, {"num": 19, "title": "وصية النبي ﷺ لابن عباس (احفظ الله يحفظك)", "titleEn": "Be Mindful of Allah & He Will Protect You", "narrator": "عبد الله بن عباس رضي الله عنهما — رواه الترمذي", "ar": "عَنْ أَبِي الْعَبَّاسِ عَبْدِ اللَّهِ بْنِ عَبَّاسٍ رَضِيَ اللَّهُ عَنْهُمَا قَالَ: كُنْتُ خَلْفَ النَّبِيِّ ﷺ يَوْمًا، فَقَالَ: «يَا غُلَامُ، إِنِّي أُعَلِّمُكَ كَلِمَاتٍ: احْفَظِ اللَّهَ يَحْفَظْكَ، احْفَظِ اللَّهَ تَجِدْهُ تُجَاهَكَ، إِذَا سَأَلْتَ فَاسْأَلِ اللَّهَ، وَإِذَا اسْتَعَنْتَ فَاسْتَعِنْ بِاللَّهِ، وَاعْلَمْ أَنَّ الْأُمَّةَ لَوِ اجْتَمَعَتْ عَلَى أَنْ يَنْفَعُوكَ بِشَيْءٍ لَمْ يَنْفَعُوكَ إِلَّا بِشَيْءٍ قَدْ كَتَبَهُ اللَّهُ لَكَ، وَإِنِ اجْتَمَعُوا عَلَى أَنْ يَضُرُّوكَ بِشَيْءٍ لَمْ يَضُرُّوكَ إِلَّا بِشَيْءٍ قَدْ كَتَبَهُ اللَّهُ عَلَيْكَ؛ رُفِعَتِ الْأَقْلَامُ وَجَفَّتِ الصُّحُفُ».", "en": "Young boy, I shall teach you some words: Be mindful of Allah, and He will protect you. Be mindful of Allah, and you will find Him before you. When you ask, ask Allah; and when you seek help, seek help from Allah. Know that if the whole nation gathered to benefit you, they could only benefit you with what Allah has already written for you; and if they gathered to harm you, they could only harm you with what Allah has already written for you. The pens have been lifted and the pages have dried.", "sharh": "درس تربوي نبوي عظيم لطفل صغير، يغرس فيه التوكل على الله، والتعلق به في الدعاء، والطمأنينة بقضاء الله وقدره.", "tip": "Teaching Tip: One of the best Hadiths to teach pre-teens & teens about confidence, Dua, and Al-Qadar."}, {"num": 20, "title": "الحياء من أخلاق النبوة", "titleEn": "Modesty (Haya') Is from Prophetic Wisdom", "narrator": "أبو مسعود البدري رضي الله عنه — رواه البخاري", "ar": "عَنْ أَبِي مَسْعُودٍ عُقْبَةَ بْنِ عَمْرٍو الْأَنْصَارِيِّ الْبَدْرِيِّ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «إِنَّ مِمَّا أَدْرَكَ النَّاسُ مِنْ كَلَامِ النُّبُوَّةِ الْأُولَى: إِذَا لَمْ تَسْتَحِ فَاصْنَعْ مَا شِئْتَ».", "en": "Indeed, among the words people obtained from the earlier Prophets is: If you feel no modesty (shame), then do as you wish.", "sharh": "الحياء خلق كريم يحجز صاحبه عن القبيح؛ فإذا فُقد الحياء لم يبقَ مانع داخلي يمنع الإنسان من السوء.", "tip": "Teaching Tip: Clarify that 'Haya' is NOT shyness about asking good questions—it is dignity and self-respect."}, {"num": 21, "title": "الاستقامة على الإيمان", "titleEn": "Believe in Allah & Stay Steadfast", "narrator": "سفيان بن عبد الله الثقفي رضي الله عنه — رواه مسلم", "ar": "عَنْ أَبِي عَمْرٍو — وَقِيلَ: أَبِي عَمْرَةَ — سُفْيَانَ بْنِ عَبْدِ اللَّهِ الثَّقَفِيِّ رَضِيَ اللَّهُ عَنْهُ قَالَ: قُلْتُ: يَا رَسُولَ اللَّهِ، قُلْ لِي فِي الْإِسْلَامِ قَوْلًا لَا أَسْأَلُ عَنْهُ أَحَدًا غَيْرَكَ. قَالَ: «قُلْ: آمَنْتُ بِاللَّهِ، ثُمَّ اسْتَقِمْ».", "en": "I said: 'O Messenger of Allah, tell me something about Islam which I will not have to ask anyone else about.' He said: 'Say: I believe in Allah, and then remain steadfast.'", "sharh": "جمع الدين كله في كلمتين: الإيمان الصادق بالله، والاستقامة المستمرة على طاعته في الأقوال والأفعال.", "tip": "Teaching Tip: Steadfastness (Istiqamah) in Quran means reading even 5 minutes every single day consistently."}, {"num": 22, "title": "الطريق المستقيم إلى الجنة", "titleEn": "The Clear Path to Paradise", "narrator": "جابر بن عبد الله رضي الله عنهما — رواه مسلم", "ar": "عَنْ أَبِي عَبْدِ اللَّهِ جَابِرِ بْنِ عَبْدِ اللَّهِ الْأَنْصَارِيِّ رَضِيَ اللَّهُ عَنْهُمَا أَنَّ رَجُلًا سَأَلَ رَسُولَ اللَّهِ ﷺ فَقَالَ: أَرَأَيْتَ إِذَا صَلَّيْتُ الْمَكْتُوبَاتِ، وَصُمْتُ رَمَضَانَ، وَأَحْلَلْتُ الْحَلَالَ، وَحَرَّمْتُ الْحَرَامَ، وَلَمْ أَزِدْ عَلَىٰ ذَٰلِكَ شَيْئًا، أَأَدْخُلُ الْجَنَّةَ؟ قَالَ: «نَعَمْ».", "en": "Jabir ibn Abdullah reported that a man asked the Prophet ﷺ: 'If I perform all the obligatory prayers, fast the month of Ramadan, treat the lawful as lawful, stay away from the forbidden, and add nothing extra beyond that—will I enter Paradise?' The Prophet ﷺ answered simply: 'Yes.'", "sharh": "يُظْهِرُ الْحَدِيثُ يَسْرَ الْإِسْلَامِ وَوُضُوحَ طَرِيقِ النَّجَاةِ؛ فَالْمُحَافَظَةُ عَلَى الْفَرَائِضِ وَاجْتِنَابُ الْمُحَرَّمَاتِ سَبَبٌ لِدُخُولِ الْجَنَّةِ، وَالنَّوَافِلُ تَرْفَعُ الدَّرَجَاتِ وَتَجْبُرُ النَّقْصَ.", "tip": "Teaching Tip: Reassure new or young Muslims that Islam is manageable and joyful—master the core Fard duties first, then grow step by step!"}, {"num": 23, "title": "الطهور شطر الإيمان وفضل الذكر", "titleEn": "Purity Is Half of Faith & Value of Dhikr", "narrator": "أبو مالك الأشعري رضي الله عنه — رواه مسلم", "ar": "عَنْ أَبِي مَالِكٍ الْحَارِثِ بْنِ عَاصِمٍ الْأَشْعَرِيِّ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «الطُّهُورُ شَطْرُ الْإِيمَانِ، وَالْحَمْدُ لِلَّهِ تَمْلَأُ الْمِيزَانَ، وَسُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ تَمْلَآَنِ — أَوْ تَمْلَأُ — مَا بَيْنَ السَّمَاءِ وَالْأَرْضِ، وَالصَّلَاةُ نُورٌ، وَالصَّدَقَةُ بُرْهَانٌ، وَالصَّبْرُ ضِيَاءٌ، وَالْقُرْآنُ حُجَّةٌ لَكَ أَوْ عَلَيْكَ؛ كُلُّ النَّاسِ يَغْدُو، فَبَائِعٌ نَفْسَهُ فَمُعْتِقُهَا أَوْ مُوبِقُهَا».", "en": "Purity is half of faith. 'Alhamdulillah' fills the scale, and 'SubhanAllah' and 'Alhamdulillah' fill what is between the heavens and the earth. Prayer is light, charity is proof, patience is illumination, and the Quran is a proof either for you or against you. Everyone starts their day selling their soul—either freeing it or ruining it.", "sharh": "يعظّم الحديث شأن الطهارة والذكر والصلاة والصدقة والصبر والقرآن، ويحثّ المسلم على استثمار يومه في طاعة الله.", "tip": "Teaching Tip: Use vivid images with students: Prayer = Light, Patience = Sunlight, Quran = Best Friend & Proof."}, {"num": 24, "title": "تحريم الظلم وغنى الله عن خلقه (حديث قدسي)", "titleEn": "Forbidding Injustice & Allah's Self-Sufficiency", "narrator": "أبو ذر الغفاري رضي الله عنه — رواه مسلم", "ar": "عَنْ أَبِي ذَرٍّ الْغِفَارِيِّ رَضِيَ اللَّهُ عَنْهُ عَنِ النَّبِيِّ ﷺ فِيمَا يَرْوِيهِ عَنْ رَبِّهِ عَزَّ وَجَلَّ أَنَّهُ قَالَ: «يَا عِبَادِي إِنِّي حَرَّمْتُ الظُّلْمَ عَلَىٰ نَفْسِي وَجَعَلْتُهُ بَيْنَكُمْ مُحَرَّمًا فَلَا تَظَالَمُوا. يَا عِبَادِي كُلُّكُمْ ضَالٌّ إِلَّا مَنْ هَدَيْتُهُ فَاسْتَهْدُونِي أَهْدِكُمْ. يَا عِبَادِي كُلُّكُمْ جَائِعٌ إِلَّا مَنْ أَطْعَمْتُهُ فَاسْتَطْعِمُونِي أُطْعِمْكُمْ. يَا عِبَادِي كُلُّكُمْ عَارٍ إِلَّا مَنْ كَسَوْتُهُ فَاسْتَكْسُونِي أَكْسُكُمْ. يَا عِبَادِي إِنَّكُمْ تُخْطِئُونَ بِاللَّيْلِ وَالنَّهَارِ وَأَنَا أَغْفِرُ الذُّنُوبَ جَمِيعًا فَاسْتَغْفِرُونِي أَغْفِرْ لَكُمْ. يَا عِبَادِي إِنَّكُمْ لَنْ تَبْلُغُوا ضَرِّي فَتَضُرُّونِي وَلَنْ تَبْلُغُوا نَفْعِي فَتَنْفَعُونِي. يَا عِبَادِي لَوْ أَنَّ أَوَّلَكُمْ وَآخِرَكُمْ وَإِنْسَكُمْ وَجِنَّكُمْ كَانُوا عَلَىٰ أَتْقَىٰ قَلْبِ رَجُلٍ وَاحِدٍ مِنْكُمْ مَا زَادَ ذَٰلِكَ فِي مُلْكِي شَيْئًا. يَا عِبَادِي لَوْ أَنَّ أَوَّلَكُمْ وَآخِرَكُمْ وَإِنْسَكُمْ وَجِنَّكُمْ كَانُوا عَلَىٰ أَفْجَرِ قَلْبِ رَجُلٍ وَاحِدٍ مِنْكُمْ مَا نَقَصَ ذَٰلِكَ مِنْ مُلْكِي شَيْئًا. يَا عِبَادِي لَوْ أَنَّ أَوَّلَكُمْ وَآخِرَكُمْ وَإِنْسَكُمْ وَجِنَّكُمْ قَامُوا فِي صَعِيدٍ وَاحِدٍ فَسَأَلُونِي فَأَعْطَيْتُ كُلَّ إِنْسَانٍ مَسْأَلَتَهُ مَا نَقَصَ ذَٰلِكَ مِمَّا عِنْدِي إِلَّا كَمَا يَنْقُصُ الْمِخْيَطُ إِذَا أُدْخِلَ الْبَحْرَ. يَا عِبَادِي إِنَّمَا هِيَ أَعْمَالُكُمْ أُحْصِيهَا لَكُمْ ثُمَّ أُوَفِّيكُمْ إِيَّاهَا، فَمَنْ وَجَدَ خَيْرًا فَلْيَحْمَدِ اللَّهَ، وَمَنْ وَجَدَ غَيْرَ ذَٰلِكَ فَلَا يَلُومَنَّ إِلَّا نَفْسَهُ».", "en": "In this profound Hadith Qudsi narrated by Abu Dharr, Allah addresses all humanity ten times as 'My servants': He has forbidden injustice for Himself and among His creation; every person needs His guidance, food, clothing, and forgiveness, so we must turn directly to Him in prayer. Neither the combined righteousness nor disobedience of all humans and jinn can add to or diminish Allah's dominion, and granting every creature's request reduces His treasures no more than a needle dipped in the ocean. In the end, our own deeds are carefully recorded and returned to us—so whoever finds good should praise Allah, and whoever finds otherwise should blame only themselves.", "sharh": "حَدِيثٌ قُدْسِيٌّ جَلِيلٌ يَجْمَعُ تَحْرِيمَ الظُّلْمِ، وَافْتِقَارَ الْخَلْقِ إِلَى اللَّهِ فِي الْهِدَايَةِ وَالرِّزْقِ وَالْمَغْفِرَةِ، وَغِنَى اللَّهِ التَّامَّ عَنْ عِبَادِهِ، وَسَعَةَ خَزَائِنِهِ، وَتَثْبِيتَ مَبْدَأِ الْمَسْؤُولِيَّةِ الْفَرْدِيَّةِ عَنِ الْأَعْمَالِ.", "tip": "Teaching Tip: Use the vivid 'needle in the ocean' image with kids to help them imagine how limitless Allah's generosity is whenever they make Dua!"}, {"num": 25, "title": "أبواب الصدقة الواسعة لكل مسلم", "titleEn": "Every Good Deed and Dhikr Is Charity", "narrator": "أبو ذر رضي الله عنه — رواه مسلم", "ar": "عَنْ أَبِي ذَرٍّ رَضِيَ اللَّهُ عَنْهُ أَيْضًا أَنَّ نَاسًا مِنْ أَصْحَابِ رَسُولِ اللَّهِ ﷺ قَالُوا لِلنَّبِيِّ ﷺ: يَا رَسُولَ اللَّهِ، ذَهَبَ أَهْلُ الدُّثُورِ بِالْأُجُورِ، يُصَلُّونَ كَمَا نُصَلِّي، وَيَصُومُونَ كَمَا نَصُومُ، وَيَتَصَدَّقُونَ بِفُضُولِ أَمْوَالِهِمْ. قَالَ: «أَوَلَيْسَ قَدْ جَعَلَ اللَّهُ لَكُمْ مَا تَصَّدَّقُونَ؟ إِنَّ بِكُلِّ تَسْبِيحَةٍ صَدَقَةً، وَكُلِّ تَكْبِيرَةٍ صَدَقَةً، وَكُلِّ تَحْمِيدَةٍ صَدَقَةً، وَكُلِّ تَهْلِيلَةٍ صَدَقَةً، وَأَمْرٌ بِالْمَعْرُوفِ صَدَقَةٌ، وَنَهْيٌ عَنْ مُنْكَرٍ صَدَقَةٌ، وَفِي بُضْعِ أَحَدِكُمْ صَدَقَةٌ». قَالُوا: يَا رَسُولَ اللَّهِ، أَيَأْتِي أَحَدُنَا شَهْوَتَهُ وَيَكُونُ لَهُ فِيهَا أَجْرٌ؟ قَالَ: «أَرَأَيْتُمْ لَوْ وَضَعَهَا فِي حَرَامٍ أَكَانَ عَلَيْهِ وِزْرٌ؟ فَكَذَٰلِكَ إِذَا وَضَعَهَا فِي الْحَلَالِ كَانَ لَهُ أَجْرٌ».", "en": "Some less wealthy Companions felt sad that rich believers could earn extra rewards through financial charity on top of prayer and fasting. The Prophet ﷺ comforted them by showing that Allah opened countless doors of charity for everyone: every SubhanAllah, Allahu Akbar, Alhamdulillah, and La ilaha illa Allah is charity; encouraging good and discouraging harm are charity; and even fulfilling lawful family intimacy with good intention earns reward.", "sharh": "يُبَيِّنُ الْحَدِيثُ رَحْمَةَ اللَّهِ وَعَدْلَهُ؛ فَالْصَّدَقَةُ لَا تَقْتَصِرُ عَلَى الْمَالِ، بَلْ تَشْمَلُ الذِّكْرَ وَالْأَمْرَ بِالْمَعْرُوفِ وَكُلَّ عَمَلٍ مُبَاحٍ إِذَا صَحَّتْ فِيهِ النِّيَّةُ.", "tip": "Teaching Tip: Ask children: 'Can you give charity today even with zero dollars in your pocket?' List 3 free charities together (Dhikr, smiling, helping mom)!"}, {"num": 26, "title": "صدقة كل مفصل في الإنسان يوميًا", "titleEn": "Daily Charity for Every Joint in the Body", "narrator": "أبو هريرة رضي الله عنه — متفق عليه", "ar": "عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «كُلُّ سُلَامَىٰ مِنَ النَّاسِ عَلَيْهِ صَدَقَةٌ كُلَّ يَوْمٍ تَطْلُعُ فِيهِ الشَّمْسُ: تَعْدِلُ بَيْنَ اثْنَيْنِ صَدَقَةٌ، وَتُعِينُ الرَّجُلَ فِي دَابَّتِهِ فَتَحْمِلُهُ عَلَيْهَا أَوْ تَرْفَعُ لَهُ عَلَيْهَا مَتَاعَهُ صَدَقَةٌ، وَالْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ، وَبِكُلِّ خُطْوَةٍ تَمْشِيهَا إِلَى الصَّلَاةِ صَدَقَةٌ، وَتُمِيطُ الْأَذَىٰ عَنِ الطَّرِيقِ صَدَقَةٌ».", "en": "Abu Hurairah narrated that the Prophet ﷺ taught that every single joint in a person's body owes a daily act of gratitude whenever the sun rises: making peace fairly between two people, helping someone load their vehicle or carry luggage, speaking a kind word, every step walked toward prayer, and removing a harmful object from the road are all counted as charity.", "sharh": "شُكْرُ نِعْمَةِ الْجَسَدِ وَالْمَفَاصِلِ يَكُونُ بِالْإِحْسَانِ الْيَوْمِيِّ لِلنَّاسِ وَلِلْمُجْتَمَعِ بِالْإِصْلَاحِ وَالْمُسَاعَدَةِ وَالْكَلِمَةِ الطَّيِّبَةِ وَإِزَالَةِ الْأَذَى، وَيُجْزِئُ عَنْ ذَٰلِكَ رَكْعَتَا الضُّحَى كَمَا وَرَدَ فِي حَدِيثٍ آخَرَ.", "tip": "Teaching Tip: Turn this into a fun weekly 'Kindness Quest' for students—earning points for picking up trash, saying kind words, and helping siblings!"}, {"num": 27, "title": "البر حسن الخلق", "titleEn": "Righteousness Is Good Character", "narrator": "النواس بن سمعان رضي الله عنه — رواه مسلم", "ar": "عَنِ النَّوَّاسِ بْنِ سَمْعَانَ رَضِيَ اللَّهُ عَنْهُ عَنِ النَّبِيِّ ﷺ قَالَ: «الْبِرُّ حُسْنُ الْخُلُقِ، وَالْإِثْمُ مَا حَاكَ فِي نَفْسِكَ وَكَرِهْتَ أَنْ يَطَّلِعَ عَلَيْهِ النَّاسُ».", "en": "Righteousness is good character, and sin is that which wavers in your chest and which you dislike people knowing about.", "sharh": "ميزان واضح للفطرة السليمة؛ فالخير يطمئن إليه القلب وتُحسّنه الأخلاق، والإثم يقلق النفس ويخجل صاحبه من ظهوره.", "tip": "Teaching Tip: Help children listen to their clean Fitrah when deciding whether an action is right or wrong."}, {"num": 28, "title": "التمسك بالسنة والسمع والطاعة (موعظة مودّع)", "titleEn": "Holding Fast to the Sunnah & Avoiding Divisions", "narrator": "العرباض بن سارية رضي الله عنه — رواه أبو داود والترمذي", "ar": "عَنْ أَبِي نَجِيحٍ الْعِرْبَاضِ بْنِ سَارِيَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: وَعَظَنَا رَسُولُ اللَّهِ ﷺ مَوْعِظَةً وَجِلَتْ مِنْهَا الْقُلُوبُ، وَذَرَفَتْ مِنْهَا الْعُيُونُ، فَقُلْنَا: يَا رَسُولَ اللَّهِ، كَأَنَّهَا مَوْعِظَةُ مُوَدِّعٍ فَأَوْصِنَا. قَالَ: «أُوصِيكُمْ بِتَقْوَى اللَّهِ عَزَّ وَجَلَّ، وَالسَّمْعِ وَالطَّاعَةِ وَإِنْ تَأَمَّرَ عَلَيْكُمْ عَبْدٌ، فَإِنَّهُ مَنْ يَعِشْ مِنْكُمْ فَسَيَرَى اخْتِلَافًا كَثِيرًا، فَعَلَيْكُمْ بِسُنَّتِي وَسُنَّةِ الْخُلَفَاءِ الرَّاشِدِينَ الْمَهْدِيِّينَ عَضُّوا عَلَيْهَا بِالنَّوَاجِذِ، وَإِيَّاكُمْ وَمُحْدَثَاتِ الْأُمُورِ، فَإِنَّ كُلَّ بِدْعَةٍ ضَلَالَةٌ».", "en": "Al-Irbad ibn Sariyah recalled a deeply moving reminder from the Prophet ﷺ that brought tears to the Companions' eyes, prompting them to ask for parting advice. He counselled them to remain mindful of Allah, to uphold lawful order and leadership, and—when disagreements multiply in later times—to hold tightly onto his authentic Sunnah and the guided path of the Rightly Guided Caliphs while staying clear of religious innovations.", "sharh": "وَصِيَّةٌ نَبَوِيَّةٌ جَامِعَةٌ لِلسَّلَامَةِ عِنْدَ كَثْرَةِ الِاخْتِلَافِ: تَقْوَى اللَّهِ، وَلُزُومُ الْجَمَاعَةِ، وَالتَّمَسُّكُ بِالسُّنَّةِ الصَّحِيحَةِ وَمَنْهَجِ الْخُلَفَاءِ الرَّاشِدِينَ، وَالْحَذَرُ مِنَ الِابْتِدَاعِ فِي الدِّينِ.", "tip": "Teaching Tip: Explain 'bite onto it with your molar teeth' as a vivid metaphor for holding firmly to authentic Islamic guidance even when trends around you change."}, {"num": 29, "title": "أبواب الخير وحفظ اللسان", "titleEn": "Gates of Goodness and Guarding the Tongue", "narrator": "معاذ بن جبل رضي الله عنه — رواه الترمذي", "ar": "عَنْ مُعَاذِ بْنِ جَبَلٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: قُلْتُ: يَا رَسُولَ اللَّهِ، أَخْبِرْنِي بِعَمَلٍ يُدْخِلُنِي الْجَنَّةَ وَيُبَاعِدُنِي عَنِ النَّارِ. قَالَ: «لَقَدْ سَأَلْتَ عَنْ عَظِيمٍ، وَإِنَّهُ لَيَسِيرٌ عَلَىٰ مَنْ يَسَّرَهُ اللَّهُ تَعَالَىٰ عَلَيْهِ: تَعْبُدُ اللَّهَ لَا تُشْرِكُ بِهِ شَيْئًا، وَتُقِيمُ الصَّلَاةَ، وَتُؤْتِي الزَّكَاةَ، وَتَصُومُ رَمَضَانَ، وَتَحُجُّ الْبَيْتَ». ثُمَّ قَالَ: «أَلَا أَدُلُّكَ عَلَىٰ أَبْوَابِ الْخَيْرِ؟ الصَّوْمُ جُنَّةٌ، وَالصَّدَقَةُ تُطْفِئُ الْخَطِيئَةَ كَمَا يُطْفِئُ الْمَاءُ النَّارَ، وَصَلَاةُ الرَّجُلِ فِي جَوْفِ اللَّيْلِ»، ثُمَّ تَلَا: ﴿تَتَجَافَىٰ جُنُوبُهُمْ عَنِ الْمَضَاجِعِ﴾ حَتَّىٰ بَلَغَ ﴿يَعْمَلُونَ﴾. ثُمَّ قَالَ: «أَلَا أُخْبِرُكَ بِرَأْسِ الْأَمْرِ وَعَمُودِهِ وَذِرْوَةِ سَنَامِهِ؟» قُلْتُ: بَلَىٰ يَا رَسُولَ اللَّهِ. قَالَ: «رَأْسُ الْأَمْرِ الْإِسْلَامُ، وَعَمُودُهُ الصَّلَاةُ، وَذِرْوَةُ سَنَامِهِ الْجِهَادُ». ثُمَّ قَالَ: «أَلَا أُخْبِرُكَ بِمَلَاكِ ذَٰلِكَ كُلِّهِ؟» قُلْتُ: بَلَىٰ يَا رَسُولَ اللَّهِ. فَأَخَذَ بِلِسَانِهِ وَقَالَ: «كُفَّ عَلَيْكَ هَٰذَا». قُلْتُ: يَا نَبِيَّ اللَّهِ، وَإِنَّا لَمُؤَاخَذُونَ بِمَا نَتَكَلَّمُ بِهِ؟ فَقَالَ: «ثَكِلَتْكَ أُمُّكَ، وَهَلْ يَكُبُّ النَّاسَ فِي النَّارِ عَلَىٰ وُجُوهِهِمْ — أَوْ قَالَ: عَلَىٰ مَنَاخِرِهِمْ — إِلَّا حَصَائِدُ أَلْسِنَتِهِمْ؟».", "en": "Mu'adh ibn Jabal asked the Prophet ﷺ for a path that leads to Paradise and keeps away from Hellfire. The Prophet ﷺ began with the core pillars of worship, then pointed to major doors of goodness: fasting as a shield, charity extinguishing sins as water puts out fire, and quiet night prayer. He described Islam as the foundation, prayer as its main pillar, and striving in Allah's cause as its peak. Finally, holding his own tongue, he gave Mu'adh the master key to guarding it all: 'Restrain this!'—reminding us that careless speech is the greatest trap for people.", "sharh": "يُوَضِّحُ الْحَدِيثُ أَنَّ الْهِدَايَةَ بِيَدِ اللَّهِ مَعَ بَذْلِ الْأَسْبَابِ: أَدَاءِ الْفَرَائِضِ، ثُمَّ الْإِكْثَارِ مِنَ الصِّيَامِ وَالصَّدَقَةِ وَقِيَامِ اللَّيْلِ، وَأَنَّ مِفْتَاحَ حِفْظِ الدِّينِ كُلِّهِ هُوَ ضَبْطُ اللِّسَانِ عَنِ الْغِيبَةِ وَالنَّمِيمَةِ وَالْكَذِبِ.", "tip": "Teaching Tip: Use the water-and-fire analogy with kids: 'Just like water puts out a campfire, giving charity and kindness erases mistakes!'"}, {"num": 30, "title": "الوقوف عند حدود الله وفرائضه", "titleEn": "Respecting Allah's Obligations and Limits", "narrator": "أبو ثعلبة الخشني رضي الله عنه — رواه الدارقطني وغيره", "ar": "عَنْ أَبِي ثَعْلَبَةَ الْخُشَنِيِّ جُرْثُومِ بْنِ نَاشِرٍ رَضِيَ اللَّهُ عَنْهُ عَنْ رَسُولِ اللَّهِ ﷺ قَالَ: «إِنَّ اللَّهَ تَعَالَىٰ فَرَضَ فَرَائِضَ فَلَا تُضَيِّعُوهَا، وَحَدَّ حُدُودًا فَلَا تَعْتَدُوهَا، وَحَرَّمَ أَشْيَاءَ فَلَا تَنْتَهِكُوهَا، وَسَكَتَ عَنْ أَشْيَاءَ رَحْمَةً لَكُمْ غَيْرَ نِسْيَانٍ فَلَا تَبْحَثُوا عَنْهَا».", "en": "Abu Tha'labah narrated that the Prophet ﷺ summarized our relationship with Islamic law into four clear principles: Allah has prescribed mandatory duties—do not neglect them; He has set clear boundaries—do not cross them; He has prohibited certain things—do not violate them; and He has left other matters silent out of mercy, not forgetfulness—so do not burden yourselves by over-complicating them.", "sharh": "قَسَّمَ الْحَدِيثُ أَحْكَامَ الشَّرِيعَةِ إِلَى أَرْبَعَةِ أَقْسَامٍ: الْفَرَائِضِ الْوَاجِبَةِ، وَالْحُدُودِ الْمَرْسُومَةِ، وَالْمُحَرَّمَاتِ، وَالْمَعْفُوِّ عَنْهُ رَحْمَةً وَتَيْسِيرًا عَلَى الْعِبَادِ.", "tip": "Teaching Tip: Great framework for showing students how balanced and merciful Shari'ah is—clear duties, clear red lines, and wide room for ease!"}, {"num": 31, "title": "الزهد الحقيقي وسبيل محبة الله والناس", "titleEn": "True Detachment (Zuhd) & Earning Love", "narrator": "سهل بن سعد الساعدي رضي الله عنه — رواه ابن ماجه وغيره", "ar": "عَنْ أَبِي الْعَبَّاسِ سَهْلِ بْنِ سَعْدٍ السَّاعِدِيِّ رَضِيَ اللَّهُ عَنْهُ قَالَ: جَاءَ رَجُلٌ إِلَى النَّبِيِّ ﷺ فَقَالَ: يَا رَسُولَ اللَّهِ، دُلَّنِي عَلَىٰ عَمَلٍ إِذَا عَمِلْتُهُ أَحَبَّنِي اللَّهُ وَأَحَبَّنِي النَّاسُ. فَقَالَ: «ازْهَدْ فِي الدُّنْيَا يُحِبَّكَ اللَّهُ، وَازْهَدْ فِيمَا عِنْدَ النَّاسِ يُحِبَّكَ النَّاسُ».", "en": "Sahl ibn Sa'd narrated that a man asked the Prophet ﷺ for one practical habit that would earn both Allah's love and people's affection. The Prophet ﷺ gave a timeless two-part answer: 'Detach your heart from chasing the worldly life, and Allah will love you; and stay free from coveting what other people own, and people will love you.'", "sharh": "الزُّهْدُ لَيْسَ تَرْكَ الْعَمَلِ أَوِ الْمَالِ الْحَلَالِ، بَلْ أَلَّا تَمْلِكَ الدُّنْيَا قَلْبَ الْمُسْلِمِ فَتُشْغِلَهُ عَنِ الْآخِرَةِ، وَالِاسْتِغْنَاءُ عَمَّا فِي أَيْدِي النَّاسِ يُورِثُ الْعِزَّةَ وَالْمَحَبَّةَ.", "tip": "Teaching Tip: Explain Zuhd simply to kids: 'It's okay to have nice toys in your hand, just don't let them sit inside your heart or make you jealous of others!'"}, {"num": 32, "title": "لا ضرر ولا ضرار", "titleEn": "No Harm & No Returning Harm", "narrator": "أبو سعيد الخدري رضي الله عنه — رواه ابن ماجه والدارقطني", "ar": "عَنْ أَبِي سَعِيدٍ سَعْدِ بْنِ مَالِكِ بْنِ سِنَانٍ الْخُدْرِيِّ رَضِيَ اللَّهُ عَنْهُ أَنَّ رَسُولَ اللَّهِ ﷺ قَالَ: «لَا ضَرَرَ وَلَا ضِرَارَ».", "en": "There should be neither harming nor reciprocating harm.", "sharh": "من أعظم القواعد الفقهية في الإسلام: تحريم إيذاء النفس أو الغير بأي صورة مادية أو معنوية، ومنع مقابلة الضرر بضرر مماثل.", "tip": "Teaching Tip: Clear rule for kindness—never hurt others with words or actions, and don't take revenge."}, {"num": 33, "title": "البينة على المدعي واليمين على من أنكر", "titleEn": "Evidence for the Claimant & Oath for the Denier", "narrator": "عبد الله بن عباس رضي الله عنهما — رواه البيهقي وغيره", "ar": "عَنِ ابْنِ عَبَّاسٍ رَضِيَ اللَّهُ عَنْهُمَا أَنَّ رَسُولَ اللَّهِ ﷺ قَالَ: «لَوْ يُعْطَى النَّاسُ بِدَعْوَاهُمْ لَادَّعَىٰ رِجَالٌ أَمْوَالَ قَوْمٍ وَدِمَاءَهُمْ، لَٰكِنِ الْبَيِّنَةُ عَلَى الْمُدَّعِي، وَالْيَمِينُ عَلَىٰ مَنْ أَنْكَرَ».", "en": "Ibn Abbas narrated that the Prophet ﷺ established a cornerstone of justice: if every accusation were accepted without proof, people would falsely claim others' wealth and rights. Therefore, the burden of presenting clear evidence rests on the one making the claim, while a solemn oath is required from the one denying it.", "sharh": "قَاعِدَةٌ قَضَائِيَّةٌ وَأَخْلَاقِيَّةٌ كُبْرَى فِي التَّثَبُّتِ وَالْعَدْلِ: لَا يُحْكَمُ بِمُجَرَّدِ الِادِّعَاءِ دُونَ دَلِيلٍ وَاضِحٍ، وَفِيهِ حِمَايَةٌ لِحُقُوقِ النَّاسِ وَأَعْرَاضِهِمْ.", "tip": "Teaching Tip: Connects naturally to fairness and digital literacy—never believe or repeat a rumor about a classmate without real proof!"}, {"num": 34, "title": "تغيير المنكر بالحكمة والقدرة", "titleEn": "Correcting Wrong with Wisdom", "narrator": "أبو سعيد الخدري رضي الله عنه — رواه مسلم", "ar": "عَنْ أَبِي سَعِيدٍ الْخُدْرِيِّ رَضِيَ اللَّهُ عَنْهُ قَالَ: سَمِعْتُ رَسُولَ اللَّهِ ﷺ يَقُولُ: «مَنْ رَأَى مِنْكُمْ مُنْكَرًا فَلْيُغَيِّرْهُ بِيَدِهِ، فَإِنْ لَمْ يَسْتَطِعْ فَبِلِسَانِهِ، فَإِنْ لَمْ يَسْتَطِعْ فَبِقَلْبِهِ، وَذَٰلِكَ أَضْعَفُ الْإِيمَانِ».", "en": "Whoever among you sees an evil, let them change it with their hand; if they are unable, then with their tongue; and if they are unable, then with their heart—and that is the weakest of faith.", "sharh": "يبين مراتب إنكار المنكر بحسب الاستطاعة والولاية والحكمة، وأن قلب المؤمن يظل دائمًا كارهًا للشر محبًا للخير.", "tip": "Teaching Tip: Clarify that changing by hand is for those in authority (parents/leaders), while kind advice is for everyone."}, {"num": 35, "title": "حقوق الأخوة الإسلامية وتحريم الحسد والاحتقار", "titleEn": "Rights of Brotherhood & Guarding Hearts", "narrator": "أبو هريرة رضي الله عنه — رواه مسلم", "ar": "عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «لَا تَحَاسَدُوا، وَلَا تَنَاجَشُوا، وَلَا تَبَاغَضُوا، وَلَا تَدَابَرُوا، وَلَا يَبِعْ بَعْضُكُمْ عَلَىٰ بَيْعِ بَعْضٍ، وَكُونُوا عِبَادَ اللَّهِ إِخْوَانًا. الْمُسْلِمُ أَخُو الْمُسْلِمِ: لَا يَظْلِمُهُ، وَلَا يَخْذُلُهُ، وَلَا يَكْذِبُهُ، وَلَا يَحْقِرُهُ. التَّقْوَىٰ هَاهُنَا» وَيُشِيرُ إِلَىٰ صَدْرِهِ ثَلَاثَ مَرَّاتٍ «بِحَسْبِ امْرِئٍ مِنَ الشَّرِّ أَنْ يَحْقِرَ أَخَاهُ الْمُسْلِمَ، كُلُّ الْمُسْلِمِ عَلَى الْمُسْلِمِ حَرَامٌ: دَمُهُ وَمَالُهُ وَعِرْضُهُ».", "en": "Abu Hurairah narrated that the Prophet ﷺ forbade envy, deceptive bidding, hatred, turning backs on one another, and undercutting each other's sales, calling believers to live as true brothers and sisters. A Muslim never wrongs, abandons, lies to, or looks down upon another Muslim. Pointing three times to his chest, the Prophet ﷺ said, 'Taqwa is right here!'—and warned that merely belittling a fellow Muslim is a grave evil, because a believer's life, property, and honor are all sacred.", "sharh": "مِيثَاقٌ كَامِلٌ لِلْأُخُوَّةِ الْإِيمَانِيَّةِ وَحِمَايَةِ الْمُجْتَمَعِ مِنَ التَّفَكُّكِ وَالتَّنَمُّرِ وَالِاحْتِقَارِ، وَبَيَانُ أَنَّ مِيزَانَ التَّفَاضُلِ عِنْدَ اللَّهِ هُوَ التَّقْوَى الَّتِي مَحَلُّهَا الْقَلْبُ.", "tip": "Teaching Tip: Powerful anti-bullying Hadith—have students point to their hearts and repeat: 'Taqwa is here, so I never mock or look down on anyone!'"}, {"num": 36, "title": "قضاء حوائج الناس وفضل طلب العلم ومجالس القرآن", "titleEn": "Relieving Hardship & Virtue of Quran Circles", "narrator": "أبو هريرة رضي الله عنه — رواه مسلم", "ar": "عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ عَنِ النَّبِيِّ ﷺ قَالَ: «مَنْ نَفَّسَ عَنْ مُؤْمِنٍ كُرْبَةً مِنْ كُرَبِ الدُّنْيَا نَفَّسَ اللَّهُ عَنْهُ كُرْبَةً مِنْ كُرَبِ يَوْمِ الْقِيَامَةِ، وَمَنْ يَسَّرَ عَلَىٰ مُعْسِرٍ يَسَّرَ اللَّهُ عَلَيْهِ فِي الدُّنْيَا وَالْآخِرَةِ، وَمَنْ سَتَرَ مُسْلِمًا سَتَرَهُ اللَّهُ فِي الدُّنْيَا وَالْآخِرَةِ، وَاللَّهُ فِي عَوْنِ الْعَبْدِ مَا كَانَ الْعَبْدُ فِي عَوْنِ أَخِيهِ. وَمَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ. وَمَا اجْتَمَعَ قَوْمٌ فِي بَيْتٍ مِنْ بُيُوتِ اللَّهِ يَتْلُونَ كِتَابَ اللَّهِ وَيَتَدَارَسُونَهُ بَيْنَهُمْ إِلَّا نَزَلَتْ عَلَيْهِمُ السَّكِينَةُ، وَغَشِيَتْهُمُ الرَّحْمَةُ، وَحَفَّتْهُمُ الْمَلَائِكَةُ، وَذَكَرَهُمُ اللَّهُ فِيمَنْ عِنْدَهُ. وَمَنْ بَطَّأَ بِهِ عَمَلُهُ لَمْ يُسْرِعْ بِهِ نَسَبُهُ».", "en": "Abu Hurairah narrated that the Prophet ﷺ taught that Allah rewards kindness in exact measure: relieving a believer's distress, easing hardship for someone struggling, concealing another's faults, and helping one's brother bring Allah's direct help in this life and the next. Whoever takes a path seeking beneficial knowledge has their path to Paradise made easy. Whenever people gather to recite and study Allah's Book together, tranquility descends upon them, mercy covers them, angels surround them, and Allah mentions them to those in His presence—while true honor comes from deeds, not lineage.", "sharh": "جَمَعَ الْحَدِيثُ أَعْظَمَ أَبْوَابِ النَّفْعِ الْمُتَعَدِّي وَالْعِلْمِ وَالْقُرْآنِ: التَّفْرِيجَ عَنِ الْمَكْرُوبِينَ، وَالتَّيْسِيرَ وَالسَّتْرَ، وَبِشَارَةَ طَالِبِ الْعِلْمِ وَحَلَقَاتِ تِلَاوَةِ الْقُرْآنِ وَمُدَارَسَتِهِ بِالسَّكِينَةِ وَالرَّحْمَةِ وَالْمَلَائِكَةِ.", "tip": "Teaching Tip: Read the 'Quran study circle' promise at the start of class—kids love imagining angels surrounding them while they recite Quran!"}, {"num": 37, "title": "سعة فضل الله في مضاعفة الحسنات", "titleEn": "Allah's Generosity in Multiplying Good Deeds", "narrator": "عبد الله بن عباس رضي الله عنهما — متفق عليه", "ar": "عَنِ ابْنِ عَبَّاسٍ رَضِيَ اللَّهُ عَنْهُمَا عَنْ رَسُولِ اللَّهِ ﷺ فِيمَا يَرْوِيهِ عَنْ رَبِّهِ تَبَارَكَ وَتَعَالَىٰ قَالَ: «إِنَّ اللَّهَ كَتَبَ الْحَسَنَاتِ وَالسَّيِّئَاتِ ثُمَّ بَيَّنَ ذَٰلِكَ: فَمَنْ هَمَّ بِحَسَنَةٍ فَلَمْ يَعْمَلْهَا كَتَبَهَا اللَّهُ عِنْدَهُ حَسَنَةً كَامِلَةً، وَإِنْ هَمَّ بِهَا فَعَمِلَهَا كَتَبَهَا اللَّهُ عِنْدَهُ عَشْرَ حَسَنَاتٍ إِلَىٰ سَبْعِمِائَةِ ضِعْفٍ إِلَىٰ أَضْعَافٍ كَثِيرَةٍ، وَإِنْ هَمَّ بِسَيِّئَةٍ فَلَمْ يَعْمَلْهَا كَتَبَهَا اللَّهُ عِنْدَهُ حَسَنَةً كَامِلَةً، وَإِنْ هَمَّ بِهَا فَعَمِلَهَا كَتَبَهَا اللَّهُ سَيِّئَةً وَاحِدَةً».", "en": "In this uplifting Hadith Qudsi narrated by Ibn Abbas, the Prophet ﷺ shared how generously Allah records our intentions and actions: intending a good deed—even if you cannot complete it—earns one full reward; carrying it out earns from ten up to seven hundred times or far more. On the other hand, holding back from a bad deed for Allah's sake earns a full good deed, whereas committing it is recorded as just one single misdeed.", "sharh": "يَكْشِفُ الْحَدِيثُ عَنْ عَظِيمِ رَحْمَةِ اللَّهِ وَكَرَمِهِ مَعَ عِبَادِهِ؛ فَالْحَسَنَةُ مُضَاعَفَةٌ وَالْهَمُّ بِهَا مَأْجُورٌ، وَتَرْكُ السَّيِّئَةِ خَوْفًا مِنَ اللَّهِ حَسَنَةٌ، وَالسَّيِّئَةُ لَا تُضَاعَفُ بَلْ تُكْتَبُ وَاحِدَةً.", "tip": "Teaching Tip: Use simple math on screen with kids: Plan good = +1, Do good = +10 to +700+, Stop yourself from bad = +1, Slip into bad = only -1. Allah wants us to win!"}, {"num": 38, "title": "التقرب إلى الله بالفرائض والنوافل (حديث الولي)", "titleEn": "Drawing Near to Allah Through Fard & Sunnah", "narrator": "أبو هريرة رضي الله عنه — رواه البخاري", "ar": "عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «إِنَّ اللَّهَ تَعَالَىٰ قَالَ: مَنْ عَادَىٰ لِي وَلِيًّا فَقَدْ آذَنْتُهُ بِالْحَرْبِ، وَمَا تَقَرَّبَ إِلَيَّ عَبْدِي بِشَيْءٍ أَحَبَّ إِلَيَّ مِمَّا افْتَرَضْتُهُ عَلَيْهِ، وَلَا يَزَالُ عَبْدِي يَتَقَرَّبُ إِلَيَّ بِالنَّوَافِلِ حَتَّىٰ أُحِبَّهُ، فَإِذَا أَحْبَبْتُهُ كُنْتُ سَمْعَهُ الَّذِي يَسْمَعُ بِهِ، وَبَصَرَهُ الَّذِي يُبْصِرُ بِهِ، وَيَدَهُ الَّتِي يَبْطِشُ بِهَا، وَرِجْلَهُ الَّتِي يَمْشِي بِهَا، وَلَئِنْ سَأَلَنِي لَأُعْطِيَنَّهُ، وَلَئِنِ اسْتَعَاذَنِي لَأُعِيذَنَّهُ».", "en": "In this Hadith Qudsi narrated by Abu Hurairah, Allah declares His defense of His close, righteous servants and reveals the surest pathway to His love: first, nothing brings a person closer to Him than fulfilling obligatory duties; next, continuing with voluntary acts of worship wins Allah's special love. When Allah loves a servant, He guides and blesses their hearing, sight, actions, and steps, answers their prayers, and grants them His protection whenever they seek refuge in Him.", "sharh": "أَشْرَفُ حَدِيثٍ فِي مَقَامِ الْوِلَايَةِ وَمَحَبَّةِ اللَّهِ؛ فَالطَّرِيقُ إِلَى مَحَبَّةِ اللَّهِ وَتَوْفِيقِهِ يَبْدَأُ بِإِتْقَانِ الْفَرَائِضِ، ثُمَّ الْمُدَاوَمَةِ عَلَى النَّوَافِلِ كَالسُّنَنِ الرَّوَاتِبِ وَتِلَاوَةِ الْقُرْآنِ وَالذِّكْرِ.", "tip": "Teaching Tip: Help students design a '2-Step Love Ladder': Step 1 = Never miss your 5 daily prayers (Fard); Step 2 = Pick one small daily Sunnah (like Ayatul Kursi or 2 rak'ahs)!"}, {"num": 39, "title": "التجاوز عن الخطأ والنسيان والإكراه", "titleEn": "Forgiveness for Mistakes, Forgetfulness & Coercion", "narrator": "عبد الله بن عباس رضي الله عنهما — رواه ابن ماجه والبيهقي", "ar": "عَنِ ابْنِ عَبَّاسٍ رَضِيَ اللَّهُ عَنْهُمَا أَنَّ رَسُولَ اللَّهِ ﷺ قَالَ: «إِنَّ اللَّهَ تَجَاوَزَ لِي عَنْ أُمَّتِي الْخَطَأَ وَالنِّسْيَانَ وَمَا اسْتُكْرِهُوا عَلَيْهِ».", "en": "Ibn Abbas narrated that the Prophet ﷺ conveyed Allah's great mercy upon this Ummah: He does not hold believers sinful for unintentional mistakes, genuine forgetfulness, or anything they are forced to do under coercion.", "sharh": "أَصْلٌ عَظِيمٌ مِنْ أُصُولِ التَّيْسِيرِ وَرَفْعِ الْحَرَجِ فِي الشَّرِيعَةِ الْإِسْلَامِيَّةِ؛ فَلَا إِثْمَ عَلَى مَنْ أَخْطَأَ دُونَ قَصْدٍ أَوْ نَسِيَ (مِثْلَ مَنْ أَكَلَ نَاسِيًا فِي صِيَامِهِ) أَوْ أُكْرِهَ بِغَيْرِ اخْتِيَارِهِ.", "tip": "Teaching Tip: Reassures anxious children who accidentally eat while fasting or forget a verse—Allah is Most Merciful and never punishes genuine mistakes!"}, {"num": 40, "title": "اغتنام الوقت في الدنيا", "titleEn": "Be in This World Like a Traveler", "narrator": "عبد الله بن عمر رضي الله عنهما — رواه البخاري", "ar": "عَنِ ابْنِ عُمَرَ رَضِيَ اللَّهُ عَنْهُمَا قَالَ: أَخَذَ رَسُولُ اللَّهِ ﷺ بِمَنْكِبَيَّ فَقَالَ: «كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ أَوْ عَابِرُ سَبِيلٍ». وَكَانَ ابْنُ عُمَرَ يَقُولُ: إِذَا أَمْسَيْتَ فَلَا تَنْتَظِرِ الصَّبَاحَ، وَإِذَا أَصْبَحْتَ فَلَا تَنْتَظِرِ الْمَسَاءَ، وَخُذْ مِنْ صِحَّتِكَ لِمَرَضِكَ، وَمِنْ حَيَاتِكَ لِمَوْتِكَ.", "en": "Be in this world as though you were a stranger or a traveler passing through. And Ibn Umar used to say: 'When evening comes, do not expect the morning; and when morning comes, do not expect the evening. Take from your health for your illness, and from your life for your death.'", "sharh": "توجيه نبوي لعدم التسويف واغتنام الصحة والعمر في الأعمال الصالحة والعلم النافع قبل فوات الأوان.", "tip": "Teaching Tip: Teach positive time management—don't postpone your Quran revision or homework until tomorrow!"}, {"num": 41, "title": "موافقة الهوى لشرع الله", "titleEn": "Aligning Our Desires with Prophetic Guidance", "narrator": "عبد الله بن عمرو بن العاص رضي الله عنهما — رواه النووي في الأربعين", "ar": "عَنْ أَبِي مُحَمَّدٍ عَبْدِ اللَّهِ بْنِ عَمْرِو بْنِ الْعَاصِ رَضِيَ اللَّهُ عَنْهُمَا قَالَ: قَالَ رَسُولُ اللَّهِ ﷺ: «لَا يُؤْمِنُ أَحَدُكُمْ حَتَّىٰ يَكُونَ هَوَاهُ تَبَعًا لِمَا جِئْتُ بِهِ».", "en": "Abdullah ibn Amr narrated the statement cited by Imam al-Nawawi emphasizing that complete faith is reached when a believer's personal wishes and preferences willingly follow the guidance brought by the Prophet ﷺ rather than opposing it.", "sharh": "مَعْنَى الْحَدِيثِ صَحِيحٌ وَمُؤَيَّدٌ بِآيَاتِ الْقُرْآنِ (وَإِنْ تَكَلَّمَ جَمْعٌ مِنَ الْمُحَدِّثِينَ فِي إِسْنَادِهِ)؛ فَمِنْ كَمَالِ الْإِيمَانِ أَنْ يُقَدِّمَ الْمُسْلِمُ مَا يُحِبُّهُ اللَّهُ وَرَسُولُهُ عَلَى هَوَى نَفْسِهِ.", "tip": "Teaching Tip: Discuss with youth: 'True freedom isn't chasing every impulse—it's training our heart to love what is good and pleasing to Allah!'"}, {"num": 42, "title": "سعة مغفرة الله وعظيم رحمته (حديث قدسي)", "titleEn": "The Vastness of Allah's Forgiveness", "narrator": "أنس بن مالك رضي الله عنه — رواه الترمذي", "ar": "عَنْ أَنَسِ بْنِ مَالِكٍ رَضِيَ اللَّهُ عَنْهُ قَالَ: سَمِعْتُ رَسُولَ اللَّهِ ﷺ يَقُولُ: «قَالَ اللَّهُ تَعَالَىٰ: يَا ابْنَ آدَمَ، إِنَّكَ مَا دَعَوْتَنِي وَرَجَوْتَنِي غَفَرْتُ لَكَ عَلَىٰ مَا كَانَ مِنْكَ وَلَا أُبَالِي. يَا ابْنَ آدَمَ، لَوْ بَلَغَتْ ذُنُوبُكَ عَنَانَ السَّمَاءِ ثُمَّ اسْتَغْفَرْتَنِي غَفَرْتُ لَكَ وَلَا أُبَالِي. يَا ابْنَ آدَمَ، إِنَّكَ لَوْ أَتَيْتَنِي بِقُرَابِ الْأَرْضِ خَطَايَا ثُمَّ لَقِيتَنِي لَا تُشْرِكُ بِي شَيْئًا لَأَتَيْتُكَ بِقُرَابِهَا مَغْفِرَةً».", "en": "In this deeply hopeful concluding Hadith Qudsi narrated by Anas ibn Malik, Allah calls out to every human being with three great promises of mercy: as long as you keep calling upon Him with sincere hope, He forgives whatever sins you committed; even if your sins reached the clouds of the sky and you sincerely asked His forgiveness, He would forgive you; and if you came before Him with an earth-full of faults while worshipping Him alone without any partners, He would meet you with an earth-full of forgiveness.", "sharh": "خِتَامٌ عَظِيمٌ لِلْأَرْبَعِينَ النَّوَوِيَّةِ يَفْتَحُ أَبْوَابَ الْأَمَلِ وَالرَّجَاءِ؛ وَفِيهِ أَعْظَمُ ثَلَاثَةِ أَسْبَابٍ لِلْمَغْفِرَةِ: الدُّعَاءُ مَعَ الرَّجَاءِ، وَالِاسْتِغْفَارُ الصَّادِقُ، وَتَحْقِيقُ التَّوْحِيدِ الْخَالِصِ لِلَّهِ.", "tip": "Teaching Tip: Close your 40 Hadith journey with hope—remind students that no mistake is ever too big for sincere Istighfar and returning to Allah!"}];
     const ADHKAR = [{"id": "kursi", "time": "both", "title": "آية الكرسي", "count": 1, "arMorning": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.", "arEvening": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.", "enMorning": "Allah — there is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great.", "enEvening": "Allah — there is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth. Who is it that can intercede with Him except by His permission? He knows what is before them and what will be after them, and they encompass not a thing of His knowledge except for what He wills. His Kursi extends over the heavens and the earth, and their preservation tires Him not. And He is the Most High, the Most Great.", "virtue": "من قالها حين يصبح أُجير من الجن حتى يمسي، ومن قالها حين يمسي أُجير منهم حتى يصبح (البقرة: 255)."}, {"id": "muawwidhat", "time": "both", "title": "سورة الإخلاص والفلق والناس", "count": 3, "arMorning": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ. (ومثلها سورتا الفلق والناس ثلاث مرات).", "arEvening": "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ. (ومثلها سورتا الفلق والناس ثلاث مرات).", "enMorning": "Recite Surah Al-Ikhlas, Surah Al-Falaq, and Surah An-Nas three times each in the morning.", "enEvening": "Recite Surah Al-Ikhlas, Surah Al-Falaq, and Surah An-Nas three times each in the evening.", "virtue": "من قالها ثلاث مرات حين يصبح وحين يمسي كفته من كل شيء."}, {"id": "asbahna", "time": "both", "title": "ذكر دخول الصباح / المساء", "count": 1, "arMorning": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.", "arEvening": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَٰذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَٰذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.", "enMorning": "We have reached the morning and at this very time unto Allah belongs all sovereignty, and all praise is for Allah. None has the right to be worshipped except Allah alone, without partner; to Him belongs all sovereignty and praise and He is over all things omnipotent. My Lord, I ask You for the good of this day and the good of what follows it, and I seek refuge in You from the evil of this day and the evil of what follows it.", "enEvening": "We have reached the evening and at this very time unto Allah belongs all sovereignty, and all praise is for Allah. None has the right to be worshipped except Allah alone, without partner; to Him belongs all sovereignty and praise and He is over all things omnipotent. My Lord, I ask You for the good of this night and the good of what follows it, and I seek refuge in You from the evil of this night and the evil of what follows it.", "virtue": "رواه مسلم — من أجمع أذكار التوحيد وطلب الخير والاستعاذة من الكسل."}, {"id": "sayyid", "time": "both", "title": "سيد الاستغفار", "count": 1, "arMorning": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.", "arEvening": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.", "enMorning": "O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant, and I abide to Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favor upon me and I acknowledge my sin, so forgive me, for verily none can forgive sins except You.", "enEvening": "O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant, and I abide to Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favor upon me and I acknowledge my sin, so forgive me, for verily none can forgive sins except You.", "virtue": "رواه البخاري — من قالها موقنًا بها حين يصبح أو يمسي فمات من يومه أو ليلته دخل الجنة."}, {"id": "bismillah", "time": "both", "title": "بسم الله الذي لا يضر مع اسمه شيء", "count": 3, "arMorning": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.", "arEvening": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.", "enMorning": "In the name of Allah, with whose name nothing can cause harm on the earth or in the heavens, and He is the All-Hearing, the All-Knowing.", "enEvening": "In the name of Allah, with whose name nothing can cause harm on the earth or in the heavens, and He is the All-Hearing, the All-Knowing.", "virtue": "من قالها ثلاثًا إذا أصبح وثلاثًا إذا أمسى لم يضره شيء."}, {"id": "raditu", "time": "both", "title": "رضيت بالله ربًا", "count": 3, "arMorning": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا.", "arEvening": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا.", "enMorning": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad ﷺ as my Prophet.", "enEvening": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad ﷺ as my Prophet.", "virtue": "من قالها ثلاثًا حين يصبح وحين يمسي كان حقًا على الله أن يرضيه يوم القيامة."}, {"id": "afiyah", "time": "both", "title": "سؤال العفو والعافية", "count": 1, "arMorning": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.", "arEvening": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.", "enMorning": "O Allah, I ask You for pardon and well-being in this life and the next. O Allah, I ask You for pardon and well-being in my religion, my worldly affairs, my family, and my wealth. O Allah, conceal my faults and calm my fears. O Allah, guard me from in front of me, behind me, on my right, on my left, and from above me, and I seek refuge in Your greatness from being struck unexpectedly from beneath me.", "enEvening": "O Allah, I ask You for pardon and well-being in this life and the next. O Allah, I ask You for pardon and well-being in my religion, my worldly affairs, my family, and my wealth. O Allah, conceal my faults and calm my fears. O Allah, guard me from in front of me, behind me, on my right, on my left, and from above me, and I seek refuge in Your greatness from being struck unexpectedly from beneath me.", "virtue": "لم يكن النبي ﷺ يدع هؤلاء الدعوات حين يمسي وحين يصبح (رواه أبو داود وابن ماجه)."}, {"id": "hayyu", "time": "both", "title": "يا حي يا قيوم برحمتك أستغيث", "count": 1, "arMorning": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.", "arEvening": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.", "enMorning": "O Ever-Living, O Sustainer of all existence, in Your mercy I seek relief; rectify all of my affairs and do not leave me to myself even for the blink of an eye.", "enEvening": "O Ever-Living, O Sustainer of all existence, in Your mercy I seek relief; rectify all of my affairs and do not leave me to myself even for the blink of an eye.", "virtue": "دعاء التوكل الكامل وطلب التوفيق في كل شؤون الحياة والتعليم."}, {"id": "hasbi", "time": "both", "title": "حسبي الله لا إله إلا هو", "count": 7, "arMorning": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.", "arEvening": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.", "enMorning": "Sufficient for me is Allah; there is no deity except Him. On Him I have relied, and He is the Lord of the Great Throne.", "enEvening": "Sufficient for me is Allah; there is no deity except Him. On Him I have relied, and He is the Lord of the Great Throne.", "virtue": "من قالها سبع مرات حين يصبح وحين يمسي كفاه الله ما أهمه."}, {"id": "ilman", "time": "morning", "title": "دعاء العلم النافع والرزق الطيب (خاص بالصباح)", "count": 1, "arMorning": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.", "arEvening": "", "enMorning": "O Allah, I ask You for beneficial knowledge, pure wholesome provision, and deeds that are accepted.", "enEvening": "", "virtue": "كان النبي ﷺ يقوله بعد صلاة الفجر (رواه ابن ماجه) — دعاء مبارك يبدأ به المعلم يومه."}, {"id": "tasbih", "time": "both", "title": "سبحان الله وبحمده", "count": 100, "arMorning": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", "arEvening": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.", "enMorning": "Glory be to Allah and praise be to Him.", "enEvening": "Glory be to Allah and praise be to Him.", "virtue": "رواه مسلم — من قالها مائة مرة حين يصبح وحين يمسي لم يأتِ أحد يوم القيامة بأفضل مما جاء به إلا أحد قال مثل ما قال أو زاد عليه."}];
@@ -1079,13 +1158,15 @@
     }
 
     /* ===== 1. HADITHS (COMPLETE 42 NAWAWI HADITHS) ===== */
-    function initHadithJumpMenu() {
+    function initHadithJumpMenu(forceRebuild) {
       const sel = document.getElementById("hadith-jump-sel");
-      if (!sel || sel.options.length > 1) return;
+      if (!sel) return;
+      if (!forceRebuild && sel.options.length > 1) return;
+      sel.innerHTML = '<option value="">' + (isEn() ? LIB_EN.hadithJumpDefault : "الانتقال السريع إلى حديث (١ – ٤٢)...") + '</option>';
       HADITHS.forEach(h => {
         const opt = document.createElement("option");
         opt.value = String(h.num);
-        opt.textContent = "الحديث " + toArNum(h.num) + ": " + h.title;
+        opt.textContent = isEn() ? ("Hadith " + h.num + ": " + h.titleEn) : ("الحديث " + toArNum(h.num) + ": " + h.title);
         sel.appendChild(opt);
       });
     }
@@ -1137,16 +1218,21 @@
 
     function renderHadiths() {
       initHadithJumpMenu();
+      const en = isEn();
       document.getElementById("fav-count-stat").textContent = libState.favHadiths.length;
       if (!libState.hadithDone) libState.hadithDone = {};
       let doneCnt = 0;
       HADITHS.forEach(h => { if (libState.hadithDone[h.num]) doneCnt++; });
       const progEl = document.getElementById("hadith-prog-badge");
-      if (progEl) progEl.textContent = "أنجزت " + doneCnt + " / " + HADITHS.length + " حديثًا";
+      if (progEl) progEl.textContent = en ? ("Completed " + doneCnt + " / " + HADITHS.length + " Hadiths") : ("أنجزت " + doneCnt + " / " + HADITHS.length + " حديثًا");
 
       const favBtn = document.getElementById("hadith-fav-filter");
       favBtn.className = "btn btn-sm " + (libState.onlyFavHadiths ? "btn-gold" : "btn-soft");
-      document.getElementById("hadith-en-toggle").textContent = libState.showHadithEn ? "إخفاء الإنجليزية" : "إظهار الإنجليزية";
+      favBtn.textContent = en ? "Favorites Only ⭐" : "المفضلة فقط ⭐";
+      const showEnBox = en ? true : !!libState.showHadithEn;
+      const enTog = document.getElementById("hadith-en-toggle");
+      enTog.classList.toggle("hidden", en);
+      enTog.textContent = libState.showHadithEn ? "إخفاء الإنجليزية" : "إظهار الإنجليزية";
 
       const rawQ = (document.getElementById("hadith-search").value || "").trim();
       const normQ = stripTashkeel(rawQ);
@@ -1160,7 +1246,7 @@
       const box = document.getElementById("hadith-list");
       box.innerHTML = "";
       if (!list.length) {
-        box.innerHTML = '<div class="panel" style="text-align:center;color:var(--ink-muted);">لا توجد أحاديث مطابقة لبحثك.</div>';
+        box.innerHTML = '<div class="panel" style="text-align:center;color:var(--ink-muted);">' + (en ? "No matching Hadiths found for your search." : "لا توجد أحاديث مطابقة لبحثك.") + '</div>';
         return;
       }
 
@@ -1170,18 +1256,27 @@
         const card = document.createElement("article");
         card.className = "item-card" + (isDone ? " done-card" : "");
         card.id = "hadith-card-" + h.num;
+        const headTitle = en
+          ? ('<span class="badge" style="margin-inline-end:8px;">Hadith #' + h.num + '</span><span class="item-title">' + h.titleEn + '</span><span class="hadith-ar-sub">' + h.title + '</span>')
+          : ('<span class="badge" style="margin-inline-end:8px;">الحديث ' + h.num + '</span><span class="item-title">' + h.title + '</span>');
+        const doneLbl = en ? (isDone ? 'Mastered ✅' : 'Mark Mastered') : (isDone ? 'تم الحفظ ✅' : 'تحديد كمُتقَن');
+        const favLbl  = en ? (isFav ? '⭐ Favorited' : '☆ Favorite') : (isFav ? '⭐ بالمفضلة' : '☆ حفظ بالمفضلة');
+        const copyLbl = en ? 'Copy Hadith' : 'نسخ الحديث';
+        const sharhBlock = en
+          ? ('<div class="sharh-box" dir="rtl" style="text-align:right;"><strong>الشرح المبسّط (Arabic Commentary):</strong> ' + h.sharh + ' <small style="display:block;margin-top:3px;">(' + h.narrator + ')</small></div>')
+          : ('<div class="sharh-box"><strong>الشرح المبسّط:</strong> ' + h.sharh + ' <small style="display:block;margin-top:3px;">(' + h.narrator + ')</small></div>');
         card.innerHTML =
           '<div class="item-head">' +
-            '<div><span class="badge" style="margin-left:8px;">الحديث ' + h.num + '</span><span class="item-title">' + h.title + '</span></div>' +
+            '<div>' + headTitle + '</div>' +
             '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-              '<button type="button" class="btn btn-sm ' + (isDone ? 'btn-emerald' : 'btn-soft') + '" data-hadith-done="' + h.num + '">' + (isDone ? 'تم الحفظ ✅' : 'تحديد كمُتقَن') + '</button>' +
-              '<button type="button" class="btn btn-sm ' + (isFav ? 'btn-gold' : 'btn-soft') + '" data-hadith-fav="' + h.num + '">' + (isFav ? '⭐ بالمفضلة' : '☆ حفظ بالمفضلة') + '</button>' +
-              '<button type="button" class="btn btn-soft btn-sm" data-hadith-copy="' + h.num + '">نسخ الحديث</button>' +
+              '<button type="button" class="btn btn-sm ' + (isDone ? 'btn-emerald' : 'btn-soft') + '" data-hadith-done="' + h.num + '">' + doneLbl + '</button>' +
+              '<button type="button" class="btn btn-sm ' + (isFav ? 'btn-gold' : 'btn-soft') + '" data-hadith-fav="' + h.num + '">' + favLbl + '</button>' +
+              '<button type="button" class="btn btn-soft btn-sm" data-hadith-copy="' + h.num + '">' + copyLbl + '</button>' +
             '</div>' +
           '</div>' +
           '<div class="classical-ar">' + h.ar + '</div>' +
-          (libState.showHadithEn ? '<div class="en-box"><strong>' + h.titleEn + ':</strong> ' + h.en + '</div>' : '') +
-          '<div class="sharh-box"><strong>الشرح المبسّط:</strong> ' + h.sharh + ' <small style="display:block;margin-top:3px;">(' + h.narrator + ')</small></div>' +
+          (showEnBox ? '<div class="en-box"><strong>' + h.titleEn + ':</strong> ' + h.en + '</div>' : '') +
+          sharhBlock +
           '<div class="tip-box">' + h.tip + '</div>';
         box.appendChild(card);
       });
@@ -1226,11 +1321,18 @@
     }
 
     function renderAdhkar() {
+      const en = isEn();
       const p = libState.adhkarPeriod;
       const isM = p === "morning";
-      document.getElementById("adhkar-morning-btn").className = "btn btn-sm " + (isM ? "btn-emerald" : "btn-soft");
-      document.getElementById("adhkar-evening-btn").className = "btn btn-sm " + (!isM ? "btn-emerald" : "btn-soft");
-      document.getElementById("adhkar-sound-btn").textContent = libState.dhikrSound ? "صوت العدّاد: مفعّل" : "صوت العدّاد: صامت";
+      const mBtn = document.getElementById("adhkar-morning-btn");
+      const eBtn = document.getElementById("adhkar-evening-btn");
+      mBtn.className = "btn btn-sm " + (isM ? "btn-emerald" : "btn-soft");
+      eBtn.className = "btn btn-sm " + (!isM ? "btn-emerald" : "btn-soft");
+      mBtn.textContent = en ? "☀️ Morning Adhkar" : "☀️ أذكار الصباح";
+      eBtn.textContent = en ? "🌙 Evening Adhkar" : "🌙 أذكار المساء";
+      document.getElementById("adhkar-sound-btn").textContent = en
+        ? (libState.dhikrSound ? "Counter Sound: On" : "Counter Sound: Muted")
+        : (libState.dhikrSound ? "صوت العدّاد: مفعّل" : "صوت العدّاد: صامت");
 
       const items = ADHKAR.filter(a => a.time === "both" || a.time === p);
       let doneCount = 0;
@@ -1238,8 +1340,12 @@
         if (Number(libState.adhkarCounts[p][a.id] || 0) >= a.count) doneCount++;
       });
 
-      document.getElementById("adhkar-prog-title").textContent = isM ? "إنجاز أذكار الصباح" : "إنجاز أذكار المساء";
-      document.getElementById("adhkar-prog-lbl").textContent = doneCount + " / " + items.length + " ذكر";
+      document.getElementById("adhkar-prog-title").textContent = en
+        ? (isM ? "Morning Adhkar Progress" : "Evening Adhkar Progress")
+        : (isM ? "إنجاز أذكار الصباح" : "إنجاز أذكار المساء");
+      document.getElementById("adhkar-prog-lbl").textContent = en
+        ? (doneCount + " / " + items.length + " Adhkar")
+        : (doneCount + " / " + items.length + " ذكر");
       document.getElementById("adhkar-prog-fill").style.width = Math.round((doneCount / items.length) * 100) + "%";
 
       const box = document.getElementById("adhkar-list");
@@ -1249,22 +1355,34 @@
         const done = cur >= a.count;
         const arTxt = isM ? a.arMorning : a.arEvening;
         const enTxt = isM ? a.enMorning : a.enEvening;
+        const enMeta = LIB_EN.adhkarEn[a.id];
+        const titleHtml = en && enMeta
+          ? ('<span class="item-title">' + enMeta[0] + '</span><span class="hadith-ar-sub">' + a.title + '</span>')
+          : ('<span class="item-title">' + a.title + '</span>');
+        const badgeTxt = en
+          ? (done ? 'Completed ✅' : ('Repeat: ' + a.count + 'x'))
+          : (done ? 'مكتمل ✅' : ('التكرار المطلوب: ' + a.count));
+        const virtueHtml = en && enMeta
+          ? ('<div class="sharh-box"><strong>Virtue:</strong> ' + enMeta[1] + '</div>')
+          : ('<div class="sharh-box"><strong>الفضل:</strong> ' + a.virtue + '</div>');
+        const tapTxt = en
+          ? (done ? 'Completed ✅' : ('Tap to Count (' + cur + ' / ' + a.count + ')'))
+          : (done ? 'أتممت التكرار ✅' : ('اضغط للتسبيح (' + cur + ' / ' + a.count + ')'));
+        const resetTxt = en ? 'Reset' : 'إعادة';
 
         const card = document.createElement("article");
         card.className = "item-card" + (done ? " done-card" : "");
         card.innerHTML =
           '<div class="item-head">' +
-            '<span class="item-title">' + a.title + '</span>' +
-            '<span class="badge ' + (done ? 'badge-ok' : 'badge-gold') + '">' + (done ? 'مكتمل ✅' : ('التكرار المطلوب: ' + a.count)) + '</span>' +
+            '<div>' + titleHtml + '</div>' +
+            '<span class="badge ' + (done ? 'badge-ok' : 'badge-gold') + '">' + badgeTxt + '</span>' +
           '</div>' +
           '<div class="classical-ar">' + arTxt + '</div>' +
           '<div class="en-box">' + enTxt + '</div>' +
-          '<div class="sharh-box"><strong>الفضل:</strong> ' + a.virtue + '</div>' +
+          virtueHtml +
           '<div class="dhikr-footer">' +
-            '<button type="button" class="counter-btn' + (done ? ' completed' : '') + '" onclick="tapDhikr(\'' + a.id + '\',' + a.count + ')">' +
-              (done ? 'أتممت التكرار ✅' : ('اضغط للتسبيح (' + cur + ' / ' + a.count + ')')) +
-            '</button>' +
-            '<button type="button" class="btn btn-soft btn-sm" onclick="resetSingleDhikr(\'' + a.id + '\')">إعادة</button>' +
+            '<button type="button" class="counter-btn' + (done ? ' completed' : '') + '" onclick="tapDhikr(\'' + a.id + '\',' + a.count + ')">' + tapTxt + '</button>' +
+            '<button type="button" class="btn btn-soft btn-sm" onclick="resetSingleDhikr(\'' + a.id + '\')">' + resetTxt + '</button>' +
           '</div>';
         box.appendChild(card);
       });
@@ -1290,13 +1408,16 @@
         .replace(/\[\[([^\]]+)\]\]/g, '<span class="aj-kw">$1</span>')
         .replace(/\n/g, "<br>");
     }
-    function initAjJumpMenu() {
+    function initAjJumpMenu(forceRebuild) {
       const sel = document.getElementById("aj-jump-sel");
-      if (!sel || sel.options.length > 1) return;
+      if (!sel) return;
+      if (!forceRebuild && sel.options.length > 1) return;
+      sel.innerHTML = '<option value="">' + (isEn() ? LIB_EN.ajJumpDefault : "الانتقال السريع إلى باب...") + '</option>';
       AJURRUMIYYAH.forEach((ch, idx) => {
         const opt = document.createElement("option");
         opt.value = ch.id;
-        opt.textContent = toArNum(idx + 1) + ". " + ch.title;
+        const mEn = LIB_EN.ajChaptersEn[ch.id];
+        opt.textContent = (isEn() && mEn) ? ((idx + 1) + ". " + mEn[1]) : (toArNum(idx + 1) + ". " + ch.title);
         sel.appendChild(opt);
       });
     }
@@ -1335,9 +1456,13 @@
       document.getElementById("aj-mode-nazm").className = "btn btn-sm " + (mode === "nazm" ? "btn-emerald" : "btn-soft");
       document.getElementById("aj-mode-matn").className = "btn btn-sm " + (mode === "matn" ? "btn-emerald" : "btn-soft");
 
+      const en = isEn();
+      document.getElementById("aj-mode-both").textContent = en ? "⚖️ Poem + Prose Matn" : "⚖️ النظم + المتن معًا";
+      document.getElementById("aj-mode-nazm").textContent = en ? "📜 Poem Only (154 Verses)" : "📜 النظم فقط (١٥٤ بيتًا للحفظ)";
+      document.getElementById("aj-mode-matn").textContent = en ? "📖 Prose Matn Only" : "📖 المتن المنثور فقط";
       const testBtn = document.getElementById("aj-test-btn");
       testBtn.className = "btn btn-sm " + (isTest ? "btn-gold" : "btn-soft");
-      testBtn.textContent = isTest ? "🧠 اختبار الحفظ: مفعّل" : "🧠 اختبار الحفظ: متوقف";
+      testBtn.textContent = en ? (isTest ? "🧠 Memory Test: On" : "🧠 Memory Test: Off") : (isTest ? "🧠 اختبار الحفظ: مفعّل" : "🧠 اختبار الحفظ: متوقف");
       testBtn.classList.toggle("hidden", mode === "matn");
 
       const titleEl = document.getElementById("aj-sheet-title");
@@ -1354,7 +1479,7 @@
 
       let doneCnt = 0;
       AJURRUMIYYAH.forEach(a => { if (libState.ajDone[a.id]) doneCnt++; });
-      document.getElementById("aj-prog-badge").textContent = "أنجزت " + doneCnt + " / " + AJURRUMIYYAH.length + " بابًا";
+      document.getElementById("aj-prog-badge").textContent = en ? ("Completed " + doneCnt + " / " + AJURRUMIYYAH.length + " Chapters") : ("أنجزت " + doneCnt + " / " + AJURRUMIYYAH.length + " بابًا");
 
       const rawQ = (document.getElementById("aj-search").value || "").trim();
       const normQ = stripTashkeel(rawQ);
@@ -1369,7 +1494,7 @@
 
       const list = numbered.filter(ch => {
         if (!normQ) return true;
-        const hay = stripTashkeel(ch.title + " " + (ch.section || "") + " " + ch.matn + " " + ch.verses.map(v => v[0] + " " + v[1]).join(" "));
+        const mEnS = LIB_EN.ajChaptersEn[ch.id]; const hay = stripTashkeel(ch.title + " " + (ch.section || "") + " " + (mEnS ? (mEnS[0] + " " + mEnS[1]) : "") + " " + ch.matn + " " + ch.verses.map(v => v[0] + " " + v[1]).join(" "));
         return hay.includes(normQ);
       });
 
@@ -1397,11 +1522,13 @@
         if (ch.bismillah) {
           innerHtml += '<div class="aj-ch-top"><div class="aj-scroll-banner">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div></div>';
         }
+        const ajEnM = LIB_EN.ajChaptersEn[ch.id];
         innerHtml +=
           '<div class="aj-ch-top">' +
             '<div class="aj-scroll-banner">' + ch.title + '</div>' +
+            (en && ajEnM ? '<div class="aj-ch-en-sub">' + ajEnM[1] + '</div>' : '') +
             '<button type="button" class="btn btn-sm aj-ch-check-btn ' + (done ? 'btn-emerald' : 'btn-soft') + '" data-aj-done="' + ch.id + '">' +
-              (done ? 'تم الحفظ والمذاكرة ✅' : 'تحديد كمُتقَن') +
+              (en ? (done ? 'Mastered ✅' : 'Mark Mastered') : (done ? 'تم الحفظ والمذاكرة ✅' : 'تحديد كمُتقَن')) +
             '</button>' +
           '</div>';
 
@@ -1437,13 +1564,16 @@
     }
 
     /* ===== 4. TUHFAT AL-ATFAL (COMPLETE 61 VERSES + SHARH + QURANIC EXAMPLES + MEMORY TEST) ===== */
-    function initTfJumpMenu() {
+    function initTfJumpMenu(forceRebuild) {
       const sel = document.getElementById("tf-jump-sel");
-      if (!sel || sel.options.length > 1) return;
+      if (!sel) return;
+      if (!forceRebuild && sel.options.length > 1) return;
+      sel.innerHTML = '<option value="">' + (isEn() ? LIB_EN.tfJumpDefault : "الانتقال السريع إلى باب...") + '</option>';
       TUHFAT_AL_ATFAL.forEach((ch, idx) => {
         const opt = document.createElement("option");
         opt.value = ch.id;
-        opt.textContent = toArNum(idx + 1) + ". " + ch.title;
+        const mEn = LIB_EN.tfChaptersEn[ch.id];
+        opt.textContent = (isEn() && mEn) ? ((idx + 1) + ". " + mEn) : (toArNum(idx + 1) + ". " + ch.title);
         sel.appendChild(opt);
       });
     }
@@ -1483,9 +1613,13 @@
       document.getElementById("tf-mode-nazm").className = "btn btn-sm " + (mode === "nazm" ? "btn-emerald" : "btn-soft");
       document.getElementById("tf-mode-sharh").className = "btn btn-sm " + (mode === "sharh" ? "btn-emerald" : "btn-soft");
 
+      const en = isEn();
+      document.getElementById("tf-mode-both").textContent = en ? "⚖️ Poem + Guide & Examples" : "⚖️ النظم + الشرح والأمثلة";
+      document.getElementById("tf-mode-nazm").textContent = en ? "📜 Poem Only (61 Verses)" : "📜 النظم فقط (٦١ بيتًا للحفظ)";
+      document.getElementById("tf-mode-sharh").textContent = en ? "📖 Commentary & Examples Only" : "📖 الشرح والأمثلة القرآنية فقط";
       const testBtn = document.getElementById("tf-test-btn");
       testBtn.className = "btn btn-sm " + (isTest ? "btn-gold" : "btn-soft");
-      testBtn.textContent = isTest ? "🧠 اختبار الحفظ: مفعّل" : "🧠 اختبار الحفظ: متوقف";
+      testBtn.textContent = en ? (isTest ? "🧠 Memory Test: On" : "🧠 Memory Test: Off") : (isTest ? "🧠 اختبار الحفظ: مفعّل" : "🧠 اختبار الحفظ: متوقف");
       testBtn.classList.toggle("hidden", mode === "sharh");
 
       const titleEl = document.getElementById("tf-sheet-title");
@@ -1503,7 +1637,7 @@
       if (!libState.tfDone) libState.tfDone = {};
       let doneCnt = 0;
       TUHFAT_AL_ATFAL.forEach(ch => { if (libState.tfDone[ch.id]) doneCnt++; });
-      document.getElementById("tf-prog-badge").textContent = "أنجزت " + doneCnt + " / " + TUHFAT_AL_ATFAL.length + " أبواب";
+      document.getElementById("tf-prog-badge").textContent = en ? ("Completed " + doneCnt + " / " + TUHFAT_AL_ATFAL.length + " Chapters") : ("أنجزت " + doneCnt + " / " + TUHFAT_AL_ATFAL.length + " أبواب");
 
       const rawQ = (document.getElementById("tf-search").value || "").trim();
       const normQ = stripTashkeel(rawQ);
@@ -1541,11 +1675,13 @@
         if (ch.bismillah) {
           innerHtml += '<div class="aj-ch-top"><div class="aj-scroll-banner">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div></div>';
         }
+        const tfEnM = LIB_EN.tfChaptersEn[ch.id];
         innerHtml +=
           '<div class="aj-ch-top">' +
             '<div class="aj-scroll-banner">' + ch.title + '</div>' +
+            (en && tfEnM ? '<div class="aj-ch-en-sub">' + tfEnM + '</div>' : '') +
             '<button type="button" class="btn btn-sm aj-ch-check-btn ' + (done ? 'btn-emerald' : 'btn-soft') + '" data-tf-done="' + ch.id + '">' +
-              (done ? 'تم الحفظ والمذاكرة ✅' : 'تحديد كمُتقَن') +
+              (en ? (done ? 'Mastered ✅' : 'Mark Mastered') : (done ? 'تم الحفظ والمذاكرة ✅' : 'تحديد كمُتقَن')) +
             '</button>' +
           '</div>';
 
@@ -1584,13 +1720,16 @@
     }
 
     /* ===== 4B. AL-MUQADDIMAH AL-JAZARIYYAH (109 VERSES + SHARH + QURANIC EXAMPLES + MEMORY TEST) ===== */
-    function initJzJumpMenu() {
+    function initJzJumpMenu(forceRebuild) {
       const sel = document.getElementById("jz-jump-sel");
-      if (!sel || sel.options.length > 1) return;
+      if (!sel) return;
+      if (!forceRebuild && sel.options.length > 1) return;
+      sel.innerHTML = '<option value="">' + (isEn() ? LIB_EN.jzJumpDefault : "الانتقال السريع إلى باب...") + '</option>';
       AL_JAZARIYYAH.forEach((ch, idx) => {
         const opt = document.createElement("option");
         opt.value = ch.id;
-        opt.textContent = toArNum(idx + 1) + ". " + ch.title;
+        const mEn = LIB_EN.jzChaptersEn[ch.id];
+        opt.textContent = (isEn() && mEn) ? ((idx + 1) + ". " + mEn) : (toArNum(idx + 1) + ". " + ch.title);
         sel.appendChild(opt);
       });
     }
@@ -1630,9 +1769,13 @@
       document.getElementById("jz-mode-nazm").className = "btn btn-sm " + (mode === "nazm" ? "btn-emerald" : "btn-soft");
       document.getElementById("jz-mode-sharh").className = "btn btn-sm " + (mode === "sharh" ? "btn-emerald" : "btn-soft");
 
+      const en = isEn();
+      document.getElementById("jz-mode-both").textContent = en ? "⚖️ Poem + Guide & Examples" : "⚖️ النظم + الشرح والأمثلة";
+      document.getElementById("jz-mode-nazm").textContent = en ? "📜 Poem Only (109 Verses)" : "📜 النظم فقط (١٠٩ أبيات للحفظ)";
+      document.getElementById("jz-mode-sharh").textContent = en ? "📖 Commentary & Examples Only" : "📖 الشرح والأمثلة القرآنية فقط";
       const testBtn = document.getElementById("jz-test-btn");
       testBtn.className = "btn btn-sm " + (isTest ? "btn-gold" : "btn-soft");
-      testBtn.textContent = isTest ? "🧠 اختبار الحفظ: مفعّل" : "🧠 اختبار الحفظ: متوقف";
+      testBtn.textContent = en ? (isTest ? "🧠 Memory Test: On" : "🧠 Memory Test: Off") : (isTest ? "🧠 اختبار الحفظ: مفعّل" : "🧠 اختبار الحفظ: متوقف");
       testBtn.classList.toggle("hidden", mode === "sharh");
 
       const titleEl = document.getElementById("jz-sheet-title");
@@ -1650,7 +1793,7 @@
       if (!libState.jzDone) libState.jzDone = {};
       let doneCnt = 0;
       AL_JAZARIYYAH.forEach(ch => { if (libState.jzDone[ch.id]) doneCnt++; });
-      document.getElementById("jz-prog-badge").textContent = "أنجزت " + doneCnt + " / " + AL_JAZARIYYAH.length + " بابًا";
+      document.getElementById("jz-prog-badge").textContent = en ? ("Completed " + doneCnt + " / " + AL_JAZARIYYAH.length + " Chapters") : ("أنجزت " + doneCnt + " / " + AL_JAZARIYYAH.length + " بابًا");
 
       const rawQ = (document.getElementById("jz-search").value || "").trim();
       const normQ = stripTashkeel(rawQ);
@@ -1688,11 +1831,13 @@
         if (ch.bismillah) {
           innerHtml += '<div class="aj-ch-top"><div class="aj-scroll-banner">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div></div>';
         }
+        const jzEnM = LIB_EN.jzChaptersEn[ch.id];
         innerHtml +=
           '<div class="aj-ch-top">' +
             '<div class="aj-scroll-banner">' + ch.title + '</div>' +
+            (en && jzEnM ? '<div class="aj-ch-en-sub">' + jzEnM + '</div>' : '') +
             '<button type="button" class="btn btn-sm aj-ch-check-btn ' + (done ? 'btn-emerald' : 'btn-soft') + '" data-jz-done="' + ch.id + '">' +
-              (done ? 'تم الحفظ والمذاكرة ✅' : 'تحديد كمُتقَن') +
+              (en ? (done ? 'Mastered ✅' : 'Mark Mastered') : (done ? 'تم الحفظ والمذاكرة ✅' : 'تحديد كمُتقَن')) +
             '</button>' +
           '</div>';
 
@@ -1732,19 +1877,25 @@
 
     /* ===== 5. ISLAMIC SCIENCES ROADMAP ===== */
     function renderSciencesRoadmap() {
+      const en = isEn();
       const sci = document.getElementById("sci-filter").value;
       const lvl = document.getElementById("lvl-filter").value;
-      const list = ISLAMIC_ROADMAP.filter(x => {
-        if (sci !== "all" && x.science !== sci) return false;
-        if (lvl !== "all" && x.level !== lvl) return false;
+      const indexed = ISLAMIC_ROADMAP.map((x, idx) => ({ ar: x, en: LIB_EN.roadmapEn[idx] || x }));
+      const list = indexed.filter(pair => {
+        if (sci !== "all" && pair.ar.science !== sci) return false;
+        if (lvl !== "all" && pair.ar.level !== lvl) return false;
         return true;
       });
       const grid = document.getElementById("sciences-grid");
       grid.innerHTML = "";
-      list.forEach(item => {
-        const isLive = item.status.includes("مفعّل");
+      list.forEach(pair => {
+        const item = en ? pair.en : pair.ar;
+        const isLive = pair.ar.status.includes("مفعّل");
         const el = document.createElement("article");
         el.className = "road-card";
+        const foot = en
+          ? ('Priority: ' + item.priority + ' • Language: ' + item.lang)
+          : ('الأولوية: ' + item.priority + ' • اللغة: ' + item.lang);
         el.innerHTML =
           '<div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;">' +
             '<span class="badge">' + item.science + ' • ' + item.level + '</span>' +
@@ -1752,10 +1903,118 @@
           '</div>' +
           '<h3>' + item.title + '</h3>' +
           '<p>' + item.desc + '</p>' +
-          '<div style="margin-top:auto;padding-top:8px;font-size:0.78rem;color:var(--ink-muted);font-weight:700;">الأولوية: ' + item.priority + ' • اللغة: ' + item.lang + '</div>';
+          '<div style="margin-top:auto;padding-top:8px;font-size:0.78rem;color:var(--ink-muted);font-weight:700;">' + foot + '</div>';
         grid.appendChild(el);
       });
     }
+
+
+    function captureLibArSnap() {
+      if (LIB_AR_SNAP) return;
+      LIB_AR_SNAP = {
+        title: document.title,
+        tbStrong: document.querySelector(".tb-title strong").textContent,
+        tbSmall: document.querySelector(".tb-title small").textContent,
+        nav: Array.from(document.querySelectorAll(".tb-nav a")).map(a => a.textContent),
+        heroH1: document.querySelector(".hero h1").textContent,
+        heroP: document.querySelector(".hero p").textContent,
+        heroStats: Array.from(document.querySelectorAll(".hero-stats .hstat small")).map(s => s.textContent),
+        tabs: Array.from(document.querySelectorAll(".lib-tabs .ltab span")).map(s => s.textContent),
+        hadithNote: document.querySelector("#lpane-hadith > div:nth-child(2)").textContent,
+        hadithSearchPh: document.getElementById("hadith-search").placeholder,
+        adhkarNote: document.querySelector("#lpane-adhkar .panel > div:last-child").textContent,
+        adhkarResetAll: document.querySelector('#lpane-adhkar button[onclick="resetAllAdhkar()"]').textContent,
+        ajSearchPh: document.getElementById("aj-search").placeholder,
+        tfSearchPh: document.getElementById("tf-search").placeholder,
+        jzSearchPh: document.getElementById("jz-search").placeholder,
+        printBtns: Array.from(document.querySelectorAll('button[onclick="window.print()"]')).map(b => b.textContent),
+        quranPane: document.getElementById("lpane-quran").innerHTML,
+        sciOpts: Array.from(document.querySelectorAll("#sci-filter option")).map(o => o.textContent),
+        lvlOpts: Array.from(document.querySelectorAll("#lvl-filter option")).map(o => o.textContent),
+      };
+    }
+
+    function applyLibLanguage(lang) {
+      captureLibArSnap();
+      currentLang = (lang === "en") ? "en" : "ar";
+      const en = isEn();
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = en ? "ltr" : "rtl";
+      try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+
+      const lb = document.getElementById("lang-btn");
+      if (lb) lb.textContent = en ? "🌐 عربي" : "🌐 EN";
+      const mlb = document.getElementById("mob-lang-btn");
+      if (mlb) mlb.innerHTML = en ? "<span>🌐 النسخة العربية</span><span>عربي</span>" : "<span>🌐 English Version</span><span>EN</span>";
+
+      document.title = en ? LIB_EN.title : LIB_AR_SNAP.title;
+      document.querySelector(".tb-title strong").textContent = en ? LIB_EN.tbStrong : LIB_AR_SNAP.tbStrong;
+      document.querySelector(".tb-title small").textContent = en ? LIB_EN.tbSmall : LIB_AR_SNAP.tbSmall;
+
+      document.querySelectorAll(".tb-nav a").forEach((a, i) => { a.textContent = en ? LIB_EN.nav[i] : LIB_AR_SNAP.nav[i]; });
+      document.querySelectorAll("#mobile-drawer a").forEach((a, i) => { a.textContent = en ? LIB_EN.nav[i] : LIB_AR_SNAP.nav[i]; });
+
+      document.querySelector(".hero h1").textContent = en ? LIB_EN.heroH1 : LIB_AR_SNAP.heroH1;
+      document.querySelector(".hero p").textContent = en ? LIB_EN.heroP : LIB_AR_SNAP.heroP;
+      document.querySelectorAll(".hero-stats .hstat small").forEach((s, i) => { s.textContent = en ? LIB_EN.heroStats[i] : LIB_AR_SNAP.heroStats[i]; });
+      document.querySelectorAll(".lib-tabs .ltab span").forEach((s, i) => { s.textContent = en ? LIB_EN.tabs[i] : LIB_AR_SNAP.tabs[i]; });
+
+      document.querySelector("#lpane-hadith > div:nth-child(2)").textContent = en ? LIB_EN.hadithNote : LIB_AR_SNAP.hadithNote;
+      document.getElementById("hadith-search").placeholder = en ? LIB_EN.hadithSearchPh : LIB_AR_SNAP.hadithSearchPh;
+      document.querySelector("#lpane-adhkar .panel > div:last-child").textContent = en ? LIB_EN.adhkarNote : LIB_AR_SNAP.adhkarNote;
+      document.querySelector('#lpane-adhkar button[onclick="resetAllAdhkar()"]').textContent = en ? "Reset All Counters" : LIB_AR_SNAP.adhkarResetAll;
+
+      document.getElementById("aj-search").placeholder = en ? LIB_EN.ajSearchPh : LIB_AR_SNAP.ajSearchPh;
+      document.getElementById("tf-search").placeholder = en ? LIB_EN.tfSearchPh : LIB_AR_SNAP.tfSearchPh;
+      document.getElementById("jz-search").placeholder = en ? LIB_EN.jzSearchPh : LIB_AR_SNAP.jzSearchPh;
+      document.querySelectorAll('button[onclick="window.print()"]').forEach((b, i) => { b.textContent = en ? "🖨️ Print" : LIB_AR_SNAP.printBtns[i]; });
+
+      if (en) {
+        const q = LIB_EN.quran;
+        document.getElementById("lpane-quran").innerHTML =
+          '<div class="panel" style="border:2px solid var(--gold-500);background:linear-gradient(135deg,var(--surface) 0%,var(--gold-soft) 100%);">' +
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">' +
+              '<div style="flex:1;min-width:240px;">' +
+                '<span class="badge badge-ok" style="margin-bottom:8px;">' + q.badge + '</span>' +
+                '<h2 style="font-size:1.35rem;font-weight:900;margin-bottom:6px;">' + q.h2 + '</h2>' +
+                '<p style="color:var(--ink-muted);font-size:0.94rem;">' + q.p + '</p>' +
+              '</div>' +
+              '<a href="quran-quest.html" class="btn btn-gold"><i data-lucide="book-open-text" style="width:18px;height:18px;"></i><span>' + q.btn + '</span></a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="roadmap-grid">' +
+            q.cards.map(c =>
+              '<div class="road-card">' +
+                '<span class="badge">' + c[0] + '</span>' +
+                '<h3>' + c[1] + '</h3>' +
+                '<p>' + c[2] + '</p>' +
+                (c[3] ? '<a href="sentences-course.html" class="btn btn-soft btn-sm" style="align-self:flex-start;margin-top:auto;">' + c[3] + '</a>' : '') +
+              '</div>'
+            ).join("") +
+          '</div>';
+      } else {
+        document.getElementById("lpane-quran").innerHTML = LIB_AR_SNAP.quranPane;
+      }
+
+      document.querySelectorAll("#sci-filter option").forEach((o, i) => { o.textContent = en ? LIB_EN.sciOpts[i] : LIB_AR_SNAP.sciOpts[i]; });
+      document.querySelectorAll("#lvl-filter option").forEach((o, i) => { o.textContent = en ? LIB_EN.lvlOpts[i] : LIB_AR_SNAP.lvlOpts[i]; });
+
+      initHadithJumpMenu(true);
+      initAjJumpMenu(true);
+      initTfJumpMenu(true);
+      initJzJumpMenu(true);
+      renderHadiths();
+      renderAdhkar();
+      renderTuhfah();
+      renderJazariyyah();
+      renderAjurrumiyyah();
+      renderSciencesRoadmap();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    window.addEventListener("storage", function(e) {
+      if (e.key === LANG_KEY && (e.newValue === "en" || e.newValue === "ar")) applyLibLanguage(e.newValue);
+    });
 
     window.addEventListener("DOMContentLoaded", () => {
       document.getElementById("fav").href = LOGO;
@@ -1831,6 +2090,8 @@
         else if (h === "#quran" || p === "quran") switchLibTab("quran");
         else if (h === "#sciences" || p === "sciences") switchLibTab("sciences");
       } catch (e) {}
+      captureLibArSnap();
+      if (currentLang === "en") applyLibLanguage("en");
       if (window.lucide) window.lucide.createIcons();
     });
   </script>
