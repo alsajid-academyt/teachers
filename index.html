@@ -22,6 +22,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
 <script>
 try{if(localStorage.getItem("sajidpt:th")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}
+try{
+  var __qp = new URLSearchParams(location.search).get("lang");
+  var __lg = (__qp === "en" || __qp === "ar") ? __qp : (localStorage.getItem("sajidpt:lang") || "ar");
+  if(__qp === "en" || __qp === "ar") localStorage.setItem("sajidpt:lang", __qp);
+  document.documentElement.lang = __lg;
+  document.documentElement.dir = __lg === "en" ? "ltr" : "rtl";
+}catch(e){}
 </script>
 <style>
 :root{
@@ -592,6 +599,34 @@ footer{background:#082A16;color:#D6E6DC;padding:42px 0 26px;border-top:3px solid
   .wa-float-txt small{display:none}
 }
 @media(prefers-reduced-motion:reduce){.wa-float{animation:none!important}}
+
+/* ===== BILINGUAL AR / EN SWITCHER & LTR POLISH ===== */
+.lang-btn{
+  height:38px;padding:0 13px;border-radius:999px;
+  border:1.5px solid rgba(232,197,104,.75);
+  background:rgba(232,197,104,.16);color:#FFF8E1;
+  font:inherit;font-size:.82rem;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  transition:.18s;
+}
+.lang-btn:hover{background:rgba(232,197,104,.32);color:#fff}
+.mob-lang-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:11px 14px;border-radius:12px;font:inherit;font-weight:800;font-size:.94rem;
+  background:rgba(232,197,104,.18);border:1.5px solid var(--gold-light);color:#FFF8E1;cursor:pointer;
+}
+html[lang="en"] body{
+  font-family:'Plus Jakarta Sans','Cairo',system-ui,sans-serif;
+  line-height:1.72;
+}
+html[lang="en"] .goal-btn{text-align:left}
+html[lang="en"] .wa-float{left:auto;right:20px;direction:ltr;padding:8px 10px 8px 16px}
+html[lang="en"] .star-pick{justify-content:flex-start}
+@media(max-width:640px){
+  html[lang="en"] .wa-float{right:14px;left:auto;padding:7px 8px 7px 13px}
+  .lang-btn{height:36px;padding:0 10px;font-size:.78rem}
+}
+
 </style>
 </head>
 <body>
@@ -621,6 +656,7 @@ footer{background:#082A16;color:#D6E6DC;padding:42px 0 26px;border-top:3px solid
     </nav>
 
     <div class="nav-tools">
+      <button type="button" class="lang-btn" id="langBtn" title="Switch language / تغيير اللغة" aria-label="Switch language to English">🌐 EN</button>
       <button type="button" class="ico-btn" id="pwaInstallBtn" title="تثبيت التطبيق" aria-label="تثبيت التطبيق">📲</button>
       <button type="button" class="ico-btn" id="thBtn" title="تبديل الوضع الليلي والنهاري" aria-label="تبديل الوضع الليلي والنهاري">🌙</button>
       <button type="button" class="ico-btn mob-toggle" id="mobToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
@@ -636,6 +672,7 @@ footer{background:#082A16;color:#D6E6DC;padding:42px 0 26px;border-top:3px solid
       <a class="mob-comm" href="practical-training.html"><span>مجتمع التدريب</span><span class="nav-comm-tag">للمتدربين المشتركين</span></a>
       <a href="dashboard.html"><span>لوحة المتدرب</span><span>‹</span></a>
       <a href="library.html"><span>المكتبة التعليمية</span><span>‹</span></a>
+      <button type="button" class="mob-lang-btn" id="mobLangBtn"><span>🌐 English Version</span><span>EN</span></button>
       <a class="mob-wa" href="https://wa.me/201091102946?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D8%A8%D8%B1%D9%83%D8%A7%D8%AA%D9%87%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D8%A7%D9%84%D8%B3%D8%A7%D8%AC%D8%AF%20%D9%88%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%AA%D9%8A%20%D8%B9%D9%84%D9%89%20%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%20%D9%84%D9%8A." target="_blank" rel="noopener noreferrer">تواصل معنا عبر واتساب</a>
     </div>
   </div>
@@ -1488,16 +1525,23 @@ const SEED_REVIEWS = [{"name": "أ. علي محمد فتحي شحاته", "cours
   var resultEl  = document.getElementById("advisorResult");
 
   function showAdvisorResult(key){
-    var d = ADVISOR_DATA[key];
+    currentAdvisorGoal = key;
+    var isEn = (typeof currentLang !== "undefined" && currentLang === "en");
+    var d = isEn ? I18N_EN.advisorEn[key] : ADVISOR_DATA[key];
     if(!d) return;
     var list1 = "<" + d.col1Type + ">" + d.col1Items.map(function(x){ return "<li>" + x + "</li>"; }).join("") + "</" + d.col1Type + ">";
     var list2 = "<" + d.col2Type + ">" + d.col2Items.map(function(x){ return "<li>" + x + "</li>"; }).join("") + "</" + d.col2Type + ">";
     var waHref = "https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent(d.waText);
+    var backTxt = isEn ? "↩ Back to Choices" : "↩ العودة إلى الاختيارات";
+    var compAlt = isEn
+      ? '<div class="ar-alt-comp">Looking for complete preparation combining all four tracks? <a href="comprehensive-program.html">Explore the Comprehensive Program →</a></div>'
+      : '<div class="ar-alt-comp">هل تريد التأهيل المتكامل الذي يجمع المسارات الأربعة معًا؟ <a href="comprehensive-program.html">اطّلع على تفاصيل البرنامج الشامل ←</a></div>';
+    var qOpen = isEn ? '“' : '«', qClose = isEn ? '”' : '»';
 
     resultEl.innerHTML =
       '<div class="ar-top">' +
         '<span class="ar-badge">' + esc(d.badge) + '</span>' +
-        '<button type="button" class="ar-back" id="advisorBackBtn">↩ العودة إلى الاختيارات</button>' +
+        '<button type="button" class="ar-back" id="advisorBackBtn">' + backTxt + '</button>' +
       '</div>' +
       '<h3>' + esc(d.title) + '</h3>' +
       '<p class="ar-lead">' + esc(d.lead) + '</p>' +
@@ -1505,12 +1549,12 @@ const SEED_REVIEWS = [{"name": "أ. علي محمد فتحي شحاته", "cours
         '<div class="ar-box"><h4>' + esc(d.col1Title) + '</h4>' + list1 + '</div>' +
         '<div class="ar-box"><h4>' + esc(d.col2Title) + '</h4>' + list2 + '</div>' +
       '</div>' +
-      (d.quote ? '<div class="ar-quote">«' + esc(d.quote) + '»</div>' : '') +
+      (d.quote ? '<div class="ar-quote">' + qOpen + esc(d.quote) + qClose + '</div>' : '') +
       '<div class="ar-acts">' +
         '<a class="btn btn-pri" href="' + d.primaryHref + '">' + esc(d.primaryLabel) + '</a>' +
         '<a class="btn btn-wa" href="' + waHref + '" target="_blank" rel="noopener noreferrer">' + esc(d.waLabel) + '</a>' +
       '</div>' +
-      (d.showCompLink ? '<div class="ar-alt-comp">هل تريد التأهيل المتكامل الذي يجمع المسارات الأربعة معًا؟ <a href="comprehensive-program.html">اطّلع على تفاصيل البرنامج الشامل ←</a></div>' : '');
+      (d.showCompLink ? compAlt : '');
 
     choicesEl.classList.add("hidden");
     resultEl.classList.remove("hidden");
@@ -1537,22 +1581,27 @@ const SEED_REVIEWS = [{"name": "أ. علي محمد فتحي شحاته", "cours
   var showMoreRevBtn = document.getElementById("showMoreRevBtn");
 
   function renderReviews(){
+    var isEn = (typeof currentLang !== "undefined" && currentLang === "en");
+    var srcList = isEn ? I18N_EN.seedReviewsEn : allReviews;
     var grid = document.getElementById("revGrid");
-    var slice = allReviews.slice(0, revLimit);
+    var slice = srcList.slice(0, revLimit);
+    var qO = isEn ? "“" : "«", qC = isEn ? "”" : "»";
     grid.innerHTML = slice.map(function(r){
       var st = "★".repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)));
       return '<article class="rev-card">' +
-        '<div class="rev-top"><span class="rev-name">' + esc(r.name) + '</span><span class="rev-stars" aria-label="تقييم ' + (r.rating||5) + ' من 5">' + st + '</span></div>' +
-        '<p class="rev-txt">«' + esc(r.text) + '»</p>' +
-        '<div class="rev-meta"><span>' + esc(r.course || "برامج أكاديمية الساجد") + '</span><span>' + esc(r.source || "تقييم موثّق") + '</span></div>' +
+        '<div class="rev-top"><span class="rev-name">' + esc(r.name) + '</span><span class="rev-stars" aria-label="' + (isEn ? ('Rating '+(r.rating||5)+' of 5') : ('تقييم '+(r.rating||5)+' من 5')) + '">' + st + '</span></div>' +
+        '<p class="rev-txt">' + qO + esc(r.text) + qC + '</p>' +
+        '<div class="rev-meta"><span>' + esc(r.course || (isEn ? "Al-Sajid Academy Programs" : "برامج أكاديمية الساجد")) + '</span><span>' + esc(r.source || (isEn ? "Verified Review" : "تقييم موثّق")) + '</span></div>' +
       '</article>';
     }).join("");
     if(showMoreRevBtn){
-      if(allReviews.length <= revLimit){
+      if(srcList.length <= revLimit){
         showMoreRevBtn.classList.add("hidden");
       } else {
         showMoreRevBtn.classList.remove("hidden");
-        showMoreRevBtn.textContent = "عرض جميع الآراء الموثّقة (" + allReviews.length + ")";
+        showMoreRevBtn.textContent = isEn
+          ? (I18N_EN.trustSec.showAllRevPrefix + " (" + srcList.length + ")")
+          : ("عرض جميع الآراء الموثّقة (" + srcList.length + ")");
       }
     }
   }
@@ -1689,6 +1738,339 @@ const SEED_REVIEWS = [{"name": "أ. علي محمد فتحي شحاته", "cours
   if(pwaModal){
     pwaModal.addEventListener("click", function(e){ if(e.target === pwaModal) pwaModal.classList.add("hidden"); });
   }
+
+  /* ===== BILINGUAL AR / EN ENGINE (PERSISTED VIA localStorage "sajidpt:lang") ===== */
+  var I18N_EN = {"title": "Al-Sajid Academy | Online Quran & Arabic Teacher Training for Non-Native Speakers", "brandStrong": "Al-Sajid Academy", "brandSmall": "أكاديمية الساجد", "nav": ["Home", "Training Programs", "Start Here", null, "Trainee Dashboard", "Library", "Contact Us"], "navComm": ["Training Community", "For Enrolled Trainees"], "mob": [["Home", "›"], ["Training Programs", "›"], ["Start Here (Find Your Program)", "›"], null, ["Trainee Dashboard", "›"], ["Educational Library", "›"], ["Contact Us via WhatsApp", null]], "hero": {"kicker": "Specialized Professional Teacher Training Academy · Supervised by Ustadh Yasser Abdul Sattar", "h1": "Become a Certified Online Quran & Arabic Teacher for Non-Native Speakers.", "desc": "A structured professional training journey combining pedagogical & digital teaching mastery, foundational reading methodology, hands-on practical training, and building your independent teaching career for students across the US, Canada, the UK, and Europe.", "ctas": ["Explore Training Programs →", "I'm Already a Trainee"], "trust": [["6+ Years", "Specialized Field Experience"], ["17,000+ Hours", "Actual Teaching & Training"], ["35,000+", "Teachers in Our Community"]], "portraitName": "Ustadh Yasser Abdul Sattar", "portraitRole": "Founder of Al-Sajid Academy · Quran & Arabic Teacher Trainer for Non-Native Speakers"}, "comm": {"eyebrow": "For Enrolled Trainees", "h2": "Already enrolled with us? Your space is inside the Training Community.", "p": "Enter now to follow your training tasks, practical guidance, real-world immersion links, and form your 4-member practice group.", "btn": "Enter Training Community →"}, "flagship": {"badge": "Flagship Comprehensive Track · Complete Preparation from Scratch", "h2": "The Comprehensive Quran & Arabic Teacher Training Program for Non-Native Speakers", "p": "Four integrated training programs designed to take you from foundational teaching skills to hands-on practical application and an independent professional teaching career.", "stats": [["4 Core Programs", "Cohesive, Progressive Training Track"], ["~70 Training Hours", "Including Lectures, Immersion & Practice"], ["26 Practical Sessions", "Structured Practical Immersion & Application"], ["Completion Certificate", "Awarded Upon Meeting Program Requirements"]], "phases": [["Phase 1", "The Professional Digital Teacher", "6 Lectures", "Master the digital, pedagogical, and technical skills needed to lead professional online classes with confidence."], ["Phase 2", "Baghdadi Qaida Teacher Training", "20 Training Lectures", "Master the Baghdadi Qaida methodology, step-by-step Arabic reading foundations, and specialized teaching techniques."], ["Phase 3", "Practical Teaching Training", "26 Practical Sessions", "Transition from theory into real-world immersion, teaching practice, classroom scenarios, and structured feedback."], ["Phase 4", "The Independent Teacher", "6 Lectures", "Learn how to build your professional identity, manage your independent teaching career, attract students, and retain them."]], "quote": "“Our goal is not for you to graduate with theory alone, but to leave with a solid scholarly and practical foundation that empowers you to launch your teaching career with confidence and excellence.”", "ctas": ["Explore Comprehensive Program Details →", "Chat with the Academy on WhatsApp"]}, "programsSec": {"kicker": "Specialized Individual Programs", "h2": "The Four Training Programs at Al-Sajid Academy", "p": "Enroll in the full Comprehensive Program, or choose any individual track tailored to your current stage and goals.", "cards": [["6 Lectures", "The Professional Digital Teacher", "Learn the digital and pedagogical skills required to run professional online classes, master modern teaching tools, and elevate your student experience.", "Explore Program →"], ["20 Training Lectures + Training Book", "Baghdadi Qaida Teacher Training", "Qualify to teach the Baghdadi Qaida systematically, understand the stages of teaching Arabic reading, and master specialized teacher preparation.", "Explore Program →"], ["6 Lectures", "The Independent Teacher", "Learn how to build your personal teaching identity, manage an independent teaching career, reach international students, and manage parent relations.", "Explore Program →"], ["26 Practical Sessions", "Practical Teaching Training", "Move from theoretical knowledge to real application—practice managing lessons, guiding learners, and receiving actionable feedback.", "Explore Training →"]]}, "supportSec": {"kicker": "Standalone Optional Program", "h2": "Supporting Skills & Tools for Teachers", "p": "A standalone practical English program for teachers looking to strengthen their everyday virtual classroom expressions.", "h3": "500 Essential Classroom English Sentences Every Online Teacher Needs", "cardP": "A practical collection of essential classroom English phrases that help teachers manage lessons, explain concepts clearly, engage students, communicate with parents, and teach online with confidence.", "btn": "Explore the 500 Sentences Course →"}, "advisorSec": {"kicker": "Start Here", "h2": "What Is Your Training Goal?", "p": "Choose the goal that best describes your current need, and we will guide you to the right program.", "goals": [["1", "I want to become a qualified teacher from scratch.", "Complete preparation from the ground up covering pedagogy, reading foundations, practical training, and independent work."], ["2", "I want to upgrade my online digital teaching skills.", "Virtual classroom management, confidence building, lesson planning, and teaching technology."], ["3", "I want to specialize in the Baghdadi Qaida.", "Step-by-step methodology for teaching Arabic reading foundations to non-native speakers."], ["4", "I need hands-on practical training and immersion.", "Authentic practical immersion, hands-on teaching practice, and guided feedback."], ["5", "I want to build my independent teaching career.", "Building your professional identity, managing your career, acing interviews, and retaining students."], ["6", "I want to improve my classroom English.", "Mastering the practical English phrases used every day inside online lessons."]]}, "outcomesSec": {"kicker": "Practical Training Impact", "h2": "What Will You Gain from Your Training Journey?", "p": "Realistic professional skills that build your genuine readiness to teach online with confidence and mastery.", "items": ["Deep understanding of teaching Quran and Arabic to non-native speakers.", "Engaging students from diverse cultural backgrounds with professionalism.", "Managing virtual classrooms and structuring lesson time flexibly.", "Using digital teaching tools and online education technology confidently.", "Teaching Arabic reading foundations through a clear, progressive methodology.", "Leading interactive lessons and correcting mistakes gently without discouragement.", "Handling unexpected classroom situations calmly and adaptively.", "Gaining real practical experience through guided immersion and hands-on practice.", "Building an independent professional identity and structured career path."]}, "stepsSec": {"kicker": "A Clear, Simple Path", "h2": "How Do You Start Your Journey with Us?", "p": "Three clear steps that take you from deciding your goal to starting real training.", "steps": [["Define Your Goal", "Choose the program that matches your current level and goal—whether the Comprehensive Program from scratch or a focused individual track."], ["Review the Details", "Read the program curriculum, training system, and enrollment requirements, and message us directly on WhatsApp with any questions."], ["Begin Your Journey", "Complete enrollment, receive your unified access code, and follow your progress via the Trainee Dashboard and Training Community."]]}, "trustSec": {"kicker": "Field Experience & Verified Reviews", "h2": "Proven Expertise & Authentic Trainee Experiences", "p": "Meet the founder of Al-Sajid Academy and read verified testimonials from teachers who experienced the training firsthand.", "trainerName": "Ustadh Yasser Abdul Sattar — Founder of Al-Sajid Academy & Teacher Trainer", "trainerBio": "Graduate of the Faculty of Arabic Language, Al-Azhar University (Pre-Master's in Usul al-Lughah), holder of a Pedagogy Diploma from Sadat City University and English training from Al-Azhar Language Center, with Ijazah in the Holy Quran and classical Islamic texts; over 6 years and 17,000+ hours teaching non-native speakers and training teachers across the UK, US, Canada, and the Arab world.", "pills": ["Ijazah in Holy Quran & Classical Texts", "Faculty of Arabic Language — Al-Azhar University", "Pedagogy Diploma — Sadat City University", "Trained Teachers & Imams in the UK"], "bioBtn": "📜 Read Full Academic & Professional Biography", "addRevBtn": "✍️ Add Your Review (Enrolled Trainees Only)", "showAllRevPrefix": "Show All Verified Reviews"}, "resourcesSec": {"kicker": "Open Supporting Resources", "h2": "Library & Educational Resources Available on the Website", "p": "Open supporting scholarly tools and references serving Quran and Arabic teachers—available independently of the four core training tracks.", "cards": [["Classical Texts & Studies", "Educational Library", "Al-Muqaddimah Al-Ajurrumiyyah, Tuhfat Al-Atfal, Al-Jazariyyah, 40 Nawawi Hadiths (AR/EN), and Morning & Evening Adhkar.", "Browse the Library →"], ["Interactive Quran Tool", "Interactive Mushaf", "An interactive Madinah Mushaf tool for Quran recitation, revision, stories, and teaching children and adults.", "Open Interactive Mushaf →"], ["Free Tool (6 Minutes)", "English Placement Test", "A quick free diagnostic to measure your readiness in functional classroom English.", "Start Free Test →"], ["Programs Guide", "Full Program Catalog", "A complete comparison of all academy tracks, plans, and tools on one page.", "View Catalog →"]]}, "faqSec": {"kicker": "Clear Answers", "h2": "Frequently Asked Questions", "p": "Everything you need to know clearly before starting your training journey with us.", "items": [["Who are Al-Sajid Academy's programs designed for?", "Our programs are designed for Quran, Tajweed, and Arabic teachers seeking professional qualification to teach non-native speakers online (students in the US, Canada, UK, Europe, and beyond)—whether just starting out or already teaching and aiming to level up."], ["Can a beginner in online teaching enroll?", "Yes—provided you already master your core subject (Quran or Arabic). Digital teaching skills, classroom management, Baghdadi Qaida methodology, and practical training are all taught step by step from the ground up."], ["What is the difference between the four programs?", "<strong>The Professional Digital Teacher</strong> builds your online classroom and pedagogical foundation; <strong>Baghdadi Qaida Teacher Training</strong> specializes you in teaching Arabic reading foundations to non-Arabs; <strong>Practical Teaching Training</strong> moves you into real immersion and hands-on practice; and <strong>The Independent Teacher</strong> prepares you to build and manage an independent career. See how they integrate on the <a href=\"comprehensive-program.html\">Comprehensive Program page</a>."], ["Is there real practical training, and how does it work?", "Yes. Practical Teaching Training includes <strong>26 practical immersion sessions</strong> (at least 20 documented sessions required), plus 20 AI voice simulation sessions and 20 peer practice sessions with a 4-member team applying the Baghdadi Qaida."], ["How are lectures watched and followed?", "Recorded lectures are accessed via your dedicated Telegram channels at your own pace, while interactive quizzes, protected course books, and your 60-station practical log are completed right here on the official website using your unified access code, alongside WhatsApp support and the Training Community."], ["What are the requirements for the Completion Certificate?", "The Comprehensive Program certificate is awarded upon meeting the genuine completion requirements: finishing the lectures and assessments, completing your Practical Training log (immersion sessions + AI simulations + 20 peer sessions on Baghdadi Qaida), and submitting your final report to the academy."], ["How do I enter the Training Community after enrolling?", "Click the golden <strong>Training Community</strong> button in the top navigation bar or the highlighted banner right below the hero section to open the <a href=\"practical-training.html\">Training Community page</a>, access immersion links, and form your practice group."], ["Can I enroll in a single program instead of the Comprehensive Program?", "Yes, you can enroll in any individual track (or the standalone 500 Essential Classroom English Sentences course), or choose the Comprehensive Program combining all four tracks in one progressive pathway."], ["How do I contact the academy to inquire or enroll?", "Tap the floating WhatsApp button at the bottom of the screen (“Not sure where to start? Ask us”) or the “Contact Us” button in the top bar to speak directly with our team on WhatsApp."]]}, "closing": {"h2": "Ready to Take Your First Step Toward Professional Mastery?", "p": "Start with the complete Comprehensive Program or message us directly on WhatsApp so we can help you choose the right path for your level and goals.", "ctas": ["Explore Comprehensive Program Details →", "Chat with the Academy on WhatsApp"]}, "footer": {"brandStrong": "Al-Sajid Academy for Teacher Training", "brandSmall": "أكاديمية الساجد", "about": "A specialized online academy training Quran and Arabic teachers to instruct non-native speakers with confidence, supervised by Ustadh Yasser Abdul Sattar.", "col1Title": "Training Programs", "col1Links": ["Comprehensive Program (4 Tracks)", "The Professional Digital Teacher", "Baghdadi Qaida Teacher Training", "Practical Teaching Training (60 Stations)", "The Independent Teacher", "500 English Sentences (Support Course)"], "col2Title": "Trainee Portals & Resources", "col2Links": ["Training Community (Enrolled)", "Trainee Dashboard", "Educational Library", "Interactive Mushaf", "Free Placement Test", "Contact via WhatsApp (+201091102946)"], "copy": "© 2026 Al-Sajid Academy (أكاديمية الساجد) — All Rights Reserved · Supervised by Ustadh Yasser Abdul Sattar"}, "waFloat": {"main": "Not sure where to start? Ask us", "sub": "Direct chat on WhatsApp"}, "bioModal": {"title": "📜 Full Academic & Professional Biography — Ustadh Yasser Abdul Sattar", "name": "Ustadh Yasser Abdul Sattar", "lead": "Quran & Arabic Teacher for Non-Native Speakers · International Teacher Trainer · Founder of Al-Sajid Academy. Over <strong>6 years</strong> of specialized field experience and <strong>17,000+ hours</strong> of teaching and training.", "blocks": [["🧭 Academic Journey Across Egypt in Pursuit of Knowledge", "<p>Began his scholarly journey in Menoufia Governorate through preparatory school, then moved to Beni Suef Governorate to join Al-Azhar's specialized Islamic Section (combining Islamic sciences and classical Arabic), before moving to Cairo to graduate from the <strong>Faculty of Arabic Language, Al-Azhar University (General Division — Special Degree — Islamic Section)</strong>, continuing postgraduate studies at the same university.</p>"], ["🎓 Postgraduate Studies, Pedagogy & English Qualification", "<ul><li>Graduate of the <strong>Faculty of Arabic Language, Al-Azhar University</strong>.</li><li>Completed <strong>Pre-Master's studies</strong> in the Department of <strong>Usul al-Lughah (Foundations of Language)</strong>, Al-Azhar University.</li><li>Holder of a <strong>Diploma in Education (Pedagogy)</strong> from <strong>Sadat City University</strong>.</li><li>Completed English language training at <strong>Al-Azhar Language Center</strong> (affiliated with the British Council).</li></ul>"], ["📜 Ijazahs & Classical Texts", "<ul><li>Holds an <strong>Ijazah in the Holy Quran</strong>.</li><li>Holds an <strong>Ijazah in Classical Islamic Texts (Mutun)</strong>.</li><li>Dedicated reader of foundational heritage works in Arabic and Islamic studies.</li></ul>"], ["🏆 Arabic Reading Challenge Distinctions", "<ul><li>Achieved <strong>1st Place in Beni Suef Governorate</strong> in the <strong>Arab Reading Challenge</strong> during secondary school, participating for two consecutive years.</li><li>Selected among <strong>three students representing Al-Azhar University</strong> academically in the Arab Reading Challenge at the university level.</li></ul>"], ["🌍 International Teaching & Teacher Training Career", "<ul><li>Served as a <strong>trainer for non-Arab teachers and mosque imams in the UK</strong> on teaching Quran and Arabic, later expanding to train Arab and English-speaking educators worldwide.</li><li>Taught Quran and Arabic to non-native speakers at leading international academies for families in the <strong>UK, United States, Canada, and Egypt</strong>.</li><li>Built an educational community of <strong>35,000+ teachers</strong> and designed an integrated online teacher-training ecosystem: Digital Teacher, Baghdadi Qaida (with an authored English-Arabic guide), Independent Teacher, Practical Training, and the 500 Classroom Sentences course.</li></ul>"], ["💡 Educational Philosophy & Mission at Al-Sajid Academy", "<p>Education rests on <strong>four interconnected pillars</strong>, yet <strong>the teacher remains the primary catalyst</strong>—when the teacher is well-equipped, the curriculum thrives, the learner flourishes, and parents trust the journey:</p><div class=\"pillars4\"><div class=\"p4 lead\">1. The Teacher<small>Primary Catalyst</small></div><div class=\"p4\">2. Curriculum<small>Clarity & Progression</small></div><div class=\"p4\">3. The Student<small>Love & Mastery</small></div><div class=\"p4\">4. The Parent<small>Trust & Partnership</small></div></div><div class=\"mission-quote\">“Our mission is not a course that ends when lectures finish—it is to leave a living impact in every Muslim home worldwide by preparing trustworthy teachers. You are not merely teaching letters; through your character and clarity, you become your student's gateway to loving their faith.”</div><p style=\"margin-top:10px\">We believe English is a bridge for communication, and balanced teacher preparation rests on:</p><div class=\"ratio-bar\"><div class=\"rb r1\">50% Teaching & Class Management</div><div class=\"rb r2\">25% Practical English</div><div class=\"rb r3\">25% Curriculum</div></div>"]]}, "pwaModal": {"title": "📲 Install Al-Sajid Academy App on Your Phone", "note": "Add <strong>Al-Sajid Academy & Interactive Mushaf</strong> as an app icon on your phone's home screen for one-tap access:", "iosTitle": "🍎 iPhone & iPad (Safari)", "iosList": ["Tap the <strong>Share button ⬆️</strong> at the bottom of Safari.", "Scroll down and select <strong>Add to Home Screen</strong>.", "Tap <strong>Add</strong> — the Al-Sajid Academy icon will appear right alongside your apps!"], "andTitle": "🤖 Android (Google Chrome)", "andList": ["Tap the <strong>three dots menu (⋮)</strong> at the top corner of Chrome.", "Select <strong>Install app</strong> or <strong>Add to Home screen</strong>.", "Tap <strong>Install</strong> to launch the portal in full-screen app mode!"]}, "revModal": {"title": "✍️ Add Your Review of Al-Sajid Academy", "note": "🔒 <strong>Enrolled Trainees Only:</strong> The system verifies that your access code is active in at least one course, then submits your review for approval and publication.", "labels": ["Email Registered with the Academy", "Unified Activation Code", "Display Name for Your Review", "Course or Program Being Reviewed", "Overall Rating:", "Share your honest experience:"], "namePlaceholder": "e.g., Teacher Muhammad Ahmad", "textPlaceholder": "Tell us how the courses and practical training helped you...", "courses": ["Comprehensive Program (All Tracks)", "The Professional Digital Teacher", "Baghdadi Qaida Teacher Training", "The Independent Teacher", "Practical Teaching Training", "500 Classroom English Sentences"], "submit": "📤 Submit Review for Approval"}, "seedReviewsEn": [{"name": "Teacher Ali Muhammad Fathy", "course": "Teacher Training Programs", "rating": 5, "source": "Verified Review", "text": "Honestly and without exaggeration, Ustadh Yasser's program for teaching non-Arabs is among the strongest courses anyone entering this field can take. You immediately sense real field experience—not empty theory. It helps you truly understand non-native learners and deliver concepts simply, at a very fair value."}, {"name": "Teacher Hudhaifah Ali", "course": "Teacher Training Programs", "rating": 5, "source": "Verified Review", "text": "I had just finished a costly course elsewhere and came out exactly as I went in. I tell everyone entering this field: this academy is a genuine opportunity—you rarely find this level of practical depth anywhere else. May Allah reward you abundantly."}, {"name": "Teacher Abdul Rahman", "course": "Comprehensive Program (4 Courses)", "rating": 5, "source": "WhatsApp Trainee Message", "text": "I enrolled in the four tracks recommended by the teacher, and Alhamdulillah they helped me launch for real—I had an academy interview two days ago, got accepted, and have my first trial class with two siblings tomorrow!"}, {"name": "Teacher Najlaa", "course": "Teacher Training Programs", "rating": 5, "source": "Trainee Community", "text": "Beyond all the knowledge we gain, this training breaks the fear of the first class. Many teachers with solid English still hesitate to record an intro video or handle trial classes—this program truly removes that barrier."}, {"name": "Teacher Muhammad", "course": "Teacher Training Programs", "rating": 5, "source": "WhatsApp Trainee Message", "text": "Alhamdulillah, I studied with you and applied to academies, and two international academies (Quran Hifz Club and Wahy) already reached out to schedule interviews! May Allah bless your knowledge."}, {"name": "Teacher Amani (Al-Taqwa Group)", "course": "Practical Teaching Training", "rating": 5, "source": "Practical Training Group", "text": "What stood out most is the consistent follow-up, hands-on practice, gentle correction, and step-by-step patience. As soon as I started the practical immersion sessions, I felt the language barrier crumble and my confidence grow."}, {"name": "Teacher Abu Malik — Cohort 4", "course": "Practical Teaching Training", "rating": 5, "source": "Practical Training Group", "text": "What brings me the greatest joy is seeing the fruit of what I learned directly in my work with students, advancing step by step through your guidance and practical advice."}, {"name": "Sister Teacher (Enrolled)", "course": "Al-Sajid Academy Programs", "rating": 5, "source": "Verified Review", "text": "Words fall short in thanking you, Ustadh Yasser. I joined only five days ago and the benefit has already been tremendous—may Allah reward you with Paradise."}, {"name": "Dhikra Lil-Dhakirin", "course": "Al-Sajid Academy Programs", "rating": 5, "source": "Verified Review", "text": "MashaAllah, enrolling in this program has been deeply rewarding. This is not my first training course, yet it is the very first time I have benefited at this practical level."}, {"name": "Teacher Ahmad", "course": "Digital & Independent Teacher", "rating": 5, "source": "WhatsApp Trainee Message", "text": "I have listened to many instructors in this field, yet your clarity and practical presentation remain unmatched—a sincere testimony for the sake of Allah."}], "advisorEn": {"comprehensive": {"badge": "🎯 Best Match for You", "title": "The Comprehensive Teacher Training Program", "lead": "You are not looking for an isolated course—you want a solid foundation to become a qualified Quran and Arabic teacher for non-native speakers. That is why we recommend the Comprehensive Program at Al-Sajid Academy.", "col1Title": "What Will You Learn?", "col1Type": "ol", "col1Items": ["<strong>The Professional Digital Teacher:</strong> Master digital and pedagogical skills for confident online teaching.", "<strong>Baghdadi Qaida Teacher Training:</strong> Master the methodology of teaching Arabic reading foundations.", "<strong>Practical Teaching Training:</strong> Transition into real practice through 26 practical immersion sessions.", "<strong>The Independent Teacher:</strong> Build your professional identity, work independently, and manage students."], "col2Title": "Program Highlights", "col2Type": "ul", "col2Items": ["Four cohesive, integrated training tracks.", "Approx. 70 training hours covering explanation, immersion, and practice.", "Balanced blend of pedagogical theory and real-world application.", "Specialized preparation for teaching Quran & Arabic to non-native speakers."], "quote": "Our goal is not for you to graduate with theory alone, but to leave with a solid scholarly and practical foundation that empowers you to launch your career with confidence.", "primaryHref": "comprehensive-program.html", "primaryLabel": "Explore Comprehensive Program Details →", "waText": "Assalamu Alaikum, I selected the Comprehensive Teacher Training Program and would like to know the enrollment details.", "waLabel": "Chat with the Academy on WhatsApp", "showCompLink": false}, "digital": {"badge": "Recommended Track", "title": "The Professional Digital Teacher (6 Lectures)", "lead": "If you want to run online classes professionally and elevate your pedagogical and technical skills, this program is your ideal starting point.", "col1Title": "What's Included?", "col1Type": "ul", "col1Items": ["6 recorded lectures (12 applied hours) + protected interactive study book.", "Online classroom management and building trust with students and parents.", "Understanding learner psychology across children, teens, and adults."], "col2Title": "Practical Tools Included", "col2Type": "ul", "col2Items": ["Detailed Zoom walkthrough and structured classroom time management.", "6 interactive assessments (660 questions) inside the subscriber portal.", "Smart error correction and closing classes professionally."], "quote": "", "primaryHref": "digital-teacher.html", "primaryLabel": "Explore Digital Teacher Program →", "waText": "Assalamu Alaikum, I would like to learn more about The Professional Digital Teacher course.", "waLabel": "Inquire via WhatsApp", "showCompLink": true}, "baghdadi": {"badge": "Recommended Track", "title": "Baghdadi Qaida Teacher Training (20 Lectures + Study Book)", "lead": "If your goal is to master a structured methodology for teaching Arabic reading foundations through the Baghdadi Qaida, this track is designed specifically for you.", "col1Title": "Curriculum & Methodology", "col1Type": "ul", "col1Items": ["20 recorded lectures (~26 hours of explanation and practical demonstration).", "Complete progression from letters, forms, vowels, and Madd to Sukoon, Shaddah, and fluency.", "Contrastive linguistics techniques tailored for non-native Arabic learners."], "col2Title": "Materials & Tracking", "col2Type": "ul", "col2Items": ["Authored bilingual English-Arabic instructional guide by the trainer.", "40-milestone progress portal + 20 quick mastery assessments.", "Transferable foundation that also strengthens teaching Noor Al-Bayan & Fath Al-Rahman."], "quote": "", "primaryHref": "baghdadiyyah.html", "primaryLabel": "Explore Baghdadi Qaida Program →", "waText": "Assalamu Alaikum, I would like to learn more about Baghdadi Qaida Teacher Training.", "waLabel": "Inquire via WhatsApp", "showCompLink": true}, "practical": {"badge": "Recommended Track", "title": "Practical Teaching Training (26 Sessions · 60 Practical Stations)", "lead": "Theory alone does not build a confident teacher—you need real practice, immersion, observation, and guided feedback.", "col1Title": "How Practical Training Works", "col1Type": "ul", "col1Items": ["26 practical immersion sessions available (at least 20 documented sessions required).", "20 AI voice simulation sessions using a ready-made classroom prompt.", "20 peer practice sessions with a 4-member team applying the Baghdadi Qaida."], "col2Title": "Field Outcomes", "col2Type": "ul", "col2Items": ["Break screen hesitation and speak functional classroom English with ease.", "Log 10 practical English phrases and class-management takeaways per session.", "Includes the protected 500 Essential Sentences reference booklet inside the portal."], "quote": "", "primaryHref": "practical.html", "primaryLabel": "Explore Practical Training Details →", "waText": "Assalamu Alaikum, I would like to learn more about Practical Teaching Training.", "waLabel": "Inquire via WhatsApp", "showCompLink": true}, "independent": {"badge": "Recommended Track", "title": "The Independent Teacher (6 Specialized Modules)", "lead": "If you aim to build your professional identity and manage an independent online teaching career, this track walks you through every essential step.", "col1Title": "Core Modules", "col1Type": "ul", "col1Items": ["Technical & financial setup, international payments, academies, and acing interviews.", "Securing students from the first trial class + real model breakdown.", "Building a 5-year career roadmap and teaching through exceptional circumstances."], "col2Title": "Tools & Added Benefits", "col2Type": "ul", "col2Items": ["Using AI tools for lesson prep, educational games, and parent reports + hands-on lab.", "Simplifying Tajweed instruction for non-Arabic speakers.", "Practical booklets, interactive labs, teacher-request channel, and resource library."], "quote": "", "primaryHref": "independent-teacher.html", "primaryLabel": "Explore Independent Teacher Program →", "waText": "Assalamu Alaikum, I would like to learn more about The Independent Teacher program.", "waLabel": "Inquire via WhatsApp", "showCompLink": true}, "english": {"badge": "Recommended Track", "title": "500 Essential Classroom English Sentences Course", "lead": "You do not need to master all of English from scratch before running better classes—first, master the practical classroom phrases you use every single day with your students.", "col1Title": "Course Focus", "col1Type": "ul", "col1Items": ["Functional English phrases crafted for real online classroom situations.", "Covers greetings, tech troubleshooting, explanation, reading correction, Tajweed, and homework.", "Helps you communicate clearly and warmly with students and parents."], "col2Title": "How You Benefit", "col2Type": "ul", "col2Items": ["Direct classroom application instead of disconnected textbook memorization.", "Ideal for teachers seeking quick, practical classroom fluency.", "You can also gauge your readiness with our free 6-minute Placement Test."], "quote": "", "primaryHref": "sentences-course.html", "primaryLabel": "Explore the 500 Sentences Course →", "waText": "Assalamu Alaikum, I would like to learn more about the 500 Essential Classroom English Sentences course.", "waLabel": "Inquire via WhatsApp", "showCompLink": true}}};
+  var LANG_KEY = "sajidpt:lang";
+  var currentLang = (document.documentElement.lang === "en") ? "en" : "ar";
+  var currentAdvisorGoal = null;
+  var AR_SNAPSHOT = null;
+
+  function captureArabicSnapshot(){
+    if(AR_SNAPSHOT) return;
+    var bioBlks = Array.from(document.querySelectorAll("#bioModal .bio-blk")).map(function(el){ return el.innerHTML; });
+    var revOpts = Array.from(document.querySelectorAll("#rCourse option")).map(function(o){ return o.textContent; });
+    var revLbls = Array.from(document.querySelectorAll("#revForm .fg label")).map(function(l){ return l.textContent; });
+    var pwaLists = Array.from(document.querySelectorAll("#pwaModal .bio-blk")).map(function(b){ return b.innerHTML; });
+    AR_SNAPSHOT = {
+      title: document.title,
+      brandStrong: document.querySelector(".brand-txt strong").textContent,
+      brandSmall: document.querySelector(".brand-txt small").textContent,
+      nav: Array.from(document.querySelectorAll(".main-nav > a")).map(function(a){ return a.innerHTML; }),
+      mob: Array.from(document.querySelectorAll(".mob-list > a")).map(function(a){ return a.innerHTML; }),
+      hero: document.querySelector("section.hero").innerHTML,
+      comm: document.querySelector("#community-gate .comm-spotlight").innerHTML,
+      flagTop: document.querySelector("#comprehensive .flag-top").innerHTML,
+      flagBody: document.querySelector("#comprehensive .flag-body").innerHTML,
+      programsHd: document.querySelector("#programs .sec-hd").innerHTML,
+      programsCards: Array.from(document.querySelectorAll("#programs .prog-card > div:last-child")).map(function(d){ return d.innerHTML; }),
+      supportHd: document.querySelector("#support-skills .sec-hd").innerHTML,
+      supportMid: document.querySelector("#support-skills .support-card > div:nth-child(2)").innerHTML,
+      supportBtn: document.querySelector("#support-skills .support-card > div:nth-child(3) a").textContent,
+      advisorHd: document.querySelector("#start-here .sec-hd").innerHTML,
+      advisorBtns: Array.from(document.querySelectorAll("#advisorChoices .goal-btn")).map(function(b){ return b.innerHTML; }),
+      outcomesHd: document.querySelector("#outcomes .sec-hd").innerHTML,
+      outcomesItems: Array.from(document.querySelectorAll("#outcomes .out-card p")).map(function(p){ return p.textContent; }),
+      stepsHd: document.querySelector("#how-to-start .sec-hd").innerHTML,
+      stepsCards: Array.from(document.querySelectorAll("#how-to-start .step-card")).map(function(c){ return c.innerHTML; }),
+      trustHd: document.querySelector("#trust-reviews .sec-hd").innerHTML,
+      trainerBody: document.querySelector("#trust-reviews .ts-body").innerHTML,
+      addRevBtn: document.querySelector('[data-open-rev="1"]').textContent,
+      resHd: document.querySelector("#resources .sec-hd").innerHTML,
+      resCards: Array.from(document.querySelectorAll("#resources .res-card")).map(function(c){ return c.innerHTML; }),
+      faqHd: document.querySelector("#faq .sec-hd").innerHTML,
+      faqDetails: Array.from(document.querySelectorAll("#faq details")).map(function(d){ return d.innerHTML; }),
+      closing: document.querySelector(".closing-cta").innerHTML,
+      footer: document.querySelector("footer .wrap").innerHTML,
+      waFloat: document.querySelector(".wa-float-txt").innerHTML,
+      bioTitle: document.getElementById("bioModalTitle").textContent,
+      bioName: document.querySelector("#bioModal .bio-hero h4").textContent,
+      bioLead: document.querySelector("#bioModal .bio-hero p").innerHTML,
+      bioBlocks: bioBlks,
+      pwaTitle: document.getElementById("pwaModalTitle").textContent,
+      pwaNote: document.querySelector("#pwaModal .m-note").innerHTML,
+      pwaBlks: pwaLists,
+      revTitle: document.getElementById("revModalTitle").textContent,
+      revNote: document.querySelector("#revModal .m-note").innerHTML,
+      revLabels: revLbls,
+      revOpts: revOpts,
+      revNamePh: document.getElementById("rName").placeholder,
+      revTextPh: document.getElementById("rText").placeholder,
+      revSubmit: document.getElementById("revSubmitBtn").textContent,
+    };
+  }
+
+  function bindDynamicButtons(){
+    var ob = document.getElementById("openBioBtn");
+    if(ob) ob.onclick = function(){ bioModal.classList.remove("hidden"); };
+    var t1 = document.getElementById("trainerImg"), t2 = document.getElementById("trainerImg2");
+    if(t1 && !t1.src) t1.src = PORTRAIT;
+    if(t2 && !t2.src) t2.src = PORTRAIT;
+    document.querySelectorAll("footer img[data-logo]").forEach(function(i){ i.src = LOGO; });
+  }
+
+  function applyLanguage(lang){
+    captureArabicSnapshot();
+    currentLang = (lang === "en") ? "en" : "ar";
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === "en" ? "ltr" : "rtl";
+    try{ localStorage.setItem(LANG_KEY, currentLang); }catch(e){}
+
+    var lb = document.getElementById("langBtn");
+    if(lb){
+      lb.textContent = currentLang === "en" ? "🌐 عربي" : "🌐 EN";
+      lb.setAttribute("aria-label", currentLang === "en" ? "التحويل إلى العربية" : "Switch to English");
+    }
+    var mlb = document.getElementById("mobLangBtn");
+    if(mlb){
+      mlb.innerHTML = currentLang === "en" ? "<span>🌐 النسخة العربية</span><span>عربي</span>" : "<span>🌐 English Version</span><span>EN</span>";
+    }
+
+    if(currentLang === "ar"){
+      document.title = AR_SNAPSHOT.title;
+      document.querySelector(".brand-txt strong").textContent = AR_SNAPSHOT.brandStrong;
+      document.querySelector(".brand-txt small").textContent = AR_SNAPSHOT.brandSmall;
+      document.querySelectorAll(".main-nav > a").forEach(function(a, i){ if(AR_SNAPSHOT.nav[i] !== undefined) a.innerHTML = AR_SNAPSHOT.nav[i]; });
+      document.querySelectorAll(".mob-list > a").forEach(function(a, i){ if(AR_SNAPSHOT.mob[i] !== undefined) a.innerHTML = AR_SNAPSHOT.mob[i]; });
+      document.querySelector("section.hero").innerHTML = AR_SNAPSHOT.hero;
+      document.querySelector("#community-gate .comm-spotlight").innerHTML = AR_SNAPSHOT.comm;
+      document.querySelector("#comprehensive .flag-top").innerHTML = AR_SNAPSHOT.flagTop;
+      document.querySelector("#comprehensive .flag-body").innerHTML = AR_SNAPSHOT.flagBody;
+      document.querySelector("#programs .sec-hd").innerHTML = AR_SNAPSHOT.programsHd;
+      document.querySelectorAll("#programs .prog-card > div:last-child").forEach(function(d, i){ d.innerHTML = AR_SNAPSHOT.programsCards[i]; });
+      document.querySelector("#support-skills .sec-hd").innerHTML = AR_SNAPSHOT.supportHd;
+      document.querySelector("#support-skills .support-card > div:nth-child(2)").innerHTML = AR_SNAPSHOT.supportMid;
+      document.querySelector("#support-skills .support-card > div:nth-child(3) a").textContent = AR_SNAPSHOT.supportBtn;
+      document.querySelector("#start-here .sec-hd").innerHTML = AR_SNAPSHOT.advisorHd;
+      document.querySelectorAll("#advisorChoices .goal-btn").forEach(function(b, i){ b.innerHTML = AR_SNAPSHOT.advisorBtns[i]; });
+      document.querySelector("#outcomes .sec-hd").innerHTML = AR_SNAPSHOT.outcomesHd;
+      document.querySelectorAll("#outcomes .out-card p").forEach(function(p, i){ p.textContent = AR_SNAPSHOT.outcomesItems[i]; });
+      document.querySelector("#how-to-start .sec-hd").innerHTML = AR_SNAPSHOT.stepsHd;
+      document.querySelectorAll("#how-to-start .step-card").forEach(function(c, i){ c.innerHTML = AR_SNAPSHOT.stepsCards[i]; });
+      document.querySelector("#trust-reviews .sec-hd").innerHTML = AR_SNAPSHOT.trustHd;
+      document.querySelector("#trust-reviews .ts-body").innerHTML = AR_SNAPSHOT.trainerBody;
+      document.querySelector('[data-open-rev="1"]').textContent = AR_SNAPSHOT.addRevBtn;
+      document.querySelector("#resources .sec-hd").innerHTML = AR_SNAPSHOT.resHd;
+      document.querySelectorAll("#resources .res-card").forEach(function(c, i){ c.innerHTML = AR_SNAPSHOT.resCards[i]; });
+      document.querySelector("#faq .sec-hd").innerHTML = AR_SNAPSHOT.faqHd;
+      document.querySelectorAll("#faq details").forEach(function(d, i){ d.innerHTML = AR_SNAPSHOT.faqDetails[i]; });
+      document.querySelector(".closing-cta").innerHTML = AR_SNAPSHOT.closing;
+      document.querySelector("footer .wrap").innerHTML = AR_SNAPSHOT.footer;
+      document.querySelector(".wa-float-txt").innerHTML = AR_SNAPSHOT.waFloat;
+      document.getElementById("bioModalTitle").textContent = AR_SNAPSHOT.bioTitle;
+      document.querySelector("#bioModal .bio-hero h4").textContent = AR_SNAPSHOT.bioName;
+      document.querySelector("#bioModal .bio-hero p").innerHTML = AR_SNAPSHOT.bioLead;
+      document.querySelectorAll("#bioModal .bio-blk").forEach(function(b, i){ b.innerHTML = AR_SNAPSHOT.bioBlocks[i]; });
+      document.getElementById("pwaModalTitle").textContent = AR_SNAPSHOT.pwaTitle;
+      document.querySelector("#pwaModal .m-note").innerHTML = AR_SNAPSHOT.pwaNote;
+      document.querySelectorAll("#pwaModal .bio-blk").forEach(function(b, i){ b.innerHTML = AR_SNAPSHOT.pwaBlks[i]; });
+      document.getElementById("revModalTitle").textContent = AR_SNAPSHOT.revTitle;
+      document.querySelector("#revModal .m-note").innerHTML = AR_SNAPSHOT.revNote;
+      document.querySelectorAll("#revForm .fg label").forEach(function(l, i){ l.textContent = AR_SNAPSHOT.revLabels[i]; });
+      document.querySelectorAll("#rCourse option").forEach(function(o, i){ o.textContent = AR_SNAPSHOT.revOpts[i]; });
+      document.getElementById("rName").placeholder = AR_SNAPSHOT.revNamePh;
+      document.getElementById("rText").placeholder = AR_SNAPSHOT.revTextPh;
+      document.getElementById("revSubmitBtn").textContent = AR_SNAPSHOT.revSubmit;
+      bindDynamicButtons();
+      renderReviews();
+      if(currentAdvisorGoal && !resultEl.classList.contains("hidden")) showAdvisorResult(currentAdvisorGoal);
+      return;
+    }
+
+    // Apply English UI
+    var E = I18N_EN;
+    document.title = E.title;
+    document.querySelector(".brand-txt strong").textContent = E.brandStrong;
+    document.querySelector(".brand-txt small").textContent = E.brandSmall;
+
+    var navLinks = document.querySelectorAll(".main-nav > a");
+    navLinks.forEach(function(a, i){
+      if(i === 3) a.innerHTML = '<span>' + E.navComm[0] + '</span><span class="nav-comm-tag">' + E.navComm[1] + '</span>';
+      else if(E.nav[i]) a.textContent = E.nav[i];
+    });
+    var mobLinks = document.querySelectorAll(".mob-list > a");
+    mobLinks.forEach(function(a, i){
+      if(i === 3) a.innerHTML = '<span>' + E.navComm[0] + '</span><span class="nav-comm-tag">' + E.navComm[1] + '</span>';
+      else if(E.mob[i]){
+        a.innerHTML = E.mob[i][1] ? ('<span>' + E.mob[i][0] + '</span><span>' + E.mob[i][1] + '</span>') : E.mob[i][0];
+      }
+    });
+
+    // Hero
+    document.querySelector("section.hero .hero-kicker").textContent = E.hero.kicker;
+    document.querySelector("section.hero h1").textContent = E.hero.h1;
+    document.querySelector("section.hero .hero-desc").textContent = E.hero.desc;
+    document.querySelectorAll("section.hero .hero-ctas a").forEach(function(a, i){ a.textContent = E.hero.ctas[i]; });
+    document.querySelectorAll("section.hero .ht-box").forEach(function(b, i){
+      b.querySelector("b").textContent = E.hero.trust[i][0];
+      b.querySelector("span").textContent = E.hero.trust[i][1];
+    });
+    document.querySelector("section.hero .hero-portrait-cap strong").textContent = E.hero.portraitName;
+    document.querySelector("section.hero .hero-portrait-cap span").textContent = E.hero.portraitRole;
+
+    // Training Community Spotlight
+    document.querySelector("#community-gate .comm-eyebrow").textContent = E.comm.eyebrow;
+    document.querySelector("#community-gate h2").textContent = E.comm.h2;
+    document.querySelector("#community-gate p").textContent = E.comm.p;
+    document.querySelector("#community-gate .comm-btn").textContent = E.comm.btn;
+
+    // Flagship Comprehensive Program
+    document.querySelector("#comprehensive .flag-badge").textContent = E.flagship.badge;
+    document.querySelector("#comprehensive .flag-top h2").textContent = E.flagship.h2;
+    document.querySelector("#comprehensive .flag-top p").textContent = E.flagship.p;
+    document.querySelectorAll("#comprehensive .f-stat").forEach(function(s, i){
+      s.querySelector("b").textContent = E.flagship.stats[i][0];
+      s.querySelector("span").textContent = E.flagship.stats[i][1];
+    });
+    document.querySelectorAll("#comprehensive .phase-item").forEach(function(p, i){
+      var d = E.flagship.phases[i];
+      p.querySelector(".phase-num").textContent = d[0];
+      p.querySelector("h3").textContent = d[1];
+      p.querySelector(".phase-meta").textContent = d[2];
+      p.querySelector("p").textContent = d[3];
+    });
+    document.querySelector("#comprehensive .flag-footer p").textContent = E.flagship.quote;
+    document.querySelectorAll("#comprehensive .flag-acts a").forEach(function(a, i){ a.textContent = E.flagship.ctas[i]; });
+
+    // 4 Individual Programs
+    document.querySelector("#programs .sec-kicker").textContent = E.programsSec.kicker;
+    document.querySelector("#programs .sec-hd h2").textContent = E.programsSec.h2;
+    document.querySelector("#programs .sec-hd p").textContent = E.programsSec.p;
+    document.querySelectorAll("#programs .prog-card").forEach(function(c, i){
+      var d = E.programsSec.cards[i];
+      c.querySelector(".prog-cnt").textContent = d[0];
+      c.querySelector("h3").textContent = d[1];
+      c.querySelector("p").textContent = d[2];
+      c.querySelector("a.btn").textContent = d[3];
+    });
+
+    // Support 500 Sentences
+    document.querySelector("#support-skills .sec-kicker").textContent = E.supportSec.kicker;
+    document.querySelector("#support-skills .sec-hd h2").textContent = E.supportSec.h2;
+    document.querySelector("#support-skills .sec-hd p").textContent = E.supportSec.p;
+    document.querySelector("#support-skills .support-card h3").textContent = E.supportSec.h3;
+    document.querySelector("#support-skills .support-card p").textContent = E.supportSec.cardP;
+    document.querySelector("#support-skills .support-card a.btn").textContent = E.supportSec.btn;
+
+    // Interactive Advisor
+    document.querySelector("#start-here .sec-kicker").textContent = E.advisorSec.kicker;
+    document.querySelector("#start-here .sec-hd h2").textContent = E.advisorSec.h2;
+    document.querySelector("#start-here .sec-hd p").textContent = E.advisorSec.p;
+    document.querySelectorAll("#advisorChoices .goal-btn").forEach(function(b, i){
+      var g = E.advisorSec.goals[i];
+      b.querySelector(".goal-num").textContent = g[0];
+      b.querySelector("strong").textContent = g[1];
+      b.querySelector("span:last-child").textContent = g[2];
+    });
+
+    // Outcomes
+    document.querySelector("#outcomes .sec-kicker").textContent = E.outcomesSec.kicker;
+    document.querySelector("#outcomes .sec-hd h2").textContent = E.outcomesSec.h2;
+    document.querySelector("#outcomes .sec-hd p").textContent = E.outcomesSec.p;
+    document.querySelectorAll("#outcomes .out-card p").forEach(function(p, i){ p.textContent = E.outcomesSec.items[i]; });
+
+    // How to Start
+    document.querySelector("#how-to-start .sec-kicker").textContent = E.stepsSec.kicker;
+    document.querySelector("#how-to-start .sec-hd h2").textContent = E.stepsSec.h2;
+    document.querySelector("#how-to-start .sec-hd p").textContent = E.stepsSec.p;
+    document.querySelectorAll("#how-to-start .step-card").forEach(function(c, i){
+      c.querySelector("h3").textContent = E.stepsSec.steps[i][0];
+      c.querySelector("p").textContent = E.stepsSec.steps[i][1];
+    });
+
+    // Trust & Trainer
+    document.querySelector("#trust-reviews .sec-kicker").textContent = E.trustSec.kicker;
+    document.querySelector("#trust-reviews .sec-hd h2").textContent = E.trustSec.h2;
+    document.querySelector("#trust-reviews .sec-hd p").textContent = E.trustSec.p;
+    document.querySelector("#trust-reviews .ts-body h3").textContent = E.trustSec.trainerName;
+    document.querySelector("#trust-reviews .ts-body p").textContent = E.trustSec.trainerBio;
+    document.querySelectorAll("#trust-reviews .ts-pill").forEach(function(p, i){ p.textContent = E.trustSec.pills[i]; });
+    document.getElementById("openBioBtn").textContent = E.trustSec.bioBtn;
+    document.querySelector('[data-open-rev="1"]').textContent = E.trustSec.addRevBtn;
+
+    // Library & Resources
+    document.querySelector("#resources .sec-kicker").textContent = E.resourcesSec.kicker;
+    document.querySelector("#resources .sec-hd h2").textContent = E.resourcesSec.h2;
+    document.querySelector("#resources .sec-hd p").textContent = E.resourcesSec.p;
+    document.querySelectorAll("#resources .res-card").forEach(function(c, i){
+      var r = E.resourcesSec.cards[i];
+      c.querySelector(".res-tag").textContent = r[0];
+      c.querySelector("h3").textContent = r[1];
+      c.querySelector("p").textContent = r[2];
+      c.querySelector(".res-go").textContent = r[3];
+    });
+
+    // FAQ
+    document.querySelector("#faq .sec-kicker").textContent = E.faqSec.kicker;
+    document.querySelector("#faq .sec-hd h2").textContent = E.faqSec.h2;
+    document.querySelector("#faq .sec-hd p").textContent = E.faqSec.p;
+    document.querySelectorAll("#faq details").forEach(function(d, i){
+      d.querySelector("summary").textContent = E.faqSec.items[i][0];
+      d.querySelector("div").innerHTML = E.faqSec.items[i][1];
+    });
+
+    // Closing CTA
+    document.querySelector(".closing-cta h2").textContent = E.closing.h2;
+    document.querySelector(".closing-cta p").textContent = E.closing.p;
+    document.querySelectorAll(".closing-cta .closing-acts a").forEach(function(a, i){ a.textContent = E.closing.ctas[i]; });
+
+    // Footer
+    document.querySelector("footer .ft-brand strong").textContent = E.footer.brandStrong;
+    document.querySelector("footer .ft-brand small").textContent = E.footer.brandSmall;
+    document.querySelector("footer .ft-grid > div:first-child p").textContent = E.footer.about;
+    var fCols = document.querySelectorAll("footer .ft-col");
+    fCols[0].querySelector("h4").textContent = E.footer.col1Title;
+    fCols[0].querySelectorAll("li a").forEach(function(a, i){ a.textContent = E.footer.col1Links[i]; });
+    fCols[1].querySelector("h4").textContent = E.footer.col2Title;
+    fCols[1].querySelectorAll("li a").forEach(function(a, i){ a.textContent = E.footer.col2Links[i]; });
+    document.querySelector("footer .ft-bottom").textContent = E.footer.copy;
+
+    // Floating WhatsApp
+    document.querySelector(".wa-float-txt").innerHTML = E.waFloat.main + '<small>' + E.waFloat.sub + '</small>';
+
+    // Bio Modal
+    document.getElementById("bioModalTitle").textContent = E.bioModal.title;
+    document.querySelector("#bioModal .bio-hero h4").textContent = E.bioModal.name;
+    document.querySelector("#bioModal .bio-hero p").innerHTML = E.bioModal.lead;
+    document.querySelectorAll("#bioModal .bio-blk").forEach(function(b, i){
+      b.innerHTML = '<h5>' + E.bioModal.blocks[i][0] + '</h5>' + E.bioModal.blocks[i][1];
+    });
+
+    // PWA Modal
+    document.getElementById("pwaModalTitle").textContent = E.pwaModal.title;
+    document.querySelector("#pwaModal .m-note").innerHTML = E.pwaModal.note;
+    var pwaBlks = document.querySelectorAll("#pwaModal .bio-blk");
+    pwaBlks[0].innerHTML = '<h5>' + E.pwaModal.iosTitle + '</h5><ul>' + E.pwaModal.iosList.map(function(x){ return '<li>'+x+'</li>'; }).join('') + '</ul>';
+    pwaBlks[1].innerHTML = '<h5>' + E.pwaModal.andTitle + '</h5><ul>' + E.pwaModal.andList.map(function(x){ return '<li>'+x+'</li>'; }).join('') + '</ul>';
+
+    // Review Modal
+    document.getElementById("revModalTitle").textContent = E.revModal.title;
+    document.querySelector("#revModal .m-note").innerHTML = E.revModal.note;
+    document.querySelectorAll("#revForm .fg label").forEach(function(l, i){ l.textContent = E.revModal.labels[i]; });
+    document.querySelectorAll("#rCourse option").forEach(function(o, i){ o.textContent = E.revModal.courses[i]; });
+    document.getElementById("rName").placeholder = E.revModal.namePlaceholder;
+    document.getElementById("rText").placeholder = E.revModal.textPlaceholder;
+    document.getElementById("revSubmitBtn").textContent = E.revModal.submit;
+
+    bindDynamicButtons();
+    renderReviews();
+    if(currentAdvisorGoal && !resultEl.classList.contains("hidden")) showAdvisorResult(currentAdvisorGoal);
+  }
+
+  var langBtn = document.getElementById("langBtn");
+  var mobLangBtn = document.getElementById("mobLangBtn");
+  if(langBtn) langBtn.onclick = function(){ applyLanguage(currentLang === "en" ? "ar" : "en"); };
+  if(mobLangBtn) mobLangBtn.onclick = function(){
+    applyLanguage(currentLang === "en" ? "ar" : "en");
+    if(mobDrawer){ mobDrawer.classList.remove("open"); if(mobToggle){ mobToggle.setAttribute("aria-expanded","false"); mobToggle.textContent="☰"; } }
+  };
+  window.addEventListener("storage", function(e){
+    if(e.key === LANG_KEY && (e.newValue === "en" || e.newValue === "ar")) applyLanguage(e.newValue);
+  });
+
+  captureArabicSnapshot();
+  if(currentLang === "en") applyLanguage("en");
+
   if("serviceWorker" in navigator){
     window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
   }
