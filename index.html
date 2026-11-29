@@ -467,6 +467,25 @@ section.sec.alt{background:var(--bg-alt)}
 .rev-txt{font-size:.91rem;color:var(--ink);line-height:1.8;flex:1}
 .rev-meta{font-size:.78rem;color:var(--mut);font-weight:700;display:flex;justify-content:space-between;gap:8px;border-top:1px dashed var(--line);padding-top:8px}
 .rev-bar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.tg-rev-banner{
+  margin-top:24px;
+  background:linear-gradient(135deg,#082A16 0%,#0F4C29 65%,#145A32 100%);
+  color:#fff;border:2px solid var(--gold);border-radius:20px;
+  padding:22px clamp(18px,3.5vw,30px);
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  box-shadow:var(--shadow-lg);
+}
+.tg-rev-copy{flex:1;min-width:250px}
+.tg-rev-kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(232,197,104,.18);border:1px solid rgba(232,197,104,.55);
+  color:var(--gold-light);font-size:.78rem;font-weight:800;
+  padding:3px 12px;border-radius:999px;margin-bottom:8px;
+}
+.tg-rev-copy h3{font-size:clamp(1.08rem,2.4vw,1.32rem);font-weight:900;color:#fff;margin-bottom:5px;line-height:1.4}
+.tg-rev-copy p{font-size:.9rem;color:#DCECE2;margin:0;line-height:1.75}
+.btn-tg{background:#229ED9;color:#fff;border-color:#5AC8FA;white-space:nowrap}
+.btn-tg:hover{background:#1B8BC2;color:#fff}
 
 /* ===== 11. LIBRARY & SUPPORTING RESOURCES ===== */
 .res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -1253,6 +1272,15 @@ html[lang="en"] .star-pick{justify-content:flex-start}
       <button type="button" class="btn btn-out btn-sm" id="showMoreRevBtn">عرض المزيد من آراء المتدربين</button>
       <button type="button" class="btn btn-gold btn-sm" data-open-rev="1">✍️ أضف رأيك (للمشتركين فقط)</button>
     </div>
+
+    <div class="tg-rev-banner" id="tgRevBanner">
+      <div class="tg-rev-copy">
+        <span class="tg-rev-kicker">📸 شهادات موثّقة بالصور · قناة تليجرام الرسمية</span>
+        <h3>شاهد +95 شهادة وتجربة حقيقية مصوّرة من متدربي أكاديمية الساجد</h3>
+        <p>تصفّح عشرات الرسائل المصوّرة من معلمين ومعلمات خاضوا التجربة معنا، ونجحوا في اجتياز المقابلات والعمل في الأكاديميات الدولية.</p>
+      </div>
+      <a class="btn btn-tg" href="https://t.me/AlsajidReviews" target="_blank" rel="noopener noreferrer">✈️ تصفّح قناة الآراء على تليجرام ←</a>
+    </div>
   </div>
 </section>
 
@@ -2003,6 +2031,7 @@ const SEED_REVIEWS = [{"name": "أ. علي محمد فتحي شحاته", "cours
       trustHd: document.querySelector("#trust-reviews .sec-hd").innerHTML,
       trainerBody: document.querySelector("#trust-reviews .ts-body").innerHTML,
       addRevBtn: document.querySelector('[data-open-rev="1"]').textContent,
+      tgRevBanner: document.getElementById("tgRevBanner").innerHTML,
       resHd: document.querySelector("#resources .sec-hd").innerHTML,
       resCards: Array.from(document.querySelectorAll("#resources .res-card")).map(function(c){ return c.innerHTML; }),
       faqHd: document.querySelector("#faq .sec-hd").innerHTML,
@@ -2077,6 +2106,7 @@ const SEED_REVIEWS = [{"name": "أ. علي محمد فتحي شحاته", "cours
       document.querySelector("#trust-reviews .sec-hd").innerHTML = AR_SNAPSHOT.trustHd;
       document.querySelector("#trust-reviews .ts-body").innerHTML = AR_SNAPSHOT.trainerBody;
       document.querySelector('[data-open-rev="1"]').textContent = AR_SNAPSHOT.addRevBtn;
+      document.getElementById("tgRevBanner").innerHTML = AR_SNAPSHOT.tgRevBanner;
       document.querySelector("#resources .sec-hd").innerHTML = AR_SNAPSHOT.resHd;
       document.querySelectorAll("#resources .res-card").forEach(function(c, i){ c.innerHTML = AR_SNAPSHOT.resCards[i]; });
       document.querySelector("#faq .sec-hd").innerHTML = AR_SNAPSHOT.faqHd;
@@ -2216,6 +2246,13 @@ const SEED_REVIEWS = [{"name": "أ. علي محمد فتحي شحاته", "cours
     document.querySelectorAll("#trust-reviews .ts-pill").forEach(function(p, i){ p.textContent = E.trustSec.pills[i]; });
     document.getElementById("openBioBtn").textContent = E.trustSec.bioBtn;
     document.querySelector('[data-open-rev="1"]').textContent = E.trustSec.addRevBtn;
+    var tgB = document.getElementById("tgRevBanner");
+    if(tgB){
+      tgB.querySelector(".tg-rev-kicker").textContent = "📸 Verified Screenshot Testimonials · Official Telegram Channel";
+      tgB.querySelector("h3").textContent = "Browse 95+ Real Screenshot Testimonials from Al-Sajid Academy Trainees";
+      tgB.querySelector("p").textContent = "See real messages from teachers who completed our training, passed academy interviews, and launched their online teaching careers.";
+      tgB.querySelector("a.btn-tg").textContent = "✈️ View Testimonials on Telegram →";
+    }
 
     // Library & Resources
     document.querySelector("#resources .sec-kicker").textContent = E.resourcesSec.kicker;
