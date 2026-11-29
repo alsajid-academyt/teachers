@@ -1,6 +1,10 @@
 User-agent: *
 Allow: /
+
+# Folders and quarantine
 Disallow: /QUARANTINE_REVIEW/
+
+# Private course lectures and labs
 Disallow: /dt-lec1.html
 Disallow: /dt-lec2.html
 Disallow: /dt-lec3.html
@@ -16,4 +20,10 @@ Disallow: /it-lec6.html
 Disallow: /baghdadiyyah-lab.html
 Disallow: /practical-lab.html
 
+# Private dashboards and duplicate pages
+Disallow: /dashboard.html
+Disallow: /practical-training.html
+Disallow: /bilingual_release_index.html
+
+# Official Sitemap
 Sitemap: https://alsajidacademy.com/sitemap.xml
