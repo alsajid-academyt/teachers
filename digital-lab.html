@@ -122,6 +122,15 @@ main{padding:22px 0 56px}
 .l-desc b{color:var(--pri)}
 .l-acts{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 
+/* Embedded Bunny.net Video Player inside Lecture Card */
+.vid-panel{margin:12px 0 14px;border-radius:14px;overflow:hidden;border:2px solid var(--gold);background:#000;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.vid-head{background:linear-gradient(90deg,#09321A,#12562F);color:#fff;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.84rem;font-weight:800}
+.vid-head span{color:var(--gold-light)}
+.vid-close{background:rgba(255,255,255,.14);border:1px solid rgba(232,197,104,.5);color:#fff;border-radius:8px;padding:2px 10px;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+.vid-close:hover{background:rgba(232,197,104,.25)}
+.vid-ratio{position:relative;padding-top:56.25%;width:100%;background:#000}
+.vid-ratio iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+
 /* Tab 2: Embedded Protected Book */
 #sec-book{--bk-size:16.5px}
 #sec-book, #sec-book .bk-reader-box, #sec-book .bk-card{
@@ -285,7 +294,7 @@ footer{text-align:center;padding:24px 0 34px;color:var(--mut);font-size:.88rem;b
       <div class="gate-logo"><img data-logo="1" alt="شعار أكاديمية الساجد"></div>
       <div class="gate-badge">🔐 بوابة المشتركين الموحّدة — كود واحد للكل</div>
       <h2>بوابة دورة «المعلم الرقمي المحترف»</h2>
-      <p class="desc">أدخل بريدك الإلكتروني وكودك الموحّد مرة واحدة لتجد بالداخل كل شيء مرتّبًا: اختبارات المحاضرات الست (660 سؤالًا)، والكتاب التفاعلي المحمي، وسجل متابعة إنجازك.</p>
+      <p class="desc">أدخل بريدك الإلكتروني وكودك الموحّد مرة واحدة لتجد بالداخل كل شيء مرتّبًا: مشاهدة المحاضرات الست، والاختبارات التفاعلية (660 سؤالًا)، والكتاب المحمي، وسجل متابعة إنجازك.</p>
       <form id="authForm">
         <div class="fg">
           <label for="aName">الاسم الكامل (يُحفظ تلقائيًا في سجلك)</label>
@@ -319,7 +328,7 @@ footer{text-align:center;padding:24px 0 34px;color:var(--mut);font-size:.88rem;b
         <span class="user-chip"><span id="userLabel">مشترك مفعّل</span> · <button type="button" id="logoutBtn">تبديل الحساب</button></span>
       </div>
       <h1>بوابة المشتركين — المعلم الرقمي المحترف</h1>
-      <p>كل أدوات دورتك في مكان واحد منظّم: افتح أي اختبار مباشرةً دون إعادة إدخال الكود، أو اقرأ الدليل المنهجي المحمي، أو أرسل تقرير إنجازك عبر واتساب.</p>
+      <p>كل أدوات دورتك في مكان واحد منظّم: شاهد المحاضرات مباشرةً من هنا، وافتح أي اختبار دون إعادة إدخال الكود، أو اقرأ الدليل المنهجي المحمي، أو أرسل تقرير إنجازك عبر واتساب.</p>
       <div class="marks-strip">
         <div class="m-box"><b id="topLecs">0 / 6</b><span>المحاضرات والاختبارات المُنجزة</span></div>
         <div class="m-box"><b id="topBook">0 / 6</b><span>أبواب الكتاب التي تمت مذاكرتها</span></div>
@@ -340,7 +349,7 @@ footer{text-align:center;padding:24px 0 34px;color:var(--mut);font-size:.88rem;b
       </div>
       <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
       <div class="tabs" role="tablist">
-        <button class="tab active" data-tab="lecs" type="button">📝 ١) المحاضرات والاختبارات<span class="cnt" id="cntLecs">0 / 6 • 660 سؤالًا</span></button>
+        <button class="tab active" data-tab="lecs" type="button">🎬 ١) المحاضرات والاختبارات<span class="cnt" id="cntLecs">0 / 6 • 660 سؤالًا</span></button>
         <button class="tab" data-tab="book" type="button">📖 ٢) الكتاب التفاعلي المحمي<span class="cnt" id="cntBook">الدليل المنهجي + 12 مفتاحًا</span></button>
         <button class="tab" data-tab="report" type="button">🏆 ٣) التقرير والمتابعة<span class="cnt" id="cntRep">إرسال لواتساب</span></button>
       </div>
@@ -349,8 +358,8 @@ footer{text-align:center;padding:24px 0 34px;color:var(--mut);font-size:.88rem;b
     <!-- TAB 1: 6 LECTURES & QUIZZES -->
     <section id="sec-lecs">
       <div class="mode-box">
-        <h3>📝 اختبارات المحاضرات الست التفاعلية (660 سؤالًا — 110 أسئلة لكل محاضرة)</h3>
-        <p class="sm">بعد سماع كل محاضرة على تيليجرام، راجع مفاتيحها في الكتاب المحمي ثم اضغط على زر الاختبار (سيفتح فورًا بدون طلب الكود مرة ثانية)، وبعد الانتهاء ضع علامة الإتمام (✅) لتحديث سجلّك.</p>
+        <h3>🎬 المحاضرات المسجّلة والاختبارات التفاعلية (660 سؤالًا — 110 أسئلة لكل محاضرة)</h3>
+        <p class="sm">اضغط «مشاهدة المحاضرة» لفتح الفيديو المحمي مباشرةً هنا، ثم راجع مفاتيحها في الكتاب المحمي وافتح الاختبار التفاعلي (يعمل فورًا بدون طلب الكود مرة ثانية)، وبعد الانتهاء ضع علامة الإتمام (✅) لتحديث سجلّك.</p>
       </div>
       <div class="lec-grid" id="lecGrid"></div>
     </section>
@@ -456,12 +465,12 @@ const BOOK_LAST_KEY = "sajid_bk_last:digital_v1";
 const BOOK_FONT_KEY = "sajid_bk_font_v1";
 
 const DT_LECTURES = [
-  { num: 1, arNum: "١", title: "المحاضرة ١: تأهيل المعلم الرقمي وإدارة اللقاء الأول", summary: "طهارة القلب وإخلاص النية، فهم واقع التدريس أونلاين، قراءة سيكولوجية الطالب، وإدارة اللقاء الأول وبناء الانطباع الاحترافي.", quiz: "dt-lec1.html", bookId: "lec-1" },
-  { num: 2, arNum: "٢", title: "المحاضرة ٢: بناء الثقة والبيئة الآمنة", summary: "العلاقة الإنسانية، الاستماع الفعال، سؤال «لماذا؟»، الثناء الوصفي، البيئة الآمنة، والحدود الثقافية مع طلاب الغرب.", quiz: "dt-lec2.html", bookId: "lec-2" },
-  { num: 3, arNum: "٣", title: "المحاضرة ٣: تخطيط الدرس المرن وهندسة الدقائق", summary: "التخطيط المرن، هياكل الـ 60 و30 دقيقة، قاعدة 70/30، حقيبة الخطة ب، رادار الانتباه، وقاعدة الـ 3 ثوانٍ.", quiz: "dt-lec3.html", bookId: "lec-3" },
-  { num: 4, arNum: "٤", title: "المحاضرة ٤: إدارة الوقت والتقنية (Zoom) وولي الأمر", summary: "أدوات الوقت، الاسترجاع المتباعد، شرح Zoom والعزل البصري، تقرير الساندوتش، وإدارة 4 مواقف حرجة مع أولياء الأمور.", quiz: "dt-lec4.html", bookId: "lec-4" },
-  { num: 5, arNum: "٥", title: "المحاضرة ٥: تعليم الأطفال والمراهقين والكبار", summary: "الحركة والتشبيهات الحسية وأسرار تأسيس غير العرب للصغار، مفاتيح المراهقين، وتخصيص الدروس للكبار.", quiz: "dt-lec5.html", bookId: "lec-5" },
-  { num: 6, arNum: "٦", title: "المحاضرة ٦: التصحيح الذكي وكسر الملل وإنهاء الحصة", summary: "إعادة الصياغة والتلميح، الجسر الصوتي للمخارج السبعة، الهمس المفاجئ، خطة البداية التقنية، والمثلث الذهبي.", quiz: "dt-lec6.html", bookId: "lec-6" }
+  { num: 1, arNum: "١", title: "المحاضرة ١: تأهيل المعلم الرقمي وإدارة اللقاء الأول", summary: "طهارة القلب وإخلاص النية، فهم واقع التدريس أونلاين، قراءة سيكولوجية الطالب، وإدارة اللقاء الأول وبناء الانطباع الاحترافي.", quiz: "dt-lec1.html", bookId: "lec-1", video: "https://player.mediadelivery.net/embed/825538/76771c5e-e5b1-49a7-a1e0-5bbb278790c9?autoplay=false&loop=false&muted=false&preload=true&responsive=true" },
+  { num: 2, arNum: "٢", title: "المحاضرة ٢: بناء الثقة والبيئة الآمنة", summary: "العلاقة الإنسانية، الاستماع الفعال، سؤال «لماذا؟»، الثناء الوصفي، البيئة الآمنة، والحدود الثقافية مع طلاب الغرب.", quiz: "dt-lec2.html", bookId: "lec-2", video: "" },
+  { num: 3, arNum: "٣", title: "المحاضرة ٣: تخطيط الدرس المرن وهندسة الدقائق", summary: "التخطيط المرن، هياكل الـ 60 و30 دقيقة، قاعدة 70/30، حقيبة الخطة ب، رادار الانتباه، وقاعدة الـ 3 ثوانٍ.", quiz: "dt-lec3.html", bookId: "lec-3", video: "" },
+  { num: 4, arNum: "٤", title: "المحاضرة ٤: إدارة الوقت والتقنية (Zoom) وولي الأمر", summary: "أدوات الوقت، الاسترجاع المتباعد، شرح Zoom والعزل البصري، تقرير الساندوتش، وإدارة 4 مواقف حرجة مع أولياء الأمور.", quiz: "dt-lec4.html", bookId: "lec-4", video: "" },
+  { num: 5, arNum: "٥", title: "المحاضرة ٥: تعليم الأطفال والمراهقين والكبار", summary: "الحركة والتشبيهات الحسية وأسرار تأسيس غير العرب للصغار، مفاتيح المراهقين، وتخصيص الدروس للكبار.", quiz: "dt-lec5.html", bookId: "lec-5", video: "" },
+  { num: 6, arNum: "٦", title: "المحاضرة ٦: التصحيح الذكي وكسر الملل وإنهاء الحصة", summary: "إعادة الصياغة والتلميح، الجسر الصوتي للمخارج السبعة، الهمس المفاجئ، خطة البداية التقنية، والمثلث الذهبي.", quiz: "dt-lec6.html", bookId: "lec-6", video: "" }
 ];
 
 (function(){
@@ -586,6 +595,7 @@ const DT_LECTURES = [
     return { name: "", tab: "lecs", done: {} };
   }
   var S = loadState();
+  var openVideoNum = null;
   var saveInd = document.getElementById("saveInd"), saveTimer = null;
   function persist(){
     try{ localStorage.setItem(DATA_KEY, JSON.stringify(S)); }catch(e){}
@@ -628,14 +638,34 @@ const DT_LECTURES = [
     document.getElementById("progBadge").textContent = ld === 6 ? "🏆 أتممت المحاضرات الست بالكامل!" : "📚 متبقّي " + (6 - ld) + " محاضرات";
   }
 
-  /* TAB 1: RENDER 6 LECTURES */
+  /* TAB 1: RENDER 6 LECTURES WITH INTEGRATED VIDEO PLAYER */
   function renderLectures(){
     var grid = document.getElementById("lecGrid");
     grid.innerHTML = "";
     DT_LECTURES.forEach(function(l){
       var isDone = !!S.done[String(l.num)];
+      var hasVid = !!(l.video && l.video.trim());
+      var isVidOpen = hasVid && (openVideoNum === l.num);
+
       var card = document.createElement("div");
       card.className = "l-card" + (isDone ? " l-done" : "");
+
+      var vidHtml = isVidOpen
+        ? '<div class="vid-panel">' +
+            '<div class="vid-head">' +
+              '<span>🎬 مشغّل المحاضرة المحمي — ' + esc(l.title) + '</span>' +
+              '<button type="button" class="vid-close" data-close-vid="1">✕ إغلاق المشغّل</button>' +
+            '</div>' +
+            '<div class="vid-ratio">' +
+              '<iframe src="' + esc(l.video) + '" loading="lazy" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;" allowfullscreen="true"></iframe>' +
+            '</div>' +
+          '</div>'
+        : '';
+
+      var watchBtnHtml = hasVid
+        ? '<button type="button" class="btn ' + (isVidOpen ? 'btn-out' : 'btn-pri') + ' btn-sm" data-watch="' + l.num + '">' + (isVidOpen ? '⏹️ إخفاء فيديو المحاضرة' : '🎬 مشاهدة المحاضرة الآن') + '</button>'
+        : '<button type="button" class="btn btn-out btn-sm" disabled title="جارٍ رفع الفيديو على البوابة">🎬 الفيديو قيد الرفع</button>';
+
       card.innerHTML =
         '<div class="l-top">' +
           '<span class="l-num">' + l.arNum + '</span>' +
@@ -643,12 +673,28 @@ const DT_LECTURES = [
           '<span class="l-badge' + (isDone ? ' ok' : '') + '">' + (isDone ? '✅ مُنجزة' : '⏳ قيد الدراسة') + '</span>' +
         '</div>' +
         '<div class="l-desc"><b>محاور المحاضرة: </b>' + esc(l.summary) + '</div>' +
+        vidHtml +
         '<div class="l-acts">' +
+          watchBtnHtml +
           '<a class="btn btn-gold btn-sm" href="' + l.quiz + '">📝 افتح اختبار المحاضرة (110 أسئلة) ←</a>' +
           '<button type="button" class="btn btn-soft btn-sm" data-read="' + l.bookId + '">📖 اقرأها في الكتاب المحمي</button>' +
           '<button type="button" class="btn ' + (isDone ? 'btn-ok' : 'btn-out') + ' btn-sm" data-toggle="' + l.num + '">' + (isDone ? '✅ تمت المحاضرة والاختبار' : '⬜ تعليم كمُنجزة ✓') + '</button>' +
         '</div>';
 
+      var wBtn = card.querySelector("[data-watch]");
+      if(wBtn){
+        wBtn.onclick = function(){
+          openVideoNum = (openVideoNum === l.num) ? null : l.num;
+          renderLectures();
+        };
+      }
+      var cBtn = card.querySelector("[data-close-vid]");
+      if(cBtn){
+        cBtn.onclick = function(){
+          openVideoNum = null;
+          renderLectures();
+        };
+      }
       card.querySelector("[data-read]").onclick = function(){
         var bid = this.getAttribute("data-read");
         switchTab("book", bid);
@@ -1010,6 +1056,7 @@ const DT_LECTURES = [
     if(!confirm("هل تريد تسجيل الخروج لتبديل الحساب؟ (لن يُحذف سجل تقدمك المحفوظ)")) return;
     try{ localStorage.removeItem(AUTH_KEY); }catch(e){}
     currentAuth = null;
+    openVideoNum = null;
     BK.loaded = false; BK.toc = []; BK.cache = {};
     if(bkShell.classList.contains("bk-fullscreen")) toggleBookFullscreen(false);
     document.body.classList.remove("book-active");
@@ -1021,6 +1068,7 @@ const DT_LECTURES = [
   /* Tabs */
   function switchTab(name, bookTargetId){
     S.tab = name; persist();
+    if(name !== "lecs") openVideoNum = null;
     var isBook = (name === "book");
     document.body.classList.toggle("book-active", isBook);
     labWrap.classList.toggle("book-wide", isBook);
