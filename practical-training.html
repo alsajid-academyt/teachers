@@ -331,7 +331,7 @@
     /* ===== INNER TABS ===== */
     .inner-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       background: var(--surface);
       padding: 6px;
@@ -577,9 +577,92 @@
       .sessions-grid { grid-template-columns: 1fr; }
       .protocol-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 560px) {
+    @media (max-width: 760px) {
       .inner-tabs { grid-template-columns: 1fr; border-radius: var(--r-md); }
+    }
+    @media (max-width: 560px) {
       .protocol-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== ADMIN ARTICLES / GUIDANCE TAB ===== */
+    .admin-art-card {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--gold-soft) 100%);
+      border: 2px solid var(--gold-500);
+      border-right: 6px solid var(--gold-500);
+      border-radius: var(--r-lg);
+      padding: 22px 24px;
+      box-shadow: var(--sh-gold);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .admin-art-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed var(--border-strong);
+    }
+    .admin-art-card h3 {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--emerald-800);
+      line-height: 1.45;
+    }
+    :root[data-theme="dark"] .admin-art-card h3 { color: var(--gold-300); }
+    .admin-art-body {
+      font-size: 0.96rem;
+      line-height: 1.85;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .admin-art-body h4 {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--emerald-800);
+      margin-top: 6px;
+    }
+    :root[data-theme="dark"] .admin-art-body h4 { color: var(--gold-300); }
+    .admin-art-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 0;
+    }
+    .admin-art-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--emerald-700);
+      border-radius: var(--r-sm);
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      line-height: 1.75;
+    }
+    .admin-art-list li strong { color: var(--emerald-800); }
+    :root[data-theme="dark"] .admin-art-list li strong { color: var(--gold-300); }
+    .admin-art-quote {
+      background: var(--emerald-soft);
+      border: 1.5px solid var(--border);
+      border-right: 4px solid var(--gold-500);
+      border-radius: var(--r-md);
+      padding: 13px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .admin-art-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
     }
 
     /* ===== MONTHLY SUBSCRIPTION BADGE & EXPIRED VIEW ===== */
@@ -858,6 +941,10 @@
           <i data-lucide="play-circle" style="width:18px;height:18px;"></i>
           <span>الحصص التفاعلية وخطة الجروب الرباعي</span>
         </button>
+        <button type="button" class="inner-tab" id="itab-articles" onclick="switchInnerTab('articles')">
+          <i data-lucide="book-open-text" style="width:18px;height:18px;"></i>
+          <span>توجيهات ومقالات الإدارة (<span id="admin-art-count">1</span>)</span>
+        </button>
       </div>
 
       <!-- ============== TAB A: لوحة رسائل المجتمع وتكوين مجموعات الواتساب ============== -->
@@ -984,6 +1071,25 @@
           </div>
           <div class="sessions-grid" id="sessions-archive-list"></div>
         </div>
+      </div>
+
+      <!-- ============== TAB C: توجيهات ومقالات الإدارة الرسمية ============== -->
+      <div id="pane-articles" class="hidden" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="panel" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h3 style="font-size:1.08rem;font-weight:900;display:flex;align-items:center;gap:8px;">
+              <i data-lucide="bookmark-check" style="width:19px;height:19px;color:var(--gold-500);"></i>
+              <span>توجيهات ومقالات إدارة أكاديمية الساجد للمتدربين</span>
+            </h3>
+            <p style="font-size:0.86rem;color:var(--ink-muted);margin-top:2px;">مقالات ميدانية وتوجيهات رسمية موثّقة من الأستاذ ياسر عبد الستار لمساعدتك في التميّز داخل الحصص وسوق العمل.</p>
+          </div>
+          <a href="blog.html" class="btn btn-gold btn-sm">
+            <i data-lucide="library" style="width:15px;height:15px;"></i>
+            <span>تصفّح كامل المدونة (17 مقالاً) ←</span>
+          </a>
+        </div>
+
+        <div id="admin-articles-list" style="display:flex;flex-direction:column;gap:16px;"></div>
       </div>
 
     </section>
@@ -1777,11 +1883,65 @@
       }
     }
 
+    /* ===== توجيهات ومقالات الإدارة داخل المجتمع (قابلة للإضافة بسهولة) ===== */
+    const ADMIN_ARTICLES = [
+      {
+        id: "art-market-not-closed",
+        tag: "توجيه ميداني · سوق العمل",
+        date: "2026-11-30",
+        title: "سوق تعليم القرآن أونلاين ما اتقفلش.. السوق بس كبر وبقى يفرز!",
+        blogHref: "blog-online-market-not-closed-interactive-teaching.html",
+        bodyHtml:
+          '<p>جملة بسمعها كتير من معلمين لسه بيبدؤوا أو قدّموا في كذا مكان: <strong>«يا أستاذ ياسر، سوق الأونلاين اتقفل وبقى فيه آلاف المعلمين، والفرص بقت صعبة!»</strong></p>' +
+          '<p>والحقيقة اللي بنشوفها كل يوم على أرض الواقع غير كده تماماً: <strong>السوق ما اتقفلش.. السوق بس كبر وبقى يفرز!</strong></p>' +
+          '<p>زمان كان أي معلم معاه شهادة وبيتكلم كلمتين إنجليزي بيشتغل فوراً؛ دلوقتي ولي الأمر الأجنبي بقى واعي جداً، وبيدوّر على المعلم اللي فاهم نفسية ابنه ويمتلك <strong>«صنعة التدريس التفاعلي»</strong> اللي تخلي ابنه يستنى الحصة الجاية بشوق. السوق مزدحم فعلاً بالمعلمين التقليديين، لكنه لسه متعطّش جداً للمعلم المحترف!</p>' +
+          '<h4>إيه اللي بيفرّق «المعلم المحترف» عن «المعلم التقليدي» قدام ولي الأمر والأكاديمية؟</h4>' +
+          '<ul class="admin-art-list">' +
+            '<li><strong>1. روح الفصل التفاعلي بدل التلقين الجاف:</strong> المعلم التقليدي بيقرأ من الشاشة بنبرة واحدة، فينام الطفل أو يسرح بعد 5 دقايق. أما المحترف فبينوّع نبرة صوته، ويقرّب المعلومة بتشبيه حسي بسيط، ويقسّم الحصة لأنشطة قصيرة (3 إلى 5 دقائق) تكسر الملل.</li>' +
+            '<li><strong>2. التصحيح الهادئ اللي يبني الثقة:</strong> المعلم التقليدي بيقاطع الطالب عند كل غلطة بكلمة «No / خطأ» فيقفل نفسه؛ أما المحترف فبيصبر ويستخدم التصحيح التوجيهي والتشجيع الوصفي، فيحس الطالب إنه بينجح مع كل آية.</li>' +
+            '<li><strong>3. جاهزية الحصة التجريبية (Trial Class):</strong> أغلب الفرص بتضيع في أول 30 دقيقة تجريبية بسبب الرهبة والعشوائية؛ المعلم اللي بيدخل بخطة واضحة للدقائق الأولى والتفاعل والختام بيكسب ثقة الطفل وولي الأمر من أول لقاء.</li>' +
+            '<li><strong>4. إنجليزية صفية واضحة وبسيطة:</strong> ولي الأمر مش بيختبرك في الأدب الإنجليزي؛ هو عايزك تدير الحصة وتشرح وتصحّح وتطمّنه على مستوى ابنه بجمل بسيطة، واضحة، وواثقة.</li>' +
+          '</ul>' +
+          '<div class="admin-art-quote">🌿 <strong>رسالتنا ليك هنا داخل «مجتمع التدريب»:</strong> مواظبتك على <strong>معايشة الحصص الحقيقية</strong> وتكوين <strong>فريق الأربعة</strong> والتطبيق العملي بصوتك مش واجب روتيني؛ ده بالضبط الجسر اللي بينقلك من زحام المعلمين التقليديين إلى صفوة المعلمين اللي بتتطلب بالاسم!</div>'
+      }
+    ];
+
+    function renderAdminArticles() {
+      const box = document.getElementById("admin-articles-list");
+      const cnt = document.getElementById("admin-art-count");
+      if (cnt) cnt.textContent = ADMIN_ARTICLES.length;
+      if (!box) return;
+      box.innerHTML = ADMIN_ARTICLES.map(a =>
+        '<article class="admin-art-card">' +
+          '<div class="admin-art-head">' +
+            '<div class="author-wrap">' +
+              '<div class="avatar-circle admin-logo" title="حساب رسمي موثّق — إدارة أكاديمية الساجد"><img src="' + LOGO + '" alt="شعار أكاديمية الساجد"></div>' +
+              '<div class="author-meta">' +
+                '<div class="admin-name-row"><strong>الأستاذ ياسر عبد الستار</strong><span class="admin-verified-badge"><i data-lucide="badge-check" style="width:13px;height:13px;"></i><span>إدارة الأكاديمية ✓</span></span></div>' +
+                '<small>' + escapeHtml(a.date) + '</small>' +
+              '</div>' +
+            '</div>' +
+            '<span class="badge badge-official">📌 ' + escapeHtml(a.tag) + '</span>' +
+          '</div>' +
+          '<h3>' + escapeHtml(a.title) + '</h3>' +
+          '<div class="admin-art-body">' + a.bodyHtml + '</div>' +
+          '<div class="admin-art-foot">' +
+            '<span style="font-size:0.84rem;color:var(--ink-muted);font-weight:700;">💬 شارك رأيك مع زملائك في تبويب المجتمع أو اقرأ النسخة الموسّعة على المدونة:</span>' +
+            '<a href="' + escapeHtml(a.blogHref) + '" target="_blank" rel="noopener" class="btn btn-emerald btn-sm"><i data-lucide="external-link" style="width:14px;height:14px;"></i><span>فتح المقال الكامل على المدونة ←</span></a>' +
+          '</div>' +
+        '</article>'
+      ).join("");
+      if (window.lucide) window.lucide.createIcons();
+    }
+
     function switchInnerTab(tab) {
       document.getElementById("itab-community").classList.toggle("active", tab === "community");
       document.getElementById("itab-sessions").classList.toggle("active", tab === "sessions");
+      document.getElementById("itab-articles").classList.toggle("active", tab === "articles");
       document.getElementById("pane-community").classList.toggle("hidden", tab !== "community");
       document.getElementById("pane-sessions").classList.toggle("hidden", tab !== "sessions");
+      document.getElementById("pane-articles").classList.toggle("hidden", tab !== "articles");
+      if (tab === "articles") renderAdminArticles();
     }
 
     document.getElementById("session-modal").addEventListener("click", e => {
@@ -1830,6 +1990,7 @@
         }
       } catch (e) {}
 
+      renderAdminArticles();
       if (window.lucide) window.lucide.createIcons();
     });
   </script>
