@@ -59,7 +59,30 @@ header{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#082A16
 .btn-wa{background:var(--wa);color:#04210f}
 .btn-out{background:var(--card);color:var(--ink);border-color:var(--line)}
 .btn-ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn-pri{background:var(--primary-light);color:#fff;border-color:var(--primary-light)}
+.btn-soft{background:var(--hl);color:var(--pri);border-color:var(--gold)}
+.btn-tg{background:#229ED9;color:#fff;border-color:#5AC8FA}
+.btn-tg:hover:not(:disabled){background:#1B8BC2;color:#fff}
 .btn-full{width:100%}
+
+/* Embedded Bunny.net Video Player inside Module Card */
+.vid-panel{margin:12px 0 14px;border-radius:14px;overflow:hidden;border:2px solid var(--gold);background:#000;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.vid-head{background:linear-gradient(90deg,#082A16,#12562F);color:#fff;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.84rem;font-weight:800;flex-wrap:wrap}
+.vid-head span{color:var(--gold-light)}
+.vid-close{background:rgba(255,255,255,.14);border:1px solid rgba(232,197,104,.5);color:#fff;border-radius:8px;padding:3px 11px;font:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+.vid-close:hover{background:rgba(232,197,104,.25)}
+.vid-ratio{position:relative;padding-top:56.25%;width:100%;background:#000}
+.vid-ratio iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+
+/* Practical Action Callout inside Module Card (e.g., Telegram Job Channel / Demo Hint) */
+.mod-extra{
+  margin-top:12px;padding:12px 15px;border-radius:13px;
+  background:var(--hl);border:1.5px solid rgba(198,149,43,.48);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:.88rem;line-height:1.7;
+}
+.mod-extra-txt{flex:1;min-width:220px;color:var(--ink)}
+.mod-extra-txt strong{color:var(--pri)}
 
 /* Portal */
 main{padding:22px 0 56px}
@@ -145,7 +168,7 @@ footer{text-align:center;padding:24px 0 34px;color:var(--mut);font-size:.88rem;b
       <div class="gate-logo"><img data-logo="1" alt="شعار أكاديمية الساجد"></div>
       <div class="gate-badge">🔐 بوابة المشتركين الموحّدة — كود واحد للكل</div>
       <h2>بوابة دورة «المعلم المستقل»</h2>
-      <p class="desc">أدخل بريدك الإلكتروني وكودك الموحّد مرة واحدة لتفتح لك بالداخل جميع المحاور الستة واختباراتها والمعامل التطبيقية (900 درجة) وسجل إنجازك.</p>
+      <p class="desc">أدخل بريدك الإلكتروني وكودك الموحّد مرة واحدة لتفتح لك بالداخل جميع المحاضرات الست ونموذج الحصة التجريبية الحقيقية، والاختبارات والمعامل التطبيقية (900 درجة)، وسجل إنجازك.</p>
       <form id="authForm">
         <div class="fg">
           <label for="aName">الاسم الكامل (يُحفظ تلقائيًا في سجلك)</label>
@@ -175,11 +198,11 @@ footer{text-align:center;padding:24px 0 34px;color:var(--mut);font-size:.88rem;b
   <div class="wrap">
     <div class="portal-banner">
       <div class="top-row">
-        <span class="pill-gold">المعلم المستقل · 6 محاور · 6 اختبارات ومعامل تطبيقية (900 درجة)</span>
+        <span class="pill-gold">المعلم المستقل · 6 محاضرات + نموذج حصة حقيقية · 900 درجة</span>
         <span class="user-chip"><span id="userLabel">مشترك مفعّل</span> · <button type="button" id="logoutBtn">تبديل الحساب</button></span>
       </div>
       <h1>بوابة المشتركين — دورة المعلم المستقل</h1>
-      <p>أنت الآن مسجّل الدخول بكودك الموحّد: افتح أي اختبار أو معمل تطبيقي بالأسفل فورًا دون إعادة إدخال الكود، وتابع إنجازك حتى إتمام المحاور الستة.</p>
+      <p>كل أدوات دورتك في مكان واحد: شاهد المحاضرات الست ونموذج الحصة التجريبية الحقيقية مباشرةً من هنا، وافتح الاختبارات والمعامل التطبيقية فورًا دون إعادة إدخال الكود.</p>
       <div class="marks-strip">
         <div class="m-box"><b id="topDone">0 / 6</b><span>المحاور والمعامل المُنجزة</span></div>
         <div class="m-box"><b>900 درجة</b><span>إجمالي التقييم والاختبارات</span></div>
@@ -200,7 +223,7 @@ footer{text-align:center;padding:24px 0 34px;color:var(--mut);font-size:.88rem;b
       </div>
       <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
       <div class="tabs" role="tablist">
-        <button class="tab active" data-tab="mods" type="button">🧰 ١) المحاور والاختبارات والمعامل<span class="cnt" id="cntMods">0 / 6 • 900 درجة</span></button>
+        <button class="tab active" data-tab="mods" type="button">🎬 ١) المحاضرات والاختبارات والمعامل<span class="cnt" id="cntMods">0 / 6 • 900 درجة</span></button>
         <button class="tab" data-tab="report" type="button">🏆 ٢) التقرير والمتابعة<span class="cnt">إرسال التقرير عبر واتساب</span></button>
       </div>
     </div>
@@ -208,12 +231,12 @@ footer{text-align:center;padding:24px 0 34px;color:var(--mut);font-size:.88rem;b
     <!-- TAB 1: 6 MODULES, QUIZZES & LABS -->
     <section id="sec-mods">
       <div class="mode-box">
-        <h3>🧰 اختبارات ومعامل المحاور الستة التفاعلية</h3>
-        <p class="sm">بعد سماع كل محور على تيليجرام ومراجعة كتيّبه، اضغط على زر الاختبار أو المعمل التطبيقي (سيفتح تلقائيًا بنفس جلستك)، ثم علّم المحور كمُنجز (✅).</p>
+        <h3>🎬 المحاضرات المسجّلة والاختبارات والمعامل التفاعلية</h3>
+        <p class="sm">اضغط «مشاهدة المحاضرة» لفتح الفيديو المحمي مباشرةً هنا، ثم طبّق الخطوات العملية وافتح الاختبار أو المعمل التطبيقي (يعمل تلقائيًا بنفس جلستك دون إعادة إدخال الكود)، وبعد الانتهاء علّم المحور كمُنجز (✅).</p>
       </div>
       <div class="lec-grid" id="modGrid"></div>
       <div class="perks-note">
-        <strong>📌 تذكير بمزايا اشتراكك على تيليجرام:</strong> لا تنسَ متابعة <strong>قناة «طلب معلمين»</strong> لإعلانات الأكاديميات الحقيقية، و<strong>مكتبة المادة العلمية والكتيّبات المساعدة</strong> المرسلة لك ضمن روابط الدورة على تيليجرام.
+        <strong>📌 تذكير بمزايا اشتراكك المصاحبة:</strong> لا تنسَ متابعة <a href="https://t.me/TeacherWanted" target="_blank" rel="noopener noreferrer" style="color:var(--pri);font-weight:900;text-decoration:underline">قناة «مطلوب معلم أونلاين» على تليجرام</a> لإعلانات الأكاديميات وفرص العمل الحقيقية، ومراجعة <strong>مكتبة المادة العلمية والكتيّبات المساعدة</strong> المرسلة لك ضمن الدورة.
       </div>
     </section>
 
@@ -259,12 +282,70 @@ const DEV_KEY = "sajid:devid";
 const THEME_KEY = "sajidpt:th";
 
 const IT_MODS = [
-  { num: 1, arNum: "١", tag: "110 أسئلة", title: "المحور الأول: الجانب التقني والمالي والانطلاقة نحو سوق العمل", summary: "حقيبة المعلم المستقل (الأجهزة والمكان واستلام الأرباح) + من المتقدم إلى المقبول (السيرة، الفيديو، الأكاديميات، والإنترفيو).", href: "it-lec1.html", btn: "📝 افتح اختبار المحاضرة الأولى (110 أسئلة) ←" },
-  { num: 2, arNum: "٢", tag: "110 أسئلة", title: "المحور الثاني: ضمان الطالب من أول حصة (تفصيل الحصة التجريبية)", summary: "تفصيل الحصة التجريبية خطوة بخطوة: الدخول الذهبي، عرض القيمة، الإغلاق الاحترافي + نموذج عملي لحصة حقيقية مع طالب.", href: "it-lec2.html", btn: "📝 افتح اختبار المحاضرة الثانية (110 أسئلة) ←" },
-  { num: 3, arNum: "٣", tag: "معمل هجين · 150 درجة", title: "المحور الثالث: الذكاء الاصطناعي في خدمة المعلم", summary: "خزنة البرومبتات والروابط + اختبار كفاءة ومواقف ذكية (60 سؤالًا) + ملف إنجاز عملي من 6 مهام تنفيذية.", href: "it-lec3.html", btn: "🤖 ادخل المعمل التطبيقي واختبار المحاضرة الثالثة ←" },
-  { num: 4, arNum: "٤", tag: "110 أسئلة", title: "المحور الرابع: التدريس في الظروف الاستثنائية", summary: "إدارة الضغوط اليومية والمهنية، الحفاظ على جودة التدريس في الأزمات، التعامل مع التحديات، والوقاية من الاحتراق الوظيفي.", href: "it-lec4.html", btn: "📝 افتح اختبار المحاضرة الرابعة (110 أسئلة) ←" },
-  { num: 5, arNum: "٥", tag: "110 أسئلة", title: "المحور الخامس: من معلم موسمي إلى معلم محترف", summary: "بناء مسار مهني طويل الأمد، وضع رؤية لـ 5 سنوات، الانتقال من العشوائية للتخطيط، وبناء اسم مهني قوي.", href: "it-lec5.html", btn: "📝 افتح اختبار المحاضرة الخامسة (110 أسئلة) ←" },
-  { num: 6, arNum: "٦", tag: "معمل التجويد الختامي", title: "المحور السادس: تدريس التجويد بطريقة عملية مبسطة", summary: "تبسيط أحكام التجويد للطلاب غير الناطقين بالعربية وتحويل القواعد النظرية إلى تطبيق عملي سهل ومحبّب + المعمل الختامي.", href: "it-lec6.html", btn: "🕌 ادخل معمل التجويد التطبيقي والاختبار الختامي ←" }
+  {
+    num: 1, arNum: "١", tag: "110 أسئلة",
+    title: "المحور الأول: الجانب التقني والمالي والانطلاقة نحو سوق العمل",
+    summary: "حقيبة المعلم المستقل (الأجهزة والمكان واستلام الأرباح) + من المتقدم إلى المقبول (السيرة، الفيديو، الأكاديميات، والإنترفيو).",
+    href: "it-lec1.html", btn: "📝 افتح اختبار المحاضرة الأولى (110 أسئلة) ←",
+    videos: [
+      { key: "1-main", btnLabel: "🎬 مشاهدة المحاضرة الأولى", headTitle: "المحاضرة ١: الجانب التقني والمالي والانطلاقة نحو سوق العمل", url: "https://player.mediadelivery.net/embed/825538/2abdc958-48b4-4b40-b8f4-96b490f642d9?autoplay=false&loop=false&muted=false&preload=true&responsive=true" }
+    ],
+    extra: {
+      text: "<strong>📢 الخطوة العملية بعد المحاضرة الأولى:</strong> إذا طبّقت خطة المحاضرة الأولى كما شرحنا، انتقل مباشرةً إلى قناة <strong>«مطلوب معلم أونلاين»</strong> وابدأ التقديم في الأكاديميات فورًا.",
+      btnLabel: "✈️ ادخل قناة «مطلوب معلم أونلاين» ←",
+      btnHref: "https://t.me/TeacherWanted",
+      btnClass: "btn-tg"
+    }
+  },
+  {
+    num: 2, arNum: "٢", tag: "محاضرة + نموذج حي · 110 أسئلة",
+    title: "المحور الثاني: ضمان الطالب من أول حصة (تفصيل الحصة التجريبية)",
+    summary: "تفصيل الحصة التجريبية خطوة بخطوة: الدخول الذهبي، عرض القيمة، الإغلاق الاحترافي + نموذج عملي لحصة تجريبية حقيقية مع طالب وملاحظات التعديل المطلوبة.",
+    href: "it-lec2.html", btn: "📝 افتح اختبار المحاضرة الثانية (110 أسئلة) ←",
+    videos: [
+      { key: "2-main", btnLabel: "🎬 ١) مشاهدة المحاضرة الثانية (الشرح الكامل)", headTitle: "المحاضرة ٢: تفصيل الحصة التجريبية (الشرح الكامل)", url: "https://player.mediadelivery.net/embed/825538/ef490517-d049-4c04-a542-cdb8164ff7bb?autoplay=false&loop=false&muted=false&preload=true&responsive=true" },
+      { key: "2-demo", btnLabel: "🎥 ٢) مشاهدة نموذج الحصة التجريبية الحقيقية", headTitle: "نموذج عملي: حصة تجريبية حقيقية مع طالب + التعديلات المطلوبة", url: "https://player.mediadelivery.net/embed/825538/876c4208-674e-4bb5-b007-0d78cba2d0cf?autoplay=false&loop=false&muted=false&preload=true&responsive=true", isSecondary: true }
+    ],
+    extra: {
+      text: "<strong>💡 ترتيب المشاهدة الموصى به:</strong> شاهد <strong>الشرح الكامل للمحاضرة الثانية</strong> أولًا، ثم افتح <strong>فيديو نموذج الحصة التجريبية الحقيقية</strong> مباشرةً لترى التطبيق العملي والتعديلات المطلوبة داخل الحصة."
+    }
+  },
+  {
+    num: 3, arNum: "٣", tag: "معمل هجين · 150 درجة",
+    title: "المحور الثالث: الذكاء الاصطناعي في خدمة المعلم",
+    summary: "خزنة البرومبتات والروابط + اختبار كفاءة ومواقف ذكية (60 سؤالًا) + ملف إنجاز عملي من 6 مهام تنفيذية.",
+    href: "it-lec3.html", btn: "🤖 ادخل المعمل التطبيقي واختبار المحاضرة الثالثة ←",
+    videos: [
+      { key: "3-main", btnLabel: "🎬 مشاهدة المحاضرة الثالثة", headTitle: "المحاضرة ٣: الذكاء الاصطناعي في خدمة المعلم", url: "https://player.mediadelivery.net/embed/825538/12280923-f635-4320-a5d9-1d4a27545e11?autoplay=false&loop=false&muted=false&preload=true&responsive=true" }
+    ]
+  },
+  {
+    num: 4, arNum: "٤", tag: "110 أسئلة",
+    title: "المحور الرابع: التدريس في الظروف الاستثنائية",
+    summary: "إدارة الضغوط اليومية والمهنية، الحفاظ على جودة التدريس في الأزمات، التعامل مع التحديات، والوقاية من الاحتراق الوظيفي.",
+    href: "it-lec4.html", btn: "📝 افتح اختبار المحاضرة الرابعة (110 أسئلة) ←",
+    videos: [
+      { key: "4-main", btnLabel: "🎬 مشاهدة المحاضرة الرابعة", headTitle: "المحاضرة ٤: التدريس في الظروف الاستثنائية", url: "https://player.mediadelivery.net/embed/825538/e57d270c-57fc-49d2-9c92-76c1ca6c0e1c?autoplay=false&loop=false&muted=false&preload=true&responsive=true" }
+    ]
+  },
+  {
+    num: 5, arNum: "٥", tag: "110 أسئلة",
+    title: "المحور الخامس: من معلم موسمي إلى معلم محترف",
+    summary: "بناء مسار مهني طويل الأمد، وضع رؤية لـ 5 سنوات، الانتقال من العشوائية للتخطيط، وبناء اسم مهني قوي.",
+    href: "it-lec5.html", btn: "📝 افتح اختبار المحاضرة الخامسة (110 أسئلة) ←",
+    videos: [
+      { key: "5-main", btnLabel: "🎬 مشاهدة المحاضرة الخامسة", headTitle: "المحاضرة ٥: من معلم موسمي إلى معلم محترف", url: "https://player.mediadelivery.net/embed/825538/edb4a7e0-a21a-46bc-9eaf-d652ebc5c0d5?autoplay=false&loop=false&muted=false&preload=true&responsive=true" }
+    ]
+  },
+  {
+    num: 6, arNum: "٦", tag: "معمل التجويد الختامي",
+    title: "المحور السادس: تدريس التجويد بطريقة عملية مبسطة",
+    summary: "تبسيط أحكام التجويد للطلاب غير الناطقين بالعربية وتحويل القواعد النظرية إلى تطبيق عملي سهل ومحبّب + المعمل الختامي.",
+    href: "it-lec6.html", btn: "🕌 ادخل معمل التجويد التطبيقي والاختبار الختامي ←",
+    videos: [
+      { key: "6-main", btnLabel: "🎬 مشاهدة المحاضرة السادسة", headTitle: "المحاضرة ٦: تدريس التجويد بطريقة عملية مبسطة", url: "https://player.mediadelivery.net/embed/825538/91bb8ddb-771b-4248-bef4-02748c50bcee?autoplay=false&loop=false&muted=false&preload=true&responsive=true" }
+    ]
+  }
 ];
 
 (function(){
@@ -387,6 +468,7 @@ const IT_MODS = [
     return { name: "", tab: "mods", done: {} };
   }
   var S = loadState();
+  var openVideoKey = null;
   var saveInd = document.getElementById("saveInd"), saveTimer = null;
   function persist(){
     try{ localStorage.setItem(DATA_KEY, JSON.stringify(S)); }catch(e){}
@@ -424,8 +506,44 @@ const IT_MODS = [
     grid.innerHTML = "";
     IT_MODS.forEach(function(m){
       var isDone = !!S.done[String(m.num)];
+      var vids = Array.isArray(m.videos) ? m.videos : [];
+      var activeVid = null;
+      vids.forEach(function(v){ if(v.key === openVideoKey) activeVid = v; });
+
       var card = document.createElement("div");
       card.className = "l-card" + (isDone ? " l-done" : "");
+      card.id = "mod-card-" + m.num;
+
+      var vidPanelHtml = activeVid
+        ? '<div class="vid-panel">' +
+            '<div class="vid-head">' +
+              '<span>🎬 مشغّل محمي — ' + esc(activeVid.headTitle) + '</span>' +
+              '<button type="button" class="vid-close" data-close-vid="1">✕ إغلاق المشغّل</button>' +
+            '</div>' +
+            '<div class="vid-ratio">' +
+              '<iframe src="' + esc(activeVid.url) + '" loading="lazy" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;" allowfullscreen="true"></iframe>' +
+            '</div>' +
+          '</div>'
+        : '';
+
+      var vidBtnsHtml = vids.map(function(v){
+        var isOpen = (openVideoKey === v.key);
+        var cls = isOpen ? 'btn-out' : (v.isSecondary ? 'btn-soft' : 'btn-pri');
+        var lbl = isOpen ? ('⏹️ إخفاء: ' + v.btnLabel.replace(/^[^ ]+ /, '')) : v.btnLabel;
+        return '<button type="button" class="btn ' + cls + ' btn-sm" data-watch="' + esc(v.key) + '">' + esc(lbl) + '</button>';
+      }).join("");
+
+      var extraHtml = "";
+      if(m.extra){
+        extraHtml =
+          '<div class="mod-extra">' +
+            '<div class="mod-extra-txt">' + m.extra.text + '</div>' +
+            (m.extra.btnHref
+              ? '<a class="btn ' + (m.extra.btnClass || 'btn-tg') + ' btn-sm" href="' + esc(m.extra.btnHref) + '" target="_blank" rel="noopener noreferrer">' + esc(m.extra.btnLabel) + '</a>'
+              : '') +
+          '</div>';
+      }
+
       card.innerHTML =
         '<div class="l-top">' +
           '<span class="l-num">' + m.arNum + '</span>' +
@@ -434,10 +552,34 @@ const IT_MODS = [
           '<span class="l-badge' + (isDone ? ' ok' : '') + '">' + (isDone ? '✅ مُنجز' : '⏳ قيد الإنجاز') + '</span>' +
         '</div>' +
         '<div class="l-desc"><b>ملخص المحور: </b>' + esc(m.summary) + '</div>' +
+        vidPanelHtml +
         '<div class="l-acts">' +
+          vidBtnsHtml +
           '<a class="btn btn-gold btn-sm" href="' + m.href + '">' + esc(m.btn) + '</a>' +
           '<button type="button" class="btn ' + (isDone ? 'btn-ok' : 'btn-out') + ' btn-sm" data-toggle="' + m.num + '">' + (isDone ? '✅ تم إتمام المحور والاختبار' : '⬜ تعليم كمُنجز ✓') + '</button>' +
-        '</div>';
+        '</div>' +
+        extraHtml;
+
+      card.querySelectorAll("[data-watch]").forEach(function(wb){
+        wb.onclick = function(){
+          var key = this.getAttribute("data-watch");
+          var opening = (openVideoKey !== key);
+          openVideoKey = opening ? key : null;
+          renderMods();
+          if(opening){
+            var el = document.getElementById("mod-card-" + m.num);
+            if(el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        };
+      });
+
+      var closeBtn = card.querySelector("[data-close-vid]");
+      if(closeBtn){
+        closeBtn.onclick = function(){
+          openVideoKey = null;
+          renderMods();
+        };
+      }
 
       card.querySelector("[data-toggle]").onclick = function(){
         var k = String(m.num);
@@ -488,12 +630,14 @@ const IT_MODS = [
     if(!confirm("هل تريد تسجيل الخروج لتبديل الحساب؟ (لن يُحذف سجل تقدمك المحفوظ)")) return;
     try{ localStorage.removeItem(AUTH_KEY); }catch(e){}
     currentAuth = null;
+    openVideoKey = null;
     labView.classList.add("hidden");
     gateView.classList.remove("hidden");
   });
 
   function switchTab(name){
     S.tab = name; persist();
+    if(name !== "mods") openVideoKey = null;
     ["mods","report"].forEach(function(t){
       document.getElementById("sec-" + t).classList.toggle("hidden", t !== name);
     });
