@@ -140,7 +140,10 @@ table.art-tbl td.en-cell{direction:ltr;text-align:left;font-family:'Plus Jakarta
 
 /* Author Strip & Related */
 .author-box{margin-top:30px;background:var(--bg-alt);border:1.5px solid var(--line);border-radius:18px;padding:20px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.author-badge{width:56px;height:56px;border-radius:50%;background:var(--primary);color:var(--gold-light);border:2px solid var(--gold);display:grid;place-items:center;font-weight:900;font-size:1.3rem;flex:none}
+.author-badge{width:62px;height:62px;border-radius:50%;background:var(--primary);color:var(--gold-light);border:2.5px solid var(--gold);display:grid;place-items:center;font-weight:900;font-size:1.3rem;flex:none;overflow:hidden;box-shadow:0 4px 12px rgba(15,76,41,.18)}
+.author-badge img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.meta-author{display:inline-flex;align-items:center;gap:7px}
+.meta-author-av{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:top center;border:1.5px solid var(--gold-light);flex:none;background:var(--primary)}
 .author-box strong{display:block;color:var(--pri);font-size:1.02rem;margin-bottom:3px}
 .author-box p{margin:0;font-size:.88rem;color:var(--mut);line-height:1.72}
 
@@ -330,7 +333,7 @@ footer{background:#082A16;color:#D6E6DC;padding:36px 0 24px;border-top:3px solid
     <h1>الأعمدة الأربعة لمهنة التدريس أونلاين: وكيف تبدأ بأبسط الأدوات دون تكلفة باهظة؟</h1>
     <p class="art-lead">كثير من المعلمين يظنون أن البداية أونلاين تحتاج إلى استوديو مجهز وآلاف الجنيهات في الكاميرات والأجهزة. في هذا المقال نوضح لك الأعمدة الأربعة التي تقوم عليها المهنة فعلاً، والحد الأدنى الواقعي للأدوات التي تبدأ بها اليوم.</p>
     <div class="art-meta">
-      <span>👤 بقلم: الأستاذ ياسر عبد الستار</span>
+      <span class="meta-author"><img class="meta-author-av" src="yasser-avatar.webp" alt="الأستاذ ياسر عبد الستار" width="26" height="26" onerror="this.style.display='none'">بقلم: الأستاذ ياسر عبد الستار</span>
       <span>⏱️ 6 دقائق قراءة</span>
       <span>📅 2026-11-29</span>
     </div>
@@ -397,7 +400,7 @@ footer{background:#082A16;color:#D6E6DC;padding:36px 0 24px;border-top:3px solid
       </section>
 
       <div class="author-box">
-        <div class="author-badge" aria-hidden="true">ي</div>
+        <div class="author-badge"><img src="yasser-avatar.webp" alt="الأستاذ ياسر عبد الستار" width="62" height="62" loading="lazy" onerror="this.remove();this.parentElement.textContent='ي';"></div>
         <div>
           <strong>الأستاذ ياسر عبد الستار — مؤسس أكاديمية الساجد</strong>
           <p>خريج كلية اللغة العربية بجامعة الأزهر (تمهيدي ماجستير أصول اللغة)، ومُجاز في القرآن الكريم والمتون العلمية؛ بخبرة تتجاوز 6 سنوات وأكثر من 17,000 ساعة في تدريس غير الناطقين بالعربية وتأهيل المعلمين أونلاين.</p>
