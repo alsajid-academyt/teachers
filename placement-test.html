@@ -85,6 +85,14 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 .rv{border-bottom:1px solid var(--line);padding:8px 0;font-size:.93rem}.rv .ok{color:var(--ok);font-weight:700}.rv .no{color:var(--bad);font-weight:700}
 .err{color:var(--bad);font-weight:700;margin-top:8px;min-height:1.4em}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#12303a;color:#fff;padding:10px 18px;border-radius:12px;z-index:99;display:none;max-width:90%;text-align:center}
+.snd-box{background:var(--hl);border:1.5px dashed var(--gold);border-radius:14px;padding:12px 14px;margin:12px 0;text-align:center}
+.snd-box .mut{margin-top:6px;font-size:.86rem}
+.snd-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.inapp-warn{background:#fff7ed;border:1.5px solid #f59e0b;color:#78350f;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:.9rem;line-height:1.7}
+:root[data-theme="dark"] .inapp-warn{background:rgba(245,158,11,.15);color:#fde68a;border-color:rgba(245,158,11,.45)}
+.snd-err{background:#fef2f2;border:1.5px solid #fca5a5;color:#991b1b;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:.9rem;line-height:1.7;text-align:right}
+:root[data-theme="dark"] .snd-err{background:rgba(220,38,38,.16);color:#fecaca;border-color:rgba(248,113,113,.45)}
+.btn.sm{padding:7px 12px;font-size:.86rem}
 @media(max-width:480px){header h1{font-size:.9rem}.hb{padding:5px 8px;font-size:.78rem}#pbar{top:92px}}
 </style>
 <!-- Structured Data: WebApplication & BreadcrumbList -->
@@ -150,6 +158,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 </header>
 <div id="pbar" style="display:none"><div id="plabel"></div><div class="tr"><i id="pfill"></i></div></div>
 <main id="main"></main>
+<audio id="ptAudio" preload="none" referrerpolicy="no-referrer" playsinline></audio>
 <div id="toast"></div>
 <script>
 const LOGO = "data:image/webp;base64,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";
@@ -196,28 +205,158 @@ const HAS_LOGO=LOGO&&LOGO!=="LOGO_PLACEHOLDER";
 const logoHTML=c=>HAS_LOGO?`<img class="logo ${c}" src="${LOGO}" alt="شعار أكاديمية الساجد">`:`<span class="logo ${c}" aria-label="أكاديمية الساجد">س</span>`;
 const SECN=["الاستماع المباشر","القراءة وفهم مواقف الحصة","فهم حوار من الحصة","النطق بالمايكروفون"],CNT={1:4,2:5,3:5,4:5},MAXS={1:20,2:25,3:25,4:30};
 const STEPS=[];[0,1,2,3].forEach(i=>STEPS.push({sec:1,i}));[0,1,2,3,4].forEach(i=>STEPS.push({sec:2,i}));STEPS.push({sec:3,k:"dlg"});[0,1,2,3,4].forEach(i=>STEPS.push({sec:3,i}));[0,1,2,3,4].forEach(i=>STEPS.push({sec:4,i}));
-function fresh(){S={name:S?S.name:"",level:S?S.level:"",step:-1,a1:[],a2:[],a3:[],aa:[],plays:[0,0,0,0],dself:50,sp:[0,1,2,3,4].map(()=>({att:0,best:null,tokens:null,ok:null})),mode4:SR?"mic":"alt"}}
-function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",3200)}
+function fresh(){S={name:S?S.name:"",level:S?S.level:"",step:-1,a1:[],a2:[],a3:[],aa:[],plays:[0,0,0,0],dself:50,sp:[0,1,2,3,4].map(()=>({att:0,best:null,tokens:null,ok:null})),mode1:"audio",mode4:SR?"mic":"alt",sndTested:null,s1Err:false}}
+function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",3400)}
 function applyTheme(){document.documentElement.dataset.theme=theme;$("#thBtn").textContent=theme==="dark"?"☀️":"🌙"}
 function applyAcc(){$("#accBtn").textContent=accent==="UK"?"🇬🇧 UK":"🇺🇸 US"}
-/* ---- speech out ---- */
-let voices=[];function lv(){try{voices=speechSynthesis.getVoices()}catch(e){voices=[]}}
+function copyLink(){const u=location.href;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(()=>toast("✅ تم نسخ الرابط — افتح Chrome أو Safari والصقه هناك")).catch(()=>fallbackCopy(u))}else fallbackCopy(u)}
+function fallbackCopy(u){const ta=document.createElement("textarea");ta.value=u;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("✅ تم نسخ الرابط — افتح Chrome أو Safari والصقه هناك")}catch(e){toast("انسخ الرابط من شريط العنوان بالأعلى.")}document.body.removeChild(ta)}
+
+/* ---- Smart 3-Layer Audio Engine (Local MP3 -> Cloud MP3 / Fixed Web Speech -> Safe Fallback) ---- */
+const IS_INAPP=/FBAN|FBAV|Instagram|WhatsApp|Line|Snapchat|Messenger|TikTok|WebView|; wv\)/i.test(navigator.userAgent||"");
+const ptAudio=$("#ptAudio");
+let voices=[],localMp3Available=null,startWatchdog=null,audioAttemptToken=0;
+function lv(){try{voices=speechSynthesis.getVoices()||[]}catch(e){voices=[]}}
 if("speechSynthesis"in window){lv();speechSynthesis.onvoiceschanged=lv}
-function pickVoice(){const re=accent==="UK"?/^en[-_]GB/i:/^en[-_]US/i;const L=voices.filter(v=>re.test(v.lang)&&!/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Fred|Hysterical|Junior|Kathy|Organ|Ralph|Trinoids|Whisper|Zarvox|eSpeak/i.test(v.name));const sc=v=>/Natural|Neural|Online|Enhanced|Premium/i.test(v.name)?0:/Google|Samantha|Daniel|Karen|Alex|Aria|Jenny|Libby|Ava/i.test(v.name)?1:2;return L.sort((a,b)=>sc(a)-sc(b))[0]||null}
+
+/* Silent background check: if admin uploaded audio/pt-1.mp3 .. pt-4.mp3, prioritize them immediately */
+(function probeLocalAudio(){
+  try{
+    fetch("audio/pt-1.mp3",{method:"HEAD",cache:"no-store"})
+      .then(r=>{localMp3Available=!!(r&&r.ok)})
+      .catch(()=>{localMp3Available=false});
+  }catch(e){localMp3Available=false}
+})();
+
+function pickVoice(){
+  lv();
+  const bad=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Deranged|Fred|Hysterical|Junior|Kathy|Organ|Ralph|Trinoids|Whisper|Zarvox|eSpeak/i;
+  const sc=v=>/Natural|Neural|Online|Enhanced|Premium/i.test(v.name)?0:/Google|Samantha|Daniel|Karen|Alex|Aria|Jenny|Libby|Ava/i.test(v.name)?1:2;
+  const prefRe=accent==="UK"?/^en[-_]GB/i:/^en[-_]US/i;
+  let L=voices.filter(v=>prefRe.test(v.lang)&&!bad.test(v.name));
+  if(!L.length)L=voices.filter(v=>/^en\b|^en[-_]/i.test(v.lang)&&!bad.test(v.name));
+  return L.sort((a,b)=>sc(a)-sc(b))[0]||null;
+}
+
+function cloudTtsUrl(text){
+  const tl=accent==="UK"?"en-GB":"en-US";
+  return "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+tl+"&q="+encodeURIComponent(text);
+}
+
+function playBeep(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    const ctx=new AC(),o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="sine";o.frequency.value=587.33;
+    g.gain.setValueAtTime(0.001,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.14,ctx.currentTime+0.03);
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.26);
+    o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.28);
+    setTimeout(()=>{try{ctx.close()}catch(e){}},450);
+  }catch(e){}
+}
+
 function stopRec(){if(activeRec){try{activeRec.abort()}catch(e){}activeRec=null}recording=false}
-function stopSpeech(){clearTimeout(speakTimer);try{speechSynthesis.cancel()}catch(e){}speaking=false}
-function say(text,done){if(!("speechSynthesis"in window)){toast("متصفحك لا يدعم تشغيل الصوت. جرّب Chrome أو Safari.");return}
-lv();clearTimeout(speakTimer);try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();speechSynthesis.resume()}catch(e){}
-const u=new SpeechSynthesisUtterance(text),v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=accent==="UK"?"en-GB":"en-US";u.rate=0.85;speaking=true;
-const finish=()=>{clearTimeout(speakTimer);if(!speaking)return;speaking=false;done&&done()};
-u.onend=finish;u.onerror=finish;speakTimer=setTimeout(finish,9000);window._u=u;speechSynthesis.speak(u)}
+function stopSpeech(){
+  audioAttemptToken++;
+  clearTimeout(speakTimer);
+  clearTimeout(startWatchdog);
+  try{if(ptAudio){ptAudio.pause();ptAudio.onplaying=null;ptAudio.onended=null;ptAudio.onerror=null;ptAudio.removeAttribute("src");ptAudio.load()}}catch(e){}
+  try{if("speechSynthesis"in window&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}
+  speaking=false;
+}
+
+function playAudioUrl(url,token,onStart,onEnd,onFail){
+  if(!ptAudio){onFail&&onFail();return}
+  let started=false,settled=false;
+  const cleanup=()=>{clearTimeout(startWatchdog);clearTimeout(speakTimer);ptAudio.onplaying=null;ptAudio.onended=null;ptAudio.onerror=null};
+  const fail=()=>{if(settled||token!==audioAttemptToken)return;settled=true;cleanup();try{ptAudio.pause()}catch(e){}onFail&&onFail()};
+  const finish=()=>{if(settled||token!==audioAttemptToken)return;settled=true;cleanup();speaking=false;onEnd&&onEnd()};
+  ptAudio.onplaying=()=>{if(settled||token!==audioAttemptToken)return;started=true;clearTimeout(startWatchdog);onStart&&onStart();speakTimer=setTimeout(finish,14000)};
+  ptAudio.onended=finish;
+  ptAudio.onerror=fail;
+  startWatchdog=setTimeout(()=>{if(!started)fail()},3800);
+  try{
+    ptAudio.src=url;
+    ptAudio.playbackRate=0.95;
+    const p=ptAudio.play();
+    if(p&&typeof p.catch==="function")p.catch(fail);
+  }catch(e){fail()}
+}
+
+function speakWebSpeech(text,token,onStart,onEnd,onFail){
+  if(!("speechSynthesis"in window)){onFail&&onFail();return}
+  let started=false,settled=false;
+  const finish=()=>{if(settled||token!==audioAttemptToken)return;settled=true;clearTimeout(startWatchdog);clearTimeout(speakTimer);speaking=false;onEnd&&onEnd()};
+  const fail=()=>{if(settled||token!==audioAttemptToken)return;settled=true;clearTimeout(startWatchdog);clearTimeout(speakTimer);try{speechSynthesis.cancel()}catch(e){}onFail&&onFail()};
+  const go=()=>{
+    if(settled||token!==audioAttemptToken)return;
+    const u=new SpeechSynthesisUtterance(text),v=pickVoice();
+    if(v){u.voice=v;u.lang=v.lang}else u.lang=accent==="UK"?"en-GB":"en-US";
+    u.rate=0.86;
+    u.onstart=()=>{if(settled||token!==audioAttemptToken)return;started=true;clearTimeout(startWatchdog);onStart&&onStart();speakTimer=setTimeout(finish,12000)};
+    u.onend=finish;
+    u.onerror=fail;
+    window._u=u;
+    startWatchdog=setTimeout(()=>{if(!started)fail()},1800);
+    try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){fail()}
+  };
+  try{
+    if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,60)}
+    else go();
+  }catch(e){fail()}
+}
+
+function playSmartAudio(opts){
+  /* opts: { text, localFile, onStart, onEnd, onFail } */
+  stopSpeech();
+  const token=audioAttemptToken;
+  speaking=true;
+  const done=()=>{if(token!==audioAttemptToken)return;speaking=false;opts.onEnd&&opts.onEnd()};
+  const allFailed=()=>{if(token!==audioAttemptToken)return;speaking=false;opts.onFail&&opts.onFail()};
+
+  const tryCloudThenSpeech=()=>{
+    playAudioUrl(cloudTtsUrl(opts.text),token,opts.onStart,done,()=>{
+      speakWebSpeech(opts.text,token,opts.onStart,done,allFailed);
+    });
+  };
+  const trySpeechThenCloud=()=>{
+    speakWebSpeech(opts.text,token,opts.onStart,done,()=>{
+      playAudioUrl(cloudTtsUrl(opts.text),token,opts.onStart,done,allFailed);
+    });
+  };
+
+  /* 1) If real MP3 files are uploaded in audio/ folder, ALWAYS play them first (works 100% everywhere) */
+  if(opts.localFile&&localMp3Available===true){
+    playAudioUrl(opts.localFile,token,opts.onStart,done,()=>{
+      if(IS_INAPP||!pickVoice())tryCloudThenSpeech();else trySpeechThenCloud();
+    });
+    return;
+  }
+
+  /* 2) If local availability still unknown on first click, try local MP3 if provided, else route smartly */
+  if(opts.localFile&&localMp3Available===null){
+    playAudioUrl(opts.localFile,token,()=>{localMp3Available=true;opts.onStart&&opts.onStart()},done,()=>{
+      localMp3Available=false;
+      if(IS_INAPP||!pickVoice())tryCloudThenSpeech();else trySpeechThenCloud();
+    });
+    return;
+  }
+
+  /* 3) No local MP3 yet: Arabic Android / In-App browsers get Cloud MP3 first (synchronous inside click!) */
+  if(IS_INAPP||!pickVoice())tryCloudThenSpeech();
+  else trySpeechThenCloud();
+}
+
 /* ---- helpers ---- */
 function mcq(o,sel,ltr){return `<div class="opts">`+o.map((t,i)=>`<button class="opt${ltr?" en":""}${sel===i?" sel":""}" data-i="${i}"><span class="lt">${"أبجد"[i]}</span><span>${esc(t)}</span></button>`).join("")+`</div>`}
 function nav(ok,last){return `<div class="nav"><button class="btn" id="prev">→ السابق</button><button class="btn pri" id="next" ${ok?"":"disabled"}>${last?"إنهاء وعرض النتيجة ✓":"التالي ←"}</button></div>`}
 function bindNav(){$("#prev").onclick=()=>{S.step--;render()};$("#next").onclick=()=>{S.step++;render()}}
 function bindOpts(arr,i){document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{arr[i]=+b.dataset.i;document.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));$("#next").disabled=false})}
 function chat(){return `<div class="chat en">`+D.dlg.map(([w,t])=>w==="note"?`<div class="note">${esc(t)}</div>`:`<div class="b ${w==="Teacher"?"t":"f"}"><small>${w}</small>${esc(t)}</div>`).join("")+`</div>`}
-function secName(n){return n===4&&S.mode4==="alt"?"مواقف الحصة (بديل نصي)":SECN[n-1]}
+function secName(n){if(n===1&&S.mode1==="alt")return "فهم جمل الحصة (بديل نصي للصوت)";return n===4&&S.mode4==="alt"?"مواقف الحصة (بديل نصي)":SECN[n-1]}
+
 /* ---- screens ---- */
 function render(){stopSpeech();stopRec();window.scrollTo(0,0);const m=$("#main");const pb=$("#pbar");
 if(S.step<0){pb.style.display="none";return welcome(m)}
@@ -225,9 +364,51 @@ if(S.step>=STEPS.length){pb.style.display="none";return result(m)}
 pb.style.display="block";const st=STEPS[S.step];$("#pfill").style.width=(S.step/STEPS.length*100)+"%";
 $("#plabel").textContent=`القسم ${st.sec} من 4 · ${secName(st.sec)}`+(st.k==="dlg"?" · قراءة الحوار":` · سؤال ${st.i+1} من ${CNT[st.sec]}`);
 const last=S.step===STEPS.length-1;
-if(st.sec===1){const q=D.s1[st.i],left=2-S.plays[st.i];
-m.innerHTML=`<div class="card"><div style="text-align:center"><button class="btn gold big" id="play" ${left<=0?"disabled":""}>${left>0?"🔊 استمع للجملة":"انتهت مرتا الاستماع"}</button><div class="mut" id="cnt" style="margin-top:6px">متبقٍ: ${left} من 2</div></div><p class="q">ماذا قال المعلم؟ اختر المعنى الصحيح:</p>${mcq(q.o,S.a1[st.i])}${nav(S.a1[st.i]!==undefined,last)}</div>`;
-$("#play").onclick=()=>{if(S.plays[st.i]>=2||speaking)return;S.plays[st.i]++;const l=2-S.plays[st.i];$("#cnt").textContent=`متبقٍ: ${l} من 2`;if(l<=0){$("#play").disabled=true;$("#play").textContent="انتهت مرتا الاستماع"}say(q.t)};bindOpts(S.a1,st.i);bindNav()}
+
+if(st.sec===1){
+  const q=D.s1[st.i];
+  if(S.mode1==="alt"){
+    m.innerHTML=`<div class="card"><div class="warn" style="margin-top:0">📝 وضع البديل النصي مفعّل (لتعذّر تشغيل الصوت على هذا المتصفح). اقرأ الجملة واختر معناها الصحيح:</div><div class="sent en">${esc(q.t)}</div><p class="q">ما المعنى الصحيح لهذه الجملة؟</p>${mcq(q.o,S.a1[st.i])}${nav(S.a1[st.i]!==undefined,last)}</div>`;
+    bindOpts(S.a1,st.i);bindNav();
+    return;
+  }
+  const left=2-S.plays[st.i];
+  m.innerHTML=`<div class="card"><div style="text-align:center"><button class="btn gold big" id="play" ${left<=0?"disabled":""}>${left>0?"🔊 استمع للجملة":"انتهت مرتا الاستماع"}</button><div class="mut" id="cnt" style="margin-top:6px">متبقٍ: ${left} من 2 · (لا تُحتسب المحاولة إلا إذا اشتغل الصوت فعليًا)</div></div><div id="sndHelp" class="snd-err" style="display:${S.s1Err?"block":"none"}"><b>⚠️ لم يعمل الصوت على هذا المتصفح؟</b><br>إذا فتحت الاختبار من <b>واتساب أو فيسبوك</b>، فالمتصفح الداخلي قد يكتم الصوت. اضغط النقاط الثلاث (⋮) بالأعلى واختر <b>«الفتح في Chrome»</b> أو انسخ الرابط وافتحه في Chrome / Safari.<div class="snd-row"><button type="button" class="btn sm" id="copyL1">📋 نسخ رابط الاختبار</button><button type="button" class="btn sm pri" id="toAlt1">تعذّر الصوت تمامًا — إظهار الجملة كبديل نصي</button></div></div><p class="q">ماذا قال المعلم؟ اختر المعنى الصحيح:</p>${mcq(q.o,S.a1[st.i])}${nav(S.a1[st.i]!==undefined,last)}<div style="text-align:center;margin-top:10px"><button type="button" class="btn sm" id="cantHearBtn" style="font-size:.82rem">🔇 لا أسمع الصوت؟ اضغط هنا للحل</button></div></div>`;
+
+  const showHelp=()=>{S.s1Err=true;const h=$("#sndHelp");if(h)h.style.display="block"};
+  $("#cantHearBtn").onclick=showHelp;
+  $("#copyL1").onclick=copyLink;
+  $("#toAlt1").onclick=()=>{stopSpeech();S.mode1="alt";toast("تم التحويل للبديل النصي في القسم الأول");render()};
+
+  $("#play").onclick=()=>{
+    if(S.plays[st.i]>=2||speaking)return;
+    const pBtn=$("#play"),cntEl=$("#cnt");
+    pBtn.disabled=true;pBtn.textContent="⏳ جارٍ تشغيل الصوت...";
+    let counted=false;
+    playSmartAudio({
+      text:q.t,
+      localFile:`audio/pt-${st.i+1}.mp3`,
+      onStart:()=>{
+        if(!counted){counted=true;S.plays[st.i]++}
+        const l=2-S.plays[st.i];
+        if(cntEl)cntEl.textContent=`متبقٍ: ${l} من 2`;
+        if(pBtn)pBtn.textContent="🔊 جارٍ تشغيل الجملة... استمع جيدًا";
+      },
+      onEnd:()=>{
+        const l=2-S.plays[st.i];
+        if(cntEl)cntEl.textContent=`متبقٍ: ${l} من 2`;
+        if(pBtn){pBtn.disabled=l<=0;pBtn.textContent=l>0?"🔊 استمع للجملة مرة أخرى":"انتهت مرتا الاستماع"}
+      },
+      onFail:()=>{
+        const l=2-S.plays[st.i];
+        if(pBtn){pBtn.disabled=l<=0;pBtn.textContent="🔊 إعادة محاولة تشغيل الصوت"}
+        showHelp();
+        toast("⚠️ تعذّر تشغيل الصوت هنا — راجع الحلول بالأسفل أو افتح الرابط في Chrome.");
+      }
+    });
+  };
+  bindOpts(S.a1,st.i);bindNav();
+}
 else if(st.sec===2){const q=D.s2[st.i];
 m.innerHTML=`<div class="card">${q.s?`<div class="sent en">${esc(q.s)}</div>`:""}<p class="q">${esc(q.q)}</p>${mcq(q.o,S.a2[st.i],q.ltr)}${nav(S.a2[st.i]!==undefined,last)}</div>`;bindOpts(S.a2,st.i);bindNav()}
 else if(st.sec===3&&st.k==="dlg"){
@@ -240,27 +421,50 @@ m.innerHTML=`<div class="card"><p class="q">ماذا تقول لطالبك في 
 else{const i=st.i,r=S.sp[i];
 m.innerHTML=`<div class="card"><p class="q">🎤 اقرأ الجملة التالية بصوت واضح:</p><div class="sent en">${esc(D.sp[i])}</div><button class="btn gold big" id="rec" ${r.att>=2?"disabled":""}>🎤 ${r.att>=2?"انتهت المحاولات":"ابدأ التسجيل"}</button><div class="mut" id="att" style="text-align:center;margin-top:6px"></div><div id="rres"></div><div class="err" id="rerr"></div><div style="margin-top:10px"><button class="btn" id="skip" style="width:100%">تخطي هذه الجملة (0 درجة)</button><button class="btn" id="toalt" style="width:100%;margin-top:8px">الميكروفون لا يعمل لدي — الانتقال للبديل النصي</button></div>${nav(r.att>0,last)}</div>`;
 showRes(i);$("#rec").onclick=()=>record(i);$("#skip").onclick=()=>{r.att=Math.max(r.att,1);S.step++;render()};$("#toalt").onclick=()=>{stopRec();S.mode4="alt";S.aa=[];S.sp.forEach(x=>{x.att=0;x.best=null;x.tokens=null;x.ok=null});S.step=STEPS.findIndex(x=>x.sec===4);toast("تم التحويل إلى البديل النصي — ابدأ من السؤال الأول");render()};bindNav()}}
+
 function showRes(i){const r=S.sp[i];$("#att").textContent=`المحاولات: ${r.att} من 2`;$("#rres").innerHTML=r.tokens?`<div class="en" dir="ltr" style="font-size:1.15rem;margin:10px 0">${r.tokens.map((t,k)=>`<span class="w ${r.ok[k]?"g":"r"}">${esc(t)}</span>`).join(" ")}</div><p><b>أعلى دقة: ${r.best}%</b> — درجة الجملة: ${Math.round(r.best/100*6)} من 6${r.att<2?" (يمكنك محاولة أخرى لتحسين النتيجة)":""}</p>`:""}
+
 function record(i){const r=S.sp[i];if(r.att>=2||recording)return;if(!SR){$("#rerr").textContent="متصفحك لا يدعم التسجيل الصوتي. استخدم زر البديل النصي.";return}
 stopSpeech();stopRec();const rc=new SR();activeRec=rc;rc.lang=accent==="UK"?"en-GB":"en-US";rc.interimResults=false;rc.maxAlternatives=3;recording=true;$("#rerr").textContent="";$("#rec").disabled=true;$("#rec").innerHTML='<span class="rec"></span>جارٍ الاستماع… تحدّث الآن';let got=false;
 rc.onresult=e=>{got=true;let best=null;for(let k=0;k<e.results[0].length;k++){const ev=evaluate(D.sp[i],e.results[0][k].transcript);if(!best||ev.pct>best.pct)best=ev}r.att++;if(r.best===null||best.pct>=r.best){r.best=best.pct;r.tokens=best.tokens;r.ok=best.ok}};
 rc.onerror=e=>{const er=e.error;$("#rerr").textContent=(er==="not-allowed"||er==="service-not-allowed")?"لم يُسمح باستخدام الميكروفون. فعّل الإذن من إعدادات المتصفح، أو انتقل للبديل النصي بالأسفل.":er==="no-speech"?"لم أسمع صوتاً. اقترب من الميكروفون وحاول مجدداً (لم تُحتسب المحاولة).":er==="network"?"يتطلب التسجيل اتصالاً بالإنترنت. تحقق من الاتصال أو استخدم البديل النصي.":"تعذّر التسجيل. حاول مرة أخرى أو استخدم البديل النصي."};
 rc.onend=()=>{if(activeRec===rc)activeRec=null;recording=false;if(S.step<0||S.step>=STEPS.length||STEPS[S.step].sec!==4||STEPS[S.step].i!==i||S.mode4!=="mic")return;const b=$("#rec");if(!b)return;b.disabled=r.att>=2;b.innerHTML="🎤 "+(r.att>=2?"انتهت المحاولات":"ابدأ التسجيل");showRes(i);$("#next").disabled=!(r.att>0)};
 try{rc.start()}catch(x){activeRec=null;recording=false;$("#rec").disabled=false;$("#rec").innerHTML="🎤 ابدأ التسجيل";$("#rerr").textContent="تعذّر بدء التسجيل."}}
+
 function welcome(m){
-m.innerHTML=`<div class="hero">${logoHTML("lg")}<h2>اختبار تحديد المستوى</h2><p>للغة الإنجليزية لمعلمي القرآن واللغة العربية أونلاين</p></div><div class="card"><div class="info"><div>⏱️ 6–8 دقائق</div><div>🎯 4 مهارات عملية</div><div>💯 الدرجة من 100%</div><div>✅ التأهّل: 70% فأكثر</div></div><p class="mut">أسئلة من واقع حصة القرآن والعربية أونلاين: استماع، قراءة، فهم حوار حقيقي، ثم نطق بالمايكروفون. استخدم سماعة أو مكاناً هادئاً.</p><label for="nm">الاسم الكامل (إلزامي)</label><input type="text" id="nm" autocomplete="name" placeholder="اكتب اسمك الكامل" value="${esc(S.name)}"><label for="lv">كيف تقيّم مستواك الحالي؟ (اختياري)</label><select id="lv">${["","مبتدئ","ضعيف","متوسط","جيد"].map(v=>`<option value="${v}" ${S.level===v?"selected":""}>${v||"— اختر —"}</option>`).join("")}</select><div class="err" id="werr"></div><button class="btn pri big" id="go" style="margin-top:8px">ابدأ اختبار تحديد المستوى الآن</button></div>`;
+const inAppHtml=IS_INAPP?`<div class="inapp-warn">⚠️ <b>تنبيه مهم:</b> يبدو أنك فتحت الاختبار من داخل متصفح تطبيق (مثل واتساب أو فيسبوك)، وهذا قد يمنع الصوت أو الميكروفون. للأداء الأفضل اضغط النقاط الثلاث (⋮) بالأعلى واختر <b>«الفتح في Chrome»</b> أو انسخ الرابط:<div class="snd-row"><button type="button" class="btn sm" id="copyTop">📋 نسخ رابط الاختبار</button></div></div>`:"";
+m.innerHTML=`<div class="hero">${logoHTML("lg")}<h2>اختبار تحديد المستوى</h2><p>للغة الإنجليزية لمعلمي القرآن واللغة العربية أونلاين</p></div>${inAppHtml}<div class="card"><div class="info"><div>⏱️ 6–8 دقائق</div><div>🎯 4 مهارات عملية</div><div>💯 الدرجة من 100%</div><div>✅ التأهّل: 70% فأكثر</div></div><p class="mut">أسئلة من واقع حصة القرآن والعربية أونلاين: استماع، قراءة، فهم حوار حقيقي، ثم نطق بالمايكروفون. استخدم سماعة أو مكاناً هادئاً.</p><div class="snd-box"><button type="button" class="btn gold sm" id="testSndBtn">🔊 اختبر الصوت الآن قبل البدء</button><div class="mut" id="testSndMsg">اضغط للتأكد أن صوت جهازك يعمل بوضوح قبل دخول قسم الاستماع.</div><div class="snd-row" id="testSndConfirm" style="display:none"><button type="button" class="btn sm pri" id="sndOkBtn">✅ نعم، سمعت الصوت بوضوح</button><button type="button" class="btn sm" id="sndNoBtn">🔇 لم أسمع شيئاً</button></div><div id="testSndFix" class="snd-err" style="display:none"><b>كيف تحل مشكلة الصوت في 10 ثوانٍ؟</b><br>1) ارفع <b>صوت الوسائط (Media Volume)</b> وتأكد أن الهاتف ليس على وضع الصامت (خاصة في الآيفون).<br>2) إذا فتحت الرابط من واتساب، اضغط النقاط الثلاث (⋮) بالأعلى واختر <b>الفتح في Chrome / Safari</b>.<div class="snd-row"><button type="button" class="btn sm" id="copyFix">📋 نسخ الرابط للفتح في Chrome</button></div></div></div><label for="nm">الاسم الكامل (إلزامي)</label><input type="text" id="nm" autocomplete="name" placeholder="اكتب اسمك الكامل" value="${esc(S.name)}"><label for="lv">كيف تقيّم مستواك الحالي؟ (اختياري)</label><select id="lv">${["","مبتدئ","ضعيف","متوسط","جيد"].map(v=>`<option value="${v}" ${S.level===v?"selected":""}>${v||"— اختر —"}</option>`).join("")}</select><div class="err" id="werr"></div><button class="btn pri big" id="go" style="margin-top:8px">ابدأ اختبار تحديد المستوى الآن</button></div>`;
+
+if($("#copyTop"))$("#copyTop").onclick=copyLink;
+$("#copyFix").onclick=copyLink;
+$("#sndOkBtn").onclick=()=>{S.sndTested=true;$("#testSndConfirm").style.display="none";$("#testSndFix").style.display="none";$("#testSndMsg").innerHTML='<b style="color:var(--ok)">✅ ممتاز! الصوت يعمل لديك بنجاح — يمكنك البدء الآن.</b>'};
+$("#sndNoBtn").onclick=()=>{S.sndTested=false;$("#testSndFix").style.display="block"};
+$("#testSndBtn").onclick=()=>{
+  const b=$("#testSndBtn"),msg=$("#testSndMsg");
+  b.disabled=true;b.textContent="⏳ جارٍ اختبار الصوت...";
+  playBeep();
+  playSmartAudio({
+    text:"Hello! Welcome to Al-Sajid Academy. Can you hear me clearly?",
+    localFile:null,
+    onStart:()=>{b.textContent="🔊 جارٍ التشغيل..."},
+    onEnd:()=>{b.disabled=false;b.textContent="🔊 إعادة اختبار الصوت";msg.textContent="هل سمعت الجملة الإنجليزية بوضوح؟";$("#testSndConfirm").style.display="flex"},
+    onFail:()=>{b.disabled=false;b.textContent="🔊 إعادة محاولة اختبار الصوت";msg.textContent="تعذّر تشغيل الصوت الآلي على هذا المتصفح.";$("#testSndFix").style.display="block"}
+  });
+};
 $("#go").onclick=()=>{S.name=$("#nm").value.trim();S.level=$("#lv").value;if(S.name.length<2){$("#werr").textContent="يرجى كتابة اسمك الكامل للبدء.";$("#nm").focus();return}S.step=0;render()}}
+
 function calc(){let s1=0,s2=0,s3=0,s4=0;D.s1.forEach((q,i)=>{if(S.a1[i]===q.a)s1+=5});D.s2.forEach((q,i)=>{if(S.a2[i]===q.a)s2+=5});D.s3.forEach((q,i)=>{if(S.a3[i]===q.a)s3+=5});
 if(S.mode4==="mic")S.sp.forEach(r=>{if(r.best!==null)s4+=Math.round(r.best/100*6)});else D.alt.forEach((q,i)=>{if(S.aa[i]===q.a)s4+=6});return{s1,s2,s3,s4,total:s1+s2+s3+s4}}
-function result(m){const c=calc(),alt=S.mode4==="alt",names=["الاستماع","القراءة وفهم المواقف","فهم الحوار",alt?"التعبير في مواقف الحصة":"النطق"],vals=[c.s1,c.s2,c.s3,c.s4],mx=[20,25,25,30];
+
+function result(m){const c=calc(),alt1=S.mode1==="alt",alt=S.mode4==="alt",names=[alt1?"الاستماع (بديل نصي)":"الاستماع","القراءة وفهم المواقف","فهم الحوار",alt?"التعبير في مواقف الحصة":"النطق"],vals=[c.s1,c.s2,c.s3,c.s4],mx=[20,25,25,30];
 let wi=0;vals.forEach((v,i)=>{if(v/mx[i]<vals[wi]/mx[wi])wi=i});const weak=names[wi];
 const dact=Math.round(c.s3/25*100),diff=S.dself-dact,cmp=Math.abs(diff)<=15?"تقديرك قريب من أدائك الفعلي.":diff>0?"تقديرك لنفسك أعلى من أدائك الفعلي في الحوار؛ ركّز على الفهم التفصيلي.":"أداؤك الفعلي أفضل من تقديرك لنفسك — ثق بمستواك!";
 let rec;if(c.total>=70)rec="مبارك! مستواك مؤهّل للانضمام مباشرةً إلى البرامج التأهيلية (المعلم المستقل / المعلم الرقمي المحترف / إعداد معلمي القاعدة البغدادية).";else if(c.total>=50)rec=`أنت قريب جداً من الجاهزية! نرشّح لك تقوية سريعة عبر كورس الـ 500 جملة أولاً للتركيز على تقوية مهارة: ${weak}.`;else rec="ننصحك بشدة بالبدء بكورس الـ 500 جملة التفاعلي لتأسيس لغة الحصة العملية أولاً قبل الالتحاق بالبرامج التدريبية.";
-const msg=["*نتيجة اختبار تحديد المستوى — أكاديمية الساجد*","الاسم: "+S.name,"التقييم المبدئي: "+(S.level||"لم يحدد"),"الدرجة الكلية: "+c.total+"%","- الاستماع: "+c.s1+"/20","- القراءة: "+c.s2+"/25","- الحوار: "+c.s3+"/25","- "+(alt?"المواقف (بديل نصي)":"النطق")+": "+c.s4+"/30","التقييم الذاتي لفهم الحوار: "+S.dself+"% (الدرجة الفعلية: "+dact+"%)","القسم الرابع: "+(alt?"البديل النصي (لم يتوفر الميكروفون) — سأرسل لكم رسالة صوتية قصيرة (20 ثانية) الآن لتقييم نطقي.":"اختبار النطق بالمايكروفون"),"التوصية: "+rec].join("\n");
+const msg=["*نتيجة اختبار تحديد المستوى — أكاديمية الساجد*","الاسم: "+S.name,"التقييم المبدئي: "+(S.level||"لم يحدد"),"الدرجة الكلية: "+c.total+"%","- "+(alt1?"الاستماع (بديل نصي لتعذّر الصوت)":"الاستماع")+": "+c.s1+"/20","- القراءة: "+c.s2+"/25","- الحوار: "+c.s3+"/25","- "+(alt?"المواقف (بديل نصي)":"النطق")+": "+c.s4+"/30","التقييم الذاتي لفهم الحوار: "+S.dself+"% (الدرجة الفعلية: "+dact+"%)","القسم الرابع: "+(alt?"البديل النصي (لم يتوفر الميكروفون) — سأرسل لكم رسالة صوتية قصيرة (20 ثانية) الآن لتقييم نطقي.":"اختبار النطق بالمايكروفون"),"التوصية: "+rec].join("\n");
 const bars=names.map((n,i)=>{const p=Math.round(vals[i]/mx[i]*100);return `<div class="bar"><div class="bl"><span>${n}</span><b>${vals[i]}/${mx[i]}</b></div><div class="tr"><i style="width:${p}%"></i></div></div>`}).join("");
 let rv="";D.s1.forEach((q,i)=>rv+=rvRow("استماع "+(i+1),q.o[S.a1[i]],q.o[q.a],S.a1[i]===q.a,q.t));D.s2.forEach((q,i)=>rv+=rvRow("قراءة "+(i+1),q.o[S.a2[i]],q.o[q.a],S.a2[i]===q.a,q.s||q.q,q.ltr));D.s3.forEach((q,i)=>rv+=rvRow("حوار "+(i+1),q.o[S.a3[i]],q.o[q.a],S.a3[i]===q.a,q.q));
 if(alt)D.alt.forEach((q,i)=>rv+=rvRow("موقف "+(i+1),q.o[S.aa[i]],q.o[q.a],S.aa[i]===q.a,q.q,true));else S.sp.forEach((r,i)=>rv+=`<div class="rv"><b>نطق ${i+1}:</b> <span class="en">${esc(D.sp[i])}</span><br>أعلى دقة: ${r.best===null?"لم تُسجَّل":r.best+"%"} — الدرجة: ${r.best===null?0:Math.round(r.best/100*6)}/6</div>`);
-m.innerHTML=`<div class="card" style="text-align:center">${logoHTML("lg")}<h2 style="margin:8px 0 0">${esc(S.name)}</h2><div class="mut">نتيجة اختبار تحديد المستوى</div><div class="circle" style="--p:${c.total}%"><div>${c.total}%<small>الدرجة الكلية</small></div></div></div><div class="rec-box">${esc(rec)}</div><div class="card" style="margin-top:14px"><b>تفصيل الأقسام</b>${bars}<p class="mut">تقييمك الذاتي لفهم الحوار: <b>${S.dself}%</b> — الدرجة الفعلية: <b>${dact}%</b>. ${cmp}</p></div>${alt?`<div class="warn">⚠️ استخدمتَ البديل النصي في القسم الرابع، لذلك لم يُقاس نطقك آلياً. يرجى إرسال رسالة صوتية قصيرة (20 ثانية) للأكاديمية مع نتيجتك.</div>`:""}<a class="btn wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/201091102946?text=${encodeURIComponent(msg)}">💬 إرسال نتيجتي لأكاديمية الساجد عبر واتساب</a><details><summary>📋 مراجعة إجاباتي والتصحيح</summary><div>${rv}</div></details><div class="nav"><button class="btn" id="again">🔄 إعادة الاختبار</button><a class="btn pri" href="index.html" style="text-align:center;text-decoration:none">العودة لصفحة الدورات</a></div>`;
+m.innerHTML=`<div class="card" style="text-align:center">${logoHTML("lg")}<h2 style="margin:8px 0 0">${esc(S.name)}</h2><div class="mut">نتيجة اختبار تحديد المستوى</div><div class="circle" style="--p:${c.total}%"><div>${c.total}%<small>الدرجة الكلية</small></div></div></div><div class="rec-box">${esc(rec)}</div><div class="card" style="margin-top:14px"><b>تفصيل الأقسام</b>${bars}<p class="mut">تقييمك الذاتي لفهم الحوار: <b>${S.dself}%</b> — الدرجة الفعلية: <b>${dact}%</b>. ${cmp}</p></div>${alt1?`<div class="warn">⚠️ استخدمتَ البديل النصي في القسم الأول لتعذّر الصوت على متصفحك.</div>`:""}${alt?`<div class="warn">⚠️ استخدمتَ البديل النصي في القسم الرابع، لذلك لم يُقاس نطقك آلياً. يرجى إرسال رسالة صوتية قصيرة (20 ثانية) للأكاديمية مع نتيجتك.</div>`:""}<a class="btn wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/201091102946?text=${encodeURIComponent(msg)}">💬 إرسال نتيجتي لأكاديمية الساجد عبر واتساب</a><details><summary>📋 مراجعة إجاباتي والتصحيح</summary><div>${rv}</div></details><div class="nav"><button class="btn" id="again">🔄 إعادة الاختبار</button><a class="btn pri" href="index.html" style="text-align:center;text-decoration:none">العودة لصفحة الدورات</a></div>`;
 $("#again").onclick=()=>{fresh();render()}}
 function rvRow(l,mine,right,ok,ctx,ltr){const f=t=>`<span${ltr?' class="en"':""}>${esc(t??"لم تُجب")}</span>`;const isEn=/^[A-Za-z]/.test(ctx||"");return `<div class="rv"><b>${l}</b> ${ok?'<span class="ok">✓ صحيحة</span>':'<span class="no">✗ خاطئة</span>'}<br><span class="mut${isEn?" en":""}"${isEn?' dir="ltr"':""}>${esc(ctx||"")}</span><br>إجابتك: ${f(mine)}${ok?"":`<br>الصحيح: ${f(right)}`}</div>`}
 /* ---- boot ---- */
