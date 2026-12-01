@@ -414,7 +414,7 @@ function workspace(a,f){const S=secOf(view.s),it=S.items,n=it.length,fl=view.f||
  wire();const el=$('#sent');const tvb=$('#togVid');if(tvb){tvb.onclick=()=>{if(mountedVidSec===S.id){syncVideoHost(null);updateVidToggleBtn(S.id)}else{stopAll();syncVideoHost(S.id);updateVidToggleBtn(S.id);const h=$('#vidHost');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}}};
  a.querySelectorAll('.idx button').forEach(b=>b.onclick=()=>go({t:'sec',s:S.id,i:+b.dataset.j,f:fl}));
  a.querySelectorAll('.seg button[data-m]').forEach(b=>b.onclick=()=>{cfg.pro=b.dataset.m==='1';saveCfg();render()});
- (navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>toast('تم النسخ')).catch(()=>toast('تعذّر النسخ'))});
+
  $('#fv').onclick=()=>{favs.has(k)?favs.delete(k):favs.add(k);LS.s('favs',[...favs]);render()};
  $('#rc').onclick=()=>{cfg.recall=!cfg.recall;saveCfg();revealed=false;render()};
  $('#tg')&&($('#tg').onclick=()=>{cfg.tr=!cfg.tr;saveCfg();$('#ar').style.display=cfg.tr?'':'none'});
