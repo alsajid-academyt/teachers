@@ -71,7 +71,7 @@ summary{padding:12px 14px;cursor:pointer;font-weight:700}details div.b{padding:0
 button.act.pri{background:var(--primary-light);color:#fff}button:disabled{opacity:.4;cursor:default}
 .rs{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0}.printonly{display:none}
 :root[data-theme=dark] .contact{background:linear-gradient(135deg,#0E291B,#091E13);color:#F5F3EC;border-color:#C6952B}
-@media print{:root,:root[data-theme=dark]{--bg:#fff;--card:#fff;--ink:#000;--mut:#444;--line:#ccc}header,.foot,.noprint,button,.modal{display:none!important}body{background:#fff!important;color:#000!important;padding:0}.printonly{display:block}.panel{break-inside:avoid;box-shadow:none;background:#fff}.rs{break-inside:avoid}}
+@media print{body>*{display:none!important}body:after{content:"محتوى محمي — أكاديمية الساجد (النسخ والطباعة غير مسموح بها)";display:block;padding:40px;font-family:Cairo,sans-serif;font-size:18px;text-align:center;color:#0F4C29}}
 
 body.locked{padding-bottom:0}
 body.locked header,body.locked main,body.locked #vidHost,body.locked #foot,body.locked #modal{display:none!important}
@@ -114,6 +114,39 @@ body.locked #gate{display:flex}
 .vpill{font-size:.73rem;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
 .vpill.on{background:var(--hl);color:var(--pri);border:1px solid var(--gold)}
 .vpill.soon{background:var(--bg);color:var(--mut);border:1px dashed var(--line)}
+
+.mode-tabs{display:flex;gap:8px;margin:10px 0 12px;flex-wrap:wrap}
+.mode-tabs button{flex:1;min-width:170px;padding:10px 14px;font-weight:800;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);transition:.2s}
+.mode-tabs button.act{background:linear-gradient(135deg,#09321A,#17693B);color:#fff;border-color:#C6952B;box-shadow:0 4px 14px rgba(15,76,41,.2)}
+.sheet-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px}
+.sheet-page{background:var(--card);border:1.5px solid var(--line);border-top:5px solid #C6952B;border-radius:18px;padding:20px 22px 16px;margin-bottom:18px;box-shadow:0 8px 24px rgba(15,76,41,.08);position:relative}
+.sheet-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap}
+.sheet-hd .sh-brand{display:flex;align-items:center;gap:10px}
+.sheet-hd .sh-brand img{width:38px;height:38px;border-radius:50%;border:1.5px solid #C6952B;object-fit:cover;background:#FAF9F4}
+.sheet-hd h3{margin:0;font-size:1.05rem;color:var(--pri);line-height:1.35}
+.sheet-hd small{display:block;color:var(--mut);font-size:.8rem}
+.sheet-pg-badge{background:var(--hl);color:var(--pri);border:1px solid #C6952B;border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:800;white-space:nowrap}
+.sheet-row{display:flex;align-items:flex-start;gap:10px;padding:10px 8px;border-bottom:1px dashed var(--line);transition:background .15s}
+.sheet-row:last-of-type{border-bottom:0}
+.sheet-row:hover{background:var(--bg);border-radius:10px}
+.sheet-row.is-done{background:rgba(22,163,74,.06);border-radius:10px}
+.sh-num{min-width:30px;height:30px;border-radius:9px;background:var(--hl);color:var(--pri);border:1px solid rgba(198,149,43,.45);display:grid;place-items:center;font-weight:800;font-size:.84rem;flex:none;margin-top:2px}
+.sheet-row.is-done .sh-num{background:var(--ok);color:#fff;border-color:var(--ok)}
+.sh-body{flex:1;min-width:0}
+.sh-en{font-family:'Plus Jakarta Sans',Inter,Arial,sans-serif;direction:ltr;text-align:left;font-weight:700;font-size:1.06rem;color:var(--ink);line-height:1.45;margin-bottom:3px}
+.sh-en .w.hl{background:var(--hl);border-bottom:2px solid #C6952B;border-radius:4px;padding:0 2px}
+.sh-ar{font-size:.95rem;color:var(--mut);line-height:1.55}
+.sh-pron{font-size:.82rem;color:var(--pri);margin-top:4px;background:var(--bg);display:inline-block;padding:2px 9px;border-radius:8px;border:1px solid var(--line)}
+.sh-acts{display:flex;gap:5px;flex:none;align-items:center}
+.sh-acts button{padding:5px 9px;font-size:.84rem;border-radius:9px}
+.sh-acts button.d-on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.sheet-ft{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:.78rem;color:var(--mut)}
+@media(max-width:600px){.sheet-page{padding:14px 12px}.sheet-row{flex-wrap:wrap}.sh-acts{width:100%;justify-content:flex-end;margin-top:4px}}
+@media print{.sheet-page{border:1px solid #bbb;border-top:4px solid #C6952B;box-shadow:none;border-radius:8px;padding:14px 16px;margin:0 0 12px;page-break-after:always;break-after:page}.sheet-page:last-of-type{page-break-after:auto;break-after:auto}.sheet-row{break-inside:avoid;page-break-inside:avoid;padding:7px 4px}.sh-acts,.mode-tabs,.sheet-bar,.vid-bar,.vid-soon-bar,.prog,.top{display:none!important}.sh-pron{background:#f7f7f7;border-color:#ddd}}
+
+body:not(.locked) main,body:not(.locked) #vidHost,body:not(.locked) #foot,body:not(.locked) #modal{-webkit-user-select:none!important;-moz-user-select:none!important;-ms-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+.wm-layer{position:fixed;inset:0;pointer-events:none;z-index:12;opacity:.055;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;align-items:center;justify-items:center;transform:rotate(-22deg) scale(1.2);overflow:hidden}
+.wm-layer span{font-weight:900;font-size:1rem;color:var(--pri);white-space:nowrap}
 </style>
   <meta property="og:image" content="https://alsajid-academyt.github.io/teachers/logo.jpg">
 <meta property="og:image:secure_url" content="https://alsajid-academyt.github.io/teachers/logo.jpg">
@@ -141,7 +174,7 @@ body.locked #gate{display:flex}
     <div class="g-foot">
       <div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px;text-align:right;font-size:.86rem;line-height:1.85;color:var(--ink)">
         <strong style="color:var(--pri);display:block;margin-bottom:4px">ماذا يتضمن دليل 500 جملة عملية؟</strong>
-        • 12 موقفًا مرتبة حسب تسلسل حصة القرآن واللغة العربية أونلاين + محاضرات فيديو مشروحة للأبواب العشرة الأساسية.<br>
+        • 12 موقفًا مرتبة حسب تسلسل حصة القرآن واللغة العربية أونلاين + محاضرات فيديو مشروحة + أوراق كتيّب جاهزة للطباعة لكل محاضرة.<br>
         • نطق صوتي واضح باللكنتين الأمريكية والبريطانية مع سرعة بطيئة وتكرار.<br>
         • تفكيك كل جملة مع بدائل تناسب الطفل والشاب وولي الأمر.<br>
         • وضع اختبار النطق الفوري بالمايكروفون + ورقة إنقاذ الحصة المباشرة.
@@ -157,7 +190,7 @@ body.locked #gate{display:flex}
 <input id="q" type="search" placeholder="🔍 ابحث في الجمل بالعربية أو الإنجليزية…" aria-label="بحث">
 <button id="bRes">⚡ إنقاذ الحصة</button><button id="bFav">⭐ المفضلة</button><button id="bSet">⚙️ الإعدادات</button><button onclick="location.href='index.html'">🏠 الرئيسية</button>
 </header><div id="vidHost" class="noprint"></div><main id="app"></main>
-<div id="foot"></div>
+<div id="foot"></div><div class="wm-layer" id="wmLayer" aria-hidden="true"></div>
 <div class="modal" id="modal"><div class="box" id="box"></div></div>
 <script>
 const AUTH_URL = "https://script.google.com/macros/s/AKfycbxmY71pCNJldWr8zj_W5zCCkS3OFp0GwZA3izKeyUx7bJ-X5I9Et2DrAuVSJ_JO3NGwBw/exec";
@@ -224,7 +257,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 /* ---------- storage ---------- */
 const LS={g(k,d){try{const v=localStorage.getItem('alsajid:'+k);return v?JSON.parse(v):d}catch(e){return d}},s(k,v){try{localStorage.setItem('alsajid:'+k,JSON.stringify(v))}catch(e){}}};
 let done=new Set(LS.g('done',[])),favs=new Set(LS.g('favs',[]));
-let cfg=Object.assign({theme:'light',accent:'US',rate:0.85,voice:'',pro:false,tr:true,api:'',key:''},LS.g('cfg',{}));
+let cfg=Object.assign({theme:'light',accent:'US',rate:0.85,voice:'',pro:false,tr:true,showPron:true,api:'',key:''},LS.g('cfg',{}));
 const saveCfg=()=>LS.s('cfg',cfg);
 document.documentElement.dataset.theme=cfg.theme;
 /* ---------- data ---------- */
@@ -289,24 +322,84 @@ function home(a){const tot=allItems().length,d=[...done].filter(k=>allItems().so
  $('#im').onclick=()=>pickJSON(o=>{done=new Set(o.done||[]);favs=new Set(o.favs||[]);LS.s('done',[...done]);LS.s('favs',[...favs]);render();toast('تمت استعادة التقدّم')});
  $('#rs').onclick=()=>{if(confirm('هل تريد مسح كل التقدّم والمفضلة؟')){done.clear();favs.clear();LS.s('done',[]);LS.s('favs',[]);render()}}}
 const passF=(v,sid,y)=>v==='all'||(v==='todo'&&!done.has(key(sid,y.id)))||(v==='fav'&&favs.has(key(sid,y.id)));
-function workspace(a,f){const S=secOf(view.s),it=S.items,n=it.length,fl=view.f||'all';
+function renderBookletSheets(a,f,S,flt,fl,head,FB,vidBar,modeTabs){
+  const it=S.items,PER_PAGE=15,pages=[];
+  for(let p=0;p<flt.length;p+=PER_PAGE)pages.push(flt.slice(p,p+PER_PAGE));
+  const secTitle=SECS[S.id-1]?SECS[S.id-1][0]:('الباب '+S.id);
+  const bar=`<div class="sheet-bar noprint">
+    <div class="seg"><button data-bm="0" class="${cfg.pro?'':'act'}">النسخة المختصرة</button><button data-bm="1" class="${cfg.pro?'act':''}">النسخة الاحترافية</button></div>
+    <div class="tools" style="margin:0">
+      <button type="button" id="togPron">${cfg.showPron?'🗣️ إخفاء النطق':'🗣️ إظهار النطق'}</button>
+      
+    </div>
+  </div>`;
+  const pagesHtml=pages.map((idxs,pi)=>{
+    const rows=idxs.map(j=>{
+      const x=it[j],k=key(S.id,x.id),isD=done.has(k);
+      const txt=(cfg.pro&&x.pro)?x.pro:x.en;
+      return `<div class="sheet-row ${isD?'is-done':''}" data-rj="${j}">
+        <div class="sh-num">${j+1}</div>
+        <div class="sh-body">
+          <div class="sh-en" dir="ltr">${wordsHTML(txt)}</div>
+          <div class="sh-ar">${esc(x.ar)}</div>
+          ${(cfg.showPron&&x.pron)?`<div class="sh-pron">🗣️ <span class="en">${esc(x.pron)}</span></div>`:''}
+        </div>
+        <div class="sh-acts noprint">
+          <button type="button" data-sp="${j}" title="استمع للجملة">🔊</button>
+          <button type="button" data-op="${j}" title="فتح للتدريب والاختبار">🎯</button>
+          <button type="button" data-dn="${j}" class="${isD?'d-on':''}" title="تحديد كمكتمل">✓</button>
+        </div>
+      </div>`;
+    }).join('');
+    return `<section class="sheet-page">
+      <div class="sheet-hd">
+        <div class="sh-brand">
+          <img src="${LOGO}" alt="أكاديمية الساجد">
+          <div><h3>كتيّب الباب ${S.id}: ${esc(secTitle)}</h3><small>أكاديمية الساجد | Al-Sajid Academy — كورس أهم 500 جملة إنجليزية</small></div>
+        </div>
+        <span class="sheet-pg-badge">ورقة ${pi+1} من ${pages.length}</span>
+      </div>
+      ${rows}
+      <div class="sheet-ft">
+        <span>إعداد وإشراف الأستاذ ياسر عبد الستار · alsajidacademy.com</span>
+        <span>الباب ${S.id} · صفحة ${pi+1} / ${pages.length}</span>
+      </div>
+    </section>`;
+  }).join('');
+  a.innerHTML=head+vidBar+modeTabs+FB+bar+(pages.length?pagesHtml:`<div class="panel" style="text-align:center">لا توجد جمل مطابقة لهذا الفلتر حاليًا.</div>`);
+  f.innerHTML='';
+  $('#back').onclick=()=>go({t:'home'});
+  a.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>go({t:'sec',s:S.id,i:view.i,f:b.dataset.f,m:'sheets'}));
+  a.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>go({t:'sec',s:S.id,i:view.i,f:fl,m:b.dataset.mode}));
+  a.querySelectorAll('[data-bm]').forEach(b=>b.onclick=()=>{cfg.pro=b.dataset.bm==='1';saveCfg();render()});
+  const tvb=$('#togVid');
+  if(tvb){tvb.onclick=()=>{if(mountedVidSec===S.id){syncVideoHost(null);updateVidToggleBtn(S.id)}else{stopAll();syncVideoHost(S.id);updateVidToggleBtn(S.id);const h=$('#vidHost');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}}}
+  $('#togPron').onclick=()=>{cfg.showPron=!cfg.showPron;saveCfg();render()};
+  $('#printSheetBtn').onclick=()=>window.print();
+  a.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{const x=it[+b.dataset.sp];const txt=(cfg.pro&&x.pro)?x.pro:x.en;say(x.spoken||txt)});
+  a.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>go({t:'sec',s:S.id,i:+b.dataset.op,f:fl,m:'cards'}));
+  a.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>{const x=it[+b.dataset.dn],k=key(S.id,x.id);done.has(k)?done.delete(k):done.add(k);LS.s('done',[...done]);render()});
+}
+function workspace(a,f){const S=secOf(view.s),it=S.items,n=it.length,fl=view.f||'all',mode=view.m||'cards';
  const flt=[];it.forEach((y,j)=>{if(passF(fl,S.id,y))flt.push(j)});
  const i=Math.max(0,Math.min(view.i,n-1));
- const FB=`<div class="tools"><div class="seg">${[['all','الكل'],['todo','غير مكتمل'],['fav','المفضلة']].map(([v,l])=>`<button data-f="${v}" class="${fl===v?'act':''}">${l}</button>`).join('')}</div></div>`;
+ const FB=`<div class="tools noprint"><div class="seg">${[['all','الكل'],['todo','غير مكتمل'],['fav','المفضلة']].map(([v,l])=>`<button data-f="${v}" class="${fl===v?'act':''}">${l}</button>`).join('')}</div></div>`;
  const pos=flt.indexOf(i)+1;
- const head=`<div class="top"><button id="back">← العودة للمواقف</button><b>${S.id}. ${esc(SECS[S.id-1][0])}</b><span>جملة <span class="en">${pos||'—'}</span> من <span class="en">${flt.length}</span></span></div>`;
- const wire=()=>{$('#back').onclick=()=>go({t:'home'});a.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const v=b.dataset.f,L=it.map((y,j)=>j).filter(j=>passF(v,S.id,it[j]));const ni=L.find(j=>j>=i)??L[0]??i;go({t:'sec',s:S.id,i:ni,f:v})})};
- if(!flt.length){a.innerHTML=head+FB+`<div class="panel" style="text-align:center">${fl==='fav'?'لا توجد جمل مفضلة في هذا الموقف بعد ⭐':'ما شاء الله! أتممت كل جمل هذا الموقف 🌟'}<br><small style="color:var(--mut)">جرّب قائمة «الكل» للمراجعة.</small></div>`;f.innerHTML='';wire();return}
+ const head=`<div class="top noprint"><button id="back">← العودة للمواقف</button><b>${S.id}. ${esc(SECS[S.id-1][0])}</b><span>${mode==='sheets'?`إجمالي <span class="en">${flt.length}</span> جملة`:`جملة <span class="en">${pos||'—'}</span> من <span class="en">${flt.length}</span>`}</span></div>`;
+ const vidBar=S.id<=10?(SEC_VIDEOS[S.id]?`<div class="vid-bar noprint"><div class="vb-txt"><b>🎬 محاضرة شرح الباب ${S.id} بالفيديو</b><small>شاهد الشرح العملي — ويبقى الفيديو مفتوحًا أثناء تصفحك لأوراق الكتيّب أو التدريب.</small></div><button type="button" id="togVid" class="${mountedVidSec===S.id?'':'pri'}">${mountedVidSec===S.id?'⏹️ إغلاق فيديو الشرح':'🎬 تشغيل فيديو الشرح'}</button></div>`:`<div class="vid-soon-bar noprint">⏳ محاضرة الفيديو الخاصة بالباب ${S.id} جارٍ رفعها وإضافتها قريبًا داخل البوابة.</div>`):'';
+ const modeTabs=`<div class="mode-tabs noprint"><button type="button" data-mode="cards" class="${mode==='cards'?'act':''}">🎯 التدريب التفاعلي (جملة بجملة)</button><button type="button" data-mode="sheets" class="${mode==='sheets'?'act':''}">📖 كتيّب وأوراق المحاضرة (${n} جملة)</button></div>`;
+ if(mode==='sheets'){renderBookletSheets(a,f,S,flt,fl,head,FB,vidBar,modeTabs);return}
+ const wire=()=>{$('#back').onclick=()=>go({t:'home'});a.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>go({t:'sec',s:S.id,i:i,f:fl,m:b.dataset.mode}));a.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const v=b.dataset.f,L=it.map((y,j)=>j).filter(j=>passF(v,S.id,it[j]));const ni=L.find(j=>j>=i)??L[0]??i;go({t:'sec',s:S.id,i:ni,f:v,m:'cards'})})};
+ if(!flt.length){a.innerHTML=head+vidBar+modeTabs+FB+`<div class="panel" style="text-align:center">${fl==='fav'?'لا توجد جمل مفضلة في هذا الموقف بعد ⭐':'ما شاء الله! أتممت كل جمل هذا الموقف 🌟'}<br><small style="color:var(--mut)">جرّب قائمة «الكل» للمراجعة.</small></div>`;f.innerHTML='';wire();return}
  const x=it[i],k=key(S.id,x.id);LS.s('pos'+S.id,i);
  const cur=()=>cfg.pro&&x.pro?x.pro:x.en,txt=cur();
  const rc=!!cfg.recall&&!revealed;
  const nxt=flt.find(j=>j>i),prv=[...flt].reverse().find(j=>j<i);
  const hasHe=(x.alts||[]).some(al=>/\b(he|him|his|she|her)\b/i.test(al.t));
- const vidBar=S.id<=10?(SEC_VIDEOS[S.id]?`<div class="vid-bar"><div class="vb-txt"><b>🎬 محاضرة شرح الباب ${S.id} بالفيديو</b><small>شاهد الشرح العملي — ويبقى الفيديو مفتوحًا أثناء تنقّلك بين جمل الباب.</small></div><button type="button" id="togVid" class="${mountedVidSec===S.id?'':'pri'}">${mountedVidSec===S.id?'⏹️ إغلاق فيديو الشرح':'🎬 تشغيل فيديو الشرح'}</button></div>`:`<div class="vid-soon-bar">⏳ محاضرة الفيديو الخاصة بالباب ${S.id} جارٍ رفعها وإضافتها قريبًا داخل البوابة.</div>`):'';
- a.innerHTML=head+FB+`<div class="prog"><i style="width:${(i+1)/n*100}%"></i></div>${vidBar}
+ a.innerHTML=head+vidBar+modeTabs+FB+`<div class="prog"><i style="width:${(i+1)/n*100}%"></i></div>
  <details style="margin-top:10px"><summary>📑 فهرس سريع</summary><div class="b idx">${flt.map(j=>`<button class="${done.has(key(S.id,it[j].id))?'d':''} ${j===i?'cur':''}" data-j="${j}">${j+1}</button>`).join('')}</div></details>
  <div class="panel" style="margin-top:12px">
-  <div class="tools"><div class="seg"><button data-m="0" class="${cfg.pro?'':'act'}">النسخة المختصرة</button><button data-m="1" class="${cfg.pro?'act':''}">النسخة الاحترافية</button></div><span style="flex:1"></span>${rc?'':'<button id="cp">📋 نسخ</button>'}<button id="fv" class="fav ${favs.has(k)?'on':''}">${favs.has(k)?'★':'☆'} مفضلة</button><button id="rc" class="${cfg.recall?'act pri':''}">🧠 وضع الاختبار</button></div>
+  <div class="tools"><div class="seg"><button data-m="0" class="${cfg.pro?'':'act'}">النسخة المختصرة</button><button data-m="1" class="${cfg.pro?'act':''}">النسخة الاحترافية</button></div><span style="flex:1"></span><button id="fv" class="fav ${favs.has(k)?'on':''}">${favs.has(k)?'★':'☆'} مفضلة</button><button id="rc" class="${cfg.recall?'act pri':''}">🧠 وضع الاختبار</button></div>
   ${rc?'<div class="mystery">🧠 ما الجملة الإنجليزية المناسبة؟ انطقها من ذاكرتك</div>':`<div class="sent en" id="sent" dir="ltr">${wordsHTML(txt)}</div>`}
   <div class="ar" id="ar" style="${cfg.tr||rc?'':'display:none'}">${esc(x.ar)}</div>
   ${rc?'':'<div class="tools"><button id="tg">👁️ إظهار / إخفاء الترجمة</button></div>'}
@@ -321,7 +414,7 @@ function workspace(a,f){const S=secOf(view.s),it=S.items,n=it.length,fl=view.f||
  wire();const el=$('#sent');const tvb=$('#togVid');if(tvb){tvb.onclick=()=>{if(mountedVidSec===S.id){syncVideoHost(null);updateVidToggleBtn(S.id)}else{stopAll();syncVideoHost(S.id);updateVidToggleBtn(S.id);const h=$('#vidHost');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})}}};
  a.querySelectorAll('.idx button').forEach(b=>b.onclick=()=>go({t:'sec',s:S.id,i:+b.dataset.j,f:fl}));
  a.querySelectorAll('.seg button[data-m]').forEach(b=>b.onclick=()=>{cfg.pro=b.dataset.m==='1';saveCfg();render()});
- $('#cp')&&($('#cp').onclick=()=>{const tx=words(cur()).join(' ');(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>toast('تم النسخ')).catch(()=>toast('تعذّر النسخ'))});
+ (navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>toast('تم النسخ')).catch(()=>toast('تعذّر النسخ'))});
  $('#fv').onclick=()=>{favs.has(k)?favs.delete(k):favs.add(k);LS.s('favs',[...favs]);render()};
  $('#rc').onclick=()=>{cfg.recall=!cfg.recall;saveCfg();revealed=false;render()};
  $('#tg')&&($('#tg').onclick=()=>{cfg.tr=!cfg.tr;saveCfg();$('#ar').style.display=cfg.tr?'':'none'});
@@ -336,7 +429,7 @@ function workspace(a,f){const S=secOf(view.s),it=S.items,n=it.length,fl=view.f||
  $('#dn').onclick=()=>{done.has(k)?done.delete(k):done.add(k);LS.s('done',[...done]);if(done.has(k)&&nxt!==undefined)go({t:'sec',s:S.id,i:nxt,f:fl});else render()}}
 const RESCUE=[["🔇 الأعطال الصوتية والتقنية",[51,58,60,63,62,64]],["🎯 ضبط التركيز",[459,460,461,468,474,475]],["🌱 التصحيح اللطيف",[160,172,173,174,175,188]],["💛 التعب وولي الأمر",[522,523,525,528,529,530]],["🤲 الختام",[533,534,536,537,539,540]]];
 function rescueView(a){const by={};allItems().forEach(x=>by[x.id]=x);
- a.innerHTML=`<div class="top noprint"><button id="back">← رجوع</button><b>⚡ إنقاذ الحصة المباشرة</b><button class="pri" id="pr">🖨️ طباعة / حفظ PDF</button></div><h2 class="printonly">أكاديمية الساجد | Al-Sajid Academy — ورقة إنقاذ الحصة</h2>`+RESCUE.map(([h,L])=>`<div class="panel"><h3 style="margin-top:0">${h}</h3>${L.map(id=>by[id]?`<div class="rs"><div><span class="en">${esc(by[id].en)}</span><br><small style="color:var(--mut)">${esc(by[id].ar)}</small></div><button data-r="${id}">🔊</button></div>`:'').join('')}</div>`).join('');
+ a.innerHTML=`<div class="top noprint"><button id="back">← رجوع</button><b>⚡ إنقاذ الحصة المباشرة</b></div><h2 class="printonly">أكاديمية الساجد | Al-Sajid Academy — ورقة إنقاذ الحصة</h2>`+RESCUE.map(([h,L])=>`<div class="panel"><h3 style="margin-top:0">${h}</h3>${L.map(id=>by[id]?`<div class="rs"><div><span class="en">${esc(by[id].en)}</span><br><small style="color:var(--mut)">${esc(by[id].ar)}</small></div><button data-r="${id}">🔊</button></div>`:'').join('')}</div>`).join('');
  $('#back').onclick=()=>go({t:'home'});$('#pr').onclick=()=>window.print();
  a.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>say(by[b.dataset.r].en))}
 function favView(a){const L=allItems().filter(x=>favs.has(key(x.sec,x.id)));a.innerHTML=`<div class="top"><button id="back">← رجوع</button><b>⭐ المفضلة</b></div><div class="panel">${L.length?L.map(hit).join(''):'لا توجد جمل مفضلة بعد.'}</div>`;wireHits(a);$('#back').onclick=()=>go({t:'home'})}
@@ -379,6 +472,29 @@ function settings(){loadVoices();const m=$('#modal');const lang=cfg.accent==='UK
  $('#vs').onchange=e=>{cfg.voice=e.target.value;saveCfg()};$('#ap').onchange=e=>{cfg.api=e.target.value;saveCfg()};$('#ak').onchange=e=>{cfg.key=e.target.value.trim();saveCfg()};
  $('#tv').onclick=()=>speak("Assalamu Alaikum. Welcome to our class. Let's have fun and learn together.");
  $('#imj').onclick=()=>pickJSON(mergeData);$('#cl').onclick=()=>{m.classList.remove('show');stopAll()};$('#logoutBtn')&&($('#logoutBtn').onclick=()=>{if(confirm('هل تريد تسجيل الخروج من هذا الجهاز؟ يمكنك الدخول لاحقاً بنفس الإيميل والكود على هذا الجهاز.')){LS.s('auth',null);lockGate('')}})}
+
+function applyContentShield(){
+  const wm=$('#wmLayer');
+  if(wm){
+    const auth=LS.g('auth',null);
+    const tag=(auth&&(auth.name||auth.email))?((auth.name||'')+' · '+(auth.email||'')):'أكاديمية الساجد · محمي';
+    wm.innerHTML=Array.from({length:15},()=>`<span>${esc(tag)}</span>`).join('');
+  }
+}
+document.addEventListener('copy',e=>{if(!document.body.classList.contains('locked')){e.preventDefault();toast('النسخ غير متاح لحماية حقوق الأكاديمية.')}});
+document.addEventListener('cut',e=>{if(!document.body.classList.contains('locked')){e.preventDefault();toast('النسخ غير متاح لحماية حقوق الأكاديمية.')}});
+document.addEventListener('dragstart',e=>{if(!document.body.classList.contains('locked'))e.preventDefault()});
+document.addEventListener('contextmenu',e=>{if(!document.body.classList.contains('locked')){const tg=e.target.tagName;if(tg!=='INPUT'&&tg!=='TEXTAREA'){e.preventDefault();toast('القائمة المختصرة والنسخ معطّلان داخل البوابة.')}}});
+window.addEventListener('beforeprint',e=>{if(!document.body.classList.contains('locked'))toast('الطباعة غير متاحة لحماية محتوى الكورس.')});
+document.addEventListener('keydown',e=>{
+  if(document.body.classList.contains('locked'))return;
+  if((e.ctrlKey||e.metaKey)&&['c','x','p','s','u'].includes(String(e.key).toLowerCase())){
+    const tg=e.target.tagName;
+    if(tg==='INPUT'||tg==='TEXTAREA')return;
+    e.preventDefault();
+    toast('هذا الإجراء غير متاح لحماية حقوق الأكاديمية.');
+  }
+});
 /* ---------- auth & boot ---------- */
 function getDeviceId(){
   let id=LS.g('devid','') || (function(){try{return localStorage.getItem('sajid:devid')||'';}catch(e){return '';}})();
@@ -397,7 +513,7 @@ function unlockApp(keyStr){
   const data=decryptPayload(ENCRYPTED_DATA,keyStr);
   BOOKLET_DATA=data;
   (LS.g('extra',[])||[]).forEach(s=>{if(s.id>1&&!secOf(s.id))BOOKLET_DATA.sections.push(s)});
-  document.body.classList.remove('locked');
+  document.body.classList.remove('locked');applyContentShield();
   showGateErr('');
   view={t:'home'};
   render();
