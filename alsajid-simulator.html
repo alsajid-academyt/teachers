@@ -388,7 +388,7 @@ button { cursor:pointer; }
 
     <div class="gate-tabs" role="tablist">
       <button type="button" class="gate-tab active" id="tabTrialBtn">🎁 تجربة مجانية (يومين)</button>
-      <button type="button" class="gate-tab" id="tabPaidBtn">🔑 لدي كود اشتراك شهري</button>
+      <button type="button" class="gate-tab" id="tabPaidBtn">🔑 اشتراك شهري / الإدارة</button>
     </div>
 
     <div class="trial-notice" id="trialNoticeBox">
@@ -756,12 +756,12 @@ function setGateMode(mode) {
     tabPaidBtn.classList.add("active");
     tabTrialBtn.classList.remove("active");
     profileRow.style.display = "none";
-    emailGroup.style.display = "none";
+    emailGroup.style.display = "grid";
     trialNoticeBox.style.display = "none";
-    codeLabel.textContent = "أدخل كود الاشتراك الشهري الخاص بك:";
+    codeLabel.textContent = "أدخل كود الاشتراك الشهري أو كود الإدارة:";
     codeInput.value = "";
-    codeInput.placeholder = "مثال: SAJID-M01";
-    enterBtn.textContent = "دخول بالاشتراك الشهري ◀";
+    codeInput.placeholder = "مثال: SJD-0001-XXXX أو SAJID-101";
+    enterBtn.textContent = "دخول بالكود الخاص ◀";
   }
 }
 tabTrialBtn.onclick = () => setGateMode("trial");
@@ -968,10 +968,13 @@ document.getElementById("gateForm").onsubmit = async e => {
     return;
   }
 
+  const isAdminCodeInput = ["SAJID-101", "SAJID-102", "SAJID101", "SAJID102"].includes(code.toUpperCase());
   if (code.toUpperCase() === GROUP_TRIAL_CODE.toUpperCase()) {
     if (name.length < 2) { msgEl.textContent = "يرجى كتابة اسمك أولًا."; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msgEl.textContent = "يرجى إدخال بريد إلكتروني صحيح."; return; }
     if (phone.length < 8) { msgEl.textContent = "يرجى إدخال رقم واتساب صحيح."; return; }
+  } else if (isAdminCodeInput) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msgEl.textContent = "للدخول بكود الإدارة يرجى إدخال البريد الإلكتروني المعتمد للإدارة."; return; }
   }
 
   enterBtn.disabled = true;
