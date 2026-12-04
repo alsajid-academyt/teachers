@@ -302,6 +302,18 @@
     :root[data-theme="dark"] .admin-tag { color: var(--gold-300); }
 
     /* ===== PINNED INTERACTIVE SESSION ===== */
+    .btn.is-disabled, a.btn[aria-disabled="true"] {
+      opacity: 0.58;
+      pointer-events: none;
+      cursor: not-allowed;
+      filter: grayscale(0.2);
+    }
+    .pin-sync-hint {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-top: 4px;
+    }
     .pinned-session {
       background: linear-gradient(135deg, var(--surface) 0%, var(--gold-soft) 100%);
       border: 2px solid var(--gold-500);
@@ -891,7 +903,7 @@
         </div>
 
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-soft btn-sm" onclick="refreshFeed()" id="refresh-btn">
+          <button type="button" class="btn btn-soft btn-sm" onclick="refreshFeed(true)" id="refresh-btn">
             <i data-lucide="refresh-cw" style="width:15px;height:15px;"></i>
             <span>تحديث الرسائل</span>
           </button>
@@ -916,13 +928,17 @@
           <p id="pin-notes" style="font-size:0.88rem;color:var(--ink-muted);margin-top:6px;"></p>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <a id="pin-join-btn" href="#" target="_blank" rel="noopener" class="btn btn-gold">
+          <a id="pin-join-btn" href="javascript:void(0)" rel="noopener" class="btn btn-gold is-disabled" aria-disabled="true" onclick="return handlePinnedJoinClick(event)">
             <i data-lucide="video" style="width:18px;height:18px;"></i>
-            <span>الدخول للحصة التفاعلية</span>
+            <span id="pin-join-text">جاري تجهيز الرابط...</span>
           </a>
-          <button type="button" class="btn btn-soft btn-sm" onclick="copyPinnedLink()">
+          <button type="button" id="pin-copy-btn" class="btn btn-soft btn-sm" onclick="copyPinnedLink()">
             <i data-lucide="copy" style="width:15px;height:15px;"></i>
             <span>نسخ الرابط</span>
+          </button>
+          <button type="button" id="pin-retry-btn" class="btn btn-soft btn-sm hidden" onclick="refreshFeed(true)">
+            <i data-lucide="refresh-cw" style="width:15px;height:15px;"></i>
+            <span>إعادة المحاولة</span>
           </button>
           <a href="practical-lab.html" class="btn btn-emerald btn-sm" title="افتح بوابة التدريب العملي لتوثيق جلسات المعايشة ولقاءات الفريق">
             <i data-lucide="clipboard-check" style="width:15px;height:15px;"></i>
@@ -1295,15 +1311,65 @@
       try { localStorage.setItem(DEMO_DB_KEY, JSON.stringify(db)); } catch (e) {}
     }
 
-    async function apiCall(payload) {
+    const FEED_CACHE_PREFIX = "sajid_pt_feed_cache_v1_";
+    let feedRequestSeq = 0;
+
+    function getFeedCacheKey(board) {
+      return FEED_CACHE_PREFIX + String(board || "male");
+    }
+
+    function readFeedCache(board) {
+      try {
+        const raw = localStorage.getItem(getFeedCacheKey(board));
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return null;
+        return parsed;
+      } catch (e) { return null; }
+    }
+
+    function writeFeedCache(board, data) {
+      try {
+        localStorage.setItem(getFeedCacheKey(board), JSON.stringify({
+          posts: data.posts || [],
+          sessions: data.sessions || [],
+          pinnedSession: data.pinnedSession || null,
+          savedAt: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    async function apiCall(payload, opts) {
       if (isDemoMode()) return demoApiCall(payload);
-      const res = await fetch(APPS_SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error("تعذّر الاتصال بالخادم.");
-      return await res.json();
+      const options = opts || {};
+      const maxRetries = typeof options.retries === "number" ? options.retries : (payload && payload.action === "feed" ? 2 : 0);
+      const timeoutMs = typeof options.timeoutMs === "number" ? options.timeoutMs : 20000;
+      let lastErr = null;
+
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        const controller = (typeof AbortController !== "undefined") ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+        try {
+          const fetchOpts = {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+            cache: "no-store"
+          };
+          if (controller) fetchOpts.signal = controller.signal;
+          const res = await fetch(APPS_SCRIPT_URL, fetchOpts);
+          if (timer) clearTimeout(timer);
+          if (!res.ok) throw new Error("تعذّر الاتصال بالخادم.");
+          return await res.json();
+        } catch (err) {
+          if (timer) clearTimeout(timer);
+          lastErr = err;
+          if (attempt < maxRetries) {
+            await new Promise(r => setTimeout(r, 1200 * (attempt + 1)));
+          }
+        }
+      }
+      throw lastErr || new Error("تعذّر الاتصال بالخادم.");
     }
 
     function demoApiCall(payload) {
@@ -1499,6 +1565,75 @@
       showToast("تم تسجيل الخروج بنجاح");
     }
 
+    function hydrateFromCache(board) {
+      const cached = readFeedCache(board);
+      if (cached) {
+        feedPosts = cached.posts || [];
+        feedSessions = cached.sessions || [];
+        pinnedSession = cached.pinnedSession || null;
+        renderPinnedSession();
+        renderPostsFeed();
+        renderSessionsArchive();
+        return true;
+      }
+      feedPosts = [];
+      feedSessions = [];
+      pinnedSession = null;
+      setPinnedLoadingState();
+      return false;
+    }
+
+    function setPinnedLoadingState() {
+      const card = document.getElementById("pinned-session-card");
+      if (!card) return;
+      card.classList.remove("hidden");
+      document.getElementById("pin-title").textContent = "جاري تحميل موعد الحصة التفاعلية...";
+      document.getElementById("pin-time").textContent = "يرجى الانتظار ثوانٍ قليلة أثناء جلب الرابط من الإدارة";
+      document.getElementById("pin-notes").textContent = "";
+      const joinBtn = document.getElementById("pin-join-btn");
+      const joinTxt = document.getElementById("pin-join-text");
+      const retryBtn = document.getElementById("pin-retry-btn");
+      if (joinBtn) {
+        joinBtn.href = "javascript:void(0)";
+        joinBtn.removeAttribute("target");
+        joinBtn.classList.add("is-disabled");
+        joinBtn.setAttribute("aria-disabled", "true");
+      }
+      if (joinTxt) joinTxt.textContent = "جاري تجهيز الرابط...";
+      if (retryBtn) retryBtn.classList.add("hidden");
+    }
+
+    function setPinnedErrorState() {
+      const card = document.getElementById("pinned-session-card");
+      if (!card) return;
+      card.classList.remove("hidden");
+      document.getElementById("pin-title").textContent = "تأخّر الاتصال بالخادم — لم يتم جلب الرابط بعد";
+      document.getElementById("pin-time").textContent = "اضغط «إعادة المحاولة» لتحميل موعد ورابط الحصة فورًا";
+      document.getElementById("pin-notes").textContent = "";
+      const joinBtn = document.getElementById("pin-join-btn");
+      const joinTxt = document.getElementById("pin-join-text");
+      const retryBtn = document.getElementById("pin-retry-btn");
+      if (joinBtn) {
+        joinBtn.href = "javascript:void(0)";
+        joinBtn.removeAttribute("target");
+        joinBtn.classList.add("is-disabled");
+        joinBtn.setAttribute("aria-disabled", "true");
+      }
+      if (joinTxt) joinTxt.textContent = "الرابط غير جاهز بعد";
+      if (retryBtn) retryBtn.classList.remove("hidden");
+    }
+
+    function handlePinnedJoinClick(ev) {
+      const btn = document.getElementById("pin-join-btn");
+      const validLink = pinnedSession ? safeHttpUrl(pinnedSession.link) : "#";
+      if (!btn || btn.getAttribute("aria-disabled") === "true" || validLink === "#") {
+        if (ev) ev.preventDefault();
+        showToast("يرجى الانتظار ثوانٍ حتى يكتمل تحميل رابط الحصة التفاعلية.");
+        return false;
+      }
+      return true;
+    }
+
     function enterWorkspace() {
       document.getElementById("gate-view").classList.add("hidden");
       document.getElementById("expired-view").classList.add("hidden");
@@ -1507,7 +1642,8 @@
       document.getElementById("admin-bar").classList.toggle("hidden", !isAdmin);
       document.getElementById("sessions-admin-add-btn").classList.toggle("hidden", !isAdmin);
       paintBoardHeader();
-      refreshFeed();
+      hydrateFromCache(activeBoard);
+      refreshFeed(false);
     }
 
     function adminSwitchBoard(target) {
@@ -1515,7 +1651,8 @@
       activeBoard = target;
       visibleLimit = 20;
       paintBoardHeader();
-      refreshFeed();
+      hydrateFromCache(activeBoard);
+      refreshFeed(false);
     }
 
     function paintBoardHeader() {
@@ -1549,22 +1686,28 @@
       if (window.lucide) window.lucide.createIcons();
     }
 
-    async function refreshFeed() {
+    async function refreshFeed(isManual) {
       if (!authUser) return;
+      const mySeq = ++feedRequestSeq;
+      const boardAtStart = activeBoard;
+      const hadCache = Boolean(pinnedSession || (feedPosts && feedPosts.length));
       const btn = document.getElementById("refresh-btn");
       if (btn) btn.disabled = true;
+      if (!hadCache) setPinnedLoadingState();
       try {
         const res = await apiCall({
           action: "feed",
           email: authUser.email,
           code: authUser.code,
-          board: activeBoard
-        });
+          board: boardAtStart
+        }, { retries: 2, timeoutMs: 20000 });
+        if (mySeq !== feedRequestSeq) return;
         if (!res.ok) {
           if (res.expired) {
             showExpiredScreen(res, authUser);
             return;
           }
+          if (!hadCache) setPinnedErrorState();
           showToast(res.error || "تعذّر تحديث الرسائل");
           return;
         }
@@ -1576,33 +1719,63 @@
         feedPosts = res.posts || [];
         feedSessions = res.sessions || [];
         pinnedSession = res.pinnedSession || null;
+        writeFeedCache(boardAtStart, {
+          posts: feedPosts,
+          sessions: feedSessions,
+          pinnedSession: pinnedSession
+        });
         renderPinnedSession();
         renderPostsFeed();
         renderSessionsArchive();
+        if (isManual) showToast("تم تحديث الحصص والرسائل بنجاح");
       } catch (e) {
-        showToast("تعذّر الاتصال بالخادم، حاول مجددًا.");
+        if (mySeq !== feedRequestSeq) return;
+        if (!hadCache) setPinnedErrorState();
+        showToast("تأخّر الاتصال بالخادم، اضغط إعادة المحاولة بعد ثوانٍ.");
       } finally {
-        if (btn) btn.disabled = false;
+        if (mySeq === feedRequestSeq && btn) btn.disabled = false;
       }
     }
 
     function renderPinnedSession() {
       const card = document.getElementById("pinned-session-card");
+      const retryBtn = document.getElementById("pin-retry-btn");
+      if (retryBtn) retryBtn.classList.add("hidden");
       if (!pinnedSession) {
         card.classList.add("hidden");
         return;
       }
       card.classList.remove("hidden");
-      document.getElementById("pin-title").textContent = pinnedSession.title;
+      document.getElementById("pin-title").textContent = pinnedSession.title || "حصة تفاعلية مثبّتة";
       document.getElementById("pin-time").textContent = pinnedSession.datetime ? ("الموعد: " + pinnedSession.datetime) : "";
       document.getElementById("pin-notes").textContent = pinnedSession.notes || "";
-      document.getElementById("pin-join-btn").href = pinnedSession.link || "#";
+
+      const joinBtn = document.getElementById("pin-join-btn");
+      const joinTxt = document.getElementById("pin-join-text");
+      const validLink = safeHttpUrl(pinnedSession.link);
+      if (validLink !== "#") {
+        joinBtn.href = validLink;
+        joinBtn.setAttribute("target", "_blank");
+        joinBtn.classList.remove("is-disabled");
+        joinBtn.removeAttribute("aria-disabled");
+        if (joinTxt) joinTxt.textContent = "الدخول للحصة التفاعلية";
+      } else {
+        joinBtn.href = "javascript:void(0)";
+        joinBtn.removeAttribute("target");
+        joinBtn.classList.add("is-disabled");
+        joinBtn.setAttribute("aria-disabled", "true");
+        if (joinTxt) joinTxt.textContent = "لم يتم إدراج الرابط بعد";
+      }
     }
 
     function copyPinnedLink() {
-      if (!pinnedSession || !pinnedSession.link) return;
+      const validLink = pinnedSession ? safeHttpUrl(pinnedSession.link) : "#";
+      if (validLink === "#") {
+        showToast("لم يكتمل تحميل رابط الحصة التفاعلية بعد.");
+        return;
+      }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(pinnedSession.link).then(() => showToast("تم نسخ رابط الحصة التفاعلية"));
+        navigator.clipboard.writeText(validLink).then(() => showToast("تم نسخ رابط الحصة التفاعلية"));
       }
     }
 
